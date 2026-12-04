@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T13:42:27.082Z",
+  "generated_at": "2026-12-04T22:36:21.247Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,8 +12,8 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 69,
-    "with_poll": 65,
+    "cards": 70,
+    "with_poll": 66,
     "no_poll": 4,
     "pending": 0
   },
@@ -1693,6 +1693,299 @@
                   "કોઈ ફેરફાર નહીં",
                   "થાનગઢ તરફ મધ્યમ રીતે",
                   "થાનગઢ તરફ નોંધપાત્ર રીતે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "c1c52b0acdc6": {
+      "no_poll": false,
+      "hypothesis": "Tax scrutiny on textile market shops is causing bank account freezes and rental agreement disruptions for Ring Road traders, tightening working capital.",
+      "event_phrase": "scrutiny of textile market shop agreements and rental accounts",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Ring Road textile market trader",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported scrutiny of textile market shop agreements and rental accounts accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "yes_no_notseen",
+              "text": "Have any shop bank accounts or lease agreements in your market faced freezes or formal notices recently?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Shop bank accounts or leases face formal freezes or legal notices.",
+              "contradicts_if": "Market shop operations and bank accounts continue without any legal attachment."
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has cash flow for daily trade settlements changed in your market over the past 2-4 weeks?",
+              "options": [
+                "Severely disrupted",
+                "Slightly strained",
+                "Normal",
+                "Slightly improved",
+                "Much better"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Severely disrupted",
+                "Slightly strained"
+              ],
+              "contradicts": [
+                "Normal"
+              ],
+              "supports_if": "Trade cash flows and settlements are strained or disrupted.",
+              "contradicts_if": "Trade liquidity and daily cash settlements remain completely normal."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Textile cluster credit officer",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported scrutiny of textile market shop agreements and rental accounts accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have you seen account attachment orders or tax notices on Ring Road trader accounts in the past month?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Bankers receive tax attachment orders on trader accounts.",
+              "contradicts_if": "No regulatory attachment orders or notices are received by banks."
+            },
+            {
+              "id": "banker.q3",
+              "type": "scale5",
+              "text": "How have ad-hoc credit requests from market traders changed over the last 2-4 weeks?",
+              "options": [
+                "Substantially higher",
+                "Moderately higher",
+                "Unchanged",
+                "Moderately lower",
+                "Substantially lower"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Substantially higher",
+                "Moderately higher"
+              ],
+              "contradicts": [
+                "Unchanged"
+              ],
+              "supports_if": "Traders demand emergency ad-hoc limits due to account scrutiny.",
+              "contradicts_if": "Ad-hoc credit requests remain baseline/unchanged."
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Grey-fabric processor / supplier",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported scrutiny of textile market shop agreements and rental accounts accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How have payment delays from Ring Road traders changed over the last 2-4 weeks?",
+              "options": [
+                "Much higher",
+                "Slightly higher",
+                "Same",
+                "Slightly lower",
+                "Much lower"
+              ],
+              "mechanism": "creditors",
+              "supports": [
+                "Much higher",
+                "Slightly higher"
+              ],
+              "contradicts": [
+                "Same"
+              ],
+              "supports_if": "Payment collection cycles from traders lengthen.",
+              "contradicts_if": "Payment collection delays remain normal."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "રિંગ રોડ ટેક્સટાઇલ માર્કેટના વેપારી",
+            "questions": {
+              "operator.q1": {
+                "text": "શું ટેક્સટાઇલ માર્કેટની દુકાનોના કરારો અને ભાડાની આવકની તપાસના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "શું તમારી માર્કેટમાં દુકાનના બેંક ખાતા અથવા લીઝ કરારો સીઝ થવા કે નોટિસ મળવાના બનાવો તાજેતરમાં બન્યા છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં દૈનિક વેપારના પતાવટ માટે કેશ ફ્લોમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ગંભીર રીતે ખોરવાઈ ગયું છે",
+                  "સાધારણ દબાણ હેઠળ",
+                  "સામાન્ય",
+                  "સાધારણ સુધારો",
+                  "ઘણો સુધારો"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ટેક્સટાઇલ ક્લસ્ટર ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું ટેક્સટાઇલ માર્કેટની દુકાનોના કરારો અને ભાડાની આવકની તપાસના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું છેલ્લા મહિનામાં રિંગ રોડના વેપારીઓના ખાતાઓ પર બેંક એકાઉન્ટ જપ્તી કે ટેક્સ નોટિસો આવી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "banker.q3": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં માર્કેટના વેપારીઓ તરફથી એડ-હોક ક્રેડિટ વિનંતીઓમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો વધારે",
+                  "સાધારણ વધારે",
+                  "કોઈ ફેરફાર નથી",
+                  "સાધારણ ઓછો",
+                  "ઘણો ઓછો"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "ગ્રે-ફ્રેબ્રિક પ્રોસેસર / સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું ટેક્સટાઇલ માર્કેટની દુકાનોના કરારો અને ભાડાની આવકની તપાસના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં રિંગ રોડના વેપારીઓ પાસેથી પેમેન્ટમાં વિલંબની સ્થિતિ કેવી રહી છે?",
+                "options": [
+                  "ઘણી વધારે",
+                  "સાધારણ વધારે",
+                  "સરખી",
+                  "સાધારણ ઓછી",
+                  "ઘણી ઓછી"
                 ]
               }
             }
