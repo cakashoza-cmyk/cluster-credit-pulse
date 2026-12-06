@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:54:56.115Z",
+  "generated_at": "2026-12-06T22:36:48.645Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,8 +12,8 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 70,
-    "with_poll": 65,
+    "cards": 71,
+    "with_poll": 66,
     "no_poll": 5,
     "pending": 0
   },
@@ -1697,6 +1697,298 @@
         }
       },
       "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
+    "515b812d4cbb": {
+      "no_poll": false,
+      "hypothesis": "Morbi tile manufacturers are switching from bulk propane tankers to cylinder supplies to reduce energy costs.",
+      "event_phrase": "shift from propane tankers to cylinders by Morbi tile units",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Tile manufacturing unit owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported shift from propane tankers to cylinders by Morbi tile units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have your unit's monthly fuel expenses per unit of output changed in the last 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Fuel costs have dropped due to switching to cheaper cylinder arrangements.",
+              "contradicts_if": "Fuel costs remain elevated or have increased despite operational changes."
+            },
+            {
+              "id": "operator.q3",
+              "type": "yes_no_notseen",
+              "text": "Have you experienced any operational downtime or gas supply bottlenecks due to cylinder usage in the past 2-4 weeks?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "No"
+              ],
+              "contradicts": [
+                "Yes"
+              ],
+              "supports_if": "Cylinder supply is smooth without interrupting plant production schedules.",
+              "contradicts_if": "Cylinder supply shortages or safety issues are causing production delays."
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "LPG / Propane gas distributor",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported shift from propane tankers to cylinders by Morbi tile units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "choice",
+              "text": "How has demand for industrial LPG/propane cylinders shifted compared to bulk tanker deliveries in the past month?",
+              "options": [
+                "Cylinder demand surged / Tanker down",
+                "Both unchanged",
+                "Tanker demand surged",
+                "Not seen"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Cylinder demand surged / Tanker down"
+              ],
+              "contradicts": [
+                "Tanker demand surged"
+              ],
+              "supports_if": "Units are actively replacing bulk tanker off-take with cylinder supplies.",
+              "contradicts_if": "Bulk tanker demand remains dominant and unchanged."
+            },
+            {
+              "id": "supplier.q3",
+              "type": "scale5",
+              "text": "How have credit days extended to tile units buying gas cylinders changed in the past 2-4 weeks?",
+              "options": [
+                "Much shorter",
+                "Shorter",
+                "Same",
+                "Longer",
+                "Much longer"
+              ],
+              "mechanism": "creditors",
+              "supports": [
+                "Much shorter",
+                "Shorter"
+              ],
+              "contradicts": [
+                "Longer",
+                "Much longer"
+              ],
+              "supports_if": "Cylinder purchases are happening on tight cash/advance terms.",
+              "contradicts_if": "Distributors are forced to extend higher credit terms to maintain sales."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "MSME credit officer (Morbi branches)",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported shift from propane tankers to cylinders by Morbi tile units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have tile units requested short-term ad-hoc limit enhancements to clear immediate fuel/gas supplier bills in the last month?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Working capital stress is leading to temporary ad-hoc borrowing requests for fuel.",
+              "contradicts_if": "Borrowers are managing fuel expenses within existing cash flows without ad-hoc requests."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "ટાઇલ્સ ઉત્પાદન યુનિટના માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું મોરબીના ટાઇલ યુનિટો દ્વારા પ્રોપેન ટેન્કરમાંથી સિલિન્ડરમાં શિફ્ટ થવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા 2-4 સપ્તાહમાં તમારા યુનિટનો ઉત્પાદન દીઠ માસિક બળતણ ખર્ચ કેવો રહ્યો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સરખો",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "શું છેલ્લા 2-4 સપ્તાહમાં સિલિન્ડરના વપરાશને કારણે ઉત્પાદન બંધ રહેવાનો કે ગેસ પુરવઠામાં સમસ્યાનો સામનો કરવો પડ્યો છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "એલપીજી / પ્રોપેન ગેસ ડિસ્ટ્રીબ્યુટર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું મોરબીના ટાઇલ યુનિટો દ્વારા પ્રોપેન ટેન્કરમાંથી સિલિન્ડરમાં શિફ્ટ થવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા એક મહિનામાં બલ્ક ટેન્કરના સરખામણીએ ઔદ્યોગિક એલપીજી/પ્રોપેન સિલિન્ડરની માંગમાં કેવો બદલાવ આવ્યો છે?",
+                "options": [
+                  "સિલિન્ડરની માંગ વધી / ટેન્કર ઘટી",
+                  "બંને યથાવત",
+                  "ટેન્કરની માંગ વધી",
+                  "જોવામાં આવ્યું નથી"
+                ]
+              },
+              "supplier.q3": {
+                "text": "છેલ્લા 2-4 સપ્તાહમાં ગેસ સિલિન્ડર ખરીદતા ટાઇલ યુનિટ્સને આપવામાં આવતી ક્રેડિટ મુદતમાં કેવો બદલાવ આવ્યો છે?",
+                "options": [
+                  "ઘણી ટૂંકી",
+                  "ટૂંકી",
+                  "સરખી",
+                  "લાંબી",
+                  "ઘણી લાંબી"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "MSME ક્રેડિટ ઓફિસર (મોરબી શાખાઓ)",
+            "questions": {
+              "banker.q1": {
+                "text": "શું મોરબીના ટાઇલ યુનિટો દ્વારા પ્રોપેન ટેન્કરમાંથી સિલિન્ડરમાં શિફ્ટ થવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું છેલ્લા મહિનામાં ટાઇલ યુનિટ્સે ગેસ સપ્લાયરના તાત્કાલિક બિલ ચૂકવવા શોર્ટ-ટર્મ એડ-હોક લિમિટ વધારવાની માંગ કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
     "eb7e635cfe16": {
