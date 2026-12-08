@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:00:34.761Z",
+  "generated_at": "2026-12-08T11:09:17.067Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,12 +12,297 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 69,
-    "with_poll": 65,
+    "cards": 70,
+    "with_poll": 66,
     "no_poll": 4,
     "pending": 0
   },
   "polls": {
+    "bef03e97b248": {
+      "no_poll": false,
+      "hypothesis": "Enforcement of Disturbed Areas Act rules is preventing new/rented textile traders from obtaining GST registrations, stalling new shop rollouts and credit demand.",
+      "event_phrase": "stall in shop lease registrations under the Disturbed Areas Act",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Ring Road Textile Trader",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported stall in shop lease registrations under the Disturbed Areas Act accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "yes_no_notseen",
+              "text": "Are new shop openings or lease renewals in your market complex currently blocked due to pending GSTN approvals?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "New shops cannot obtain GST registration due to lease issues.",
+              "contradicts_if": "Leases and GST registrations are processing normally."
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "How are un-registered or newly affected traders operating in the market?",
+              "options": [
+                "Operations fully halted",
+                "Trading via third-party GSTN",
+                "Operating normally"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Operations fully halted",
+                "Trading via third-party GSTN"
+              ],
+              "contradicts": [
+                "Operating normally"
+              ],
+              "supports_if": "Trading activity is severely disrupted or pushed into informal channels.",
+              "contradicts_if": "Business operations are unaffected."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Textile Branch Credit Officer",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported stall in shop lease registrations under the Disturbed Areas Act accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Are new trade loan / CC sanction disbursements delayed due to missing registered lease agreements or GSTN?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Credit onboarding/disbursement is stalled due to documentation issues.",
+              "contradicts_if": "Bank disbursements are proceeding without lease/GST delays."
+            },
+            {
+              "id": "banker.q3",
+              "type": "choice",
+              "text": "What is the trend in new business account opening requests at Ring Road branches over the last 4 weeks?",
+              "options": [
+                "Significantly lower",
+                "Unchanged",
+                "Higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Significantly lower"
+              ],
+              "contradicts": [
+                "Higher"
+              ],
+              "supports_if": "Fewer new traders are able to set up accounts.",
+              "contradicts_if": "New trader account creation remains robust."
+            }
+          ]
+        },
+        {
+          "role": "consultant",
+          "label": "Surat CA / GST Consultant",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "consultant.q1",
+              "type": "accuracy",
+              "text": "Is the reported stall in shop lease registrations under the Disturbed Areas Act accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "consultant.q2",
+              "type": "scale5",
+              "text": "How have GST registration application rejections or delays changed for textile traders in the last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "GST rejections due to lease documentation have surged.",
+              "contradicts_if": "GST processing times have improved or remained normal."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "રિંગ રોડ ટેક્સટાઇલ વેપારી",
+            "questions": {
+              "operator.q1": {
+                "text": "શું અશાંત ધારા હેઠળ દુકાનના ભાડા કરારના રજીસ્ટ્રેશનમાં અટકેલી કામગીરીનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "શું તમારા માર્કેટ કોમ્પ્લેક્સમાં નવી દુકાનો ખોલવાનું કે લીઝ રિન્યુઅલ GSTN મંજૂરીઓને કારણે અટકેલું છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "બજારમાં બિન-નોંધાયેલા અથવા નવા અસરગ્રસ્ત વેપારીઓ કેવી રીતે કામકાજ ચલાવી રહ્યા છે?",
+                "options": [
+                  "કામકાજ સંપૂર્ણ બંધ છે",
+                  "અન્યના GSTN પર વેપાર કરે છે",
+                  "સામાન્ય રીતે કાર્યરત છે"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ટેક્સટાઇલ બ્રાન્ચ ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું અશાંત ધારા હેઠળ દુકાનના ભાડા કરારના રજીસ્ટ્રેશનમાં અટકેલી કામગીરીનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું રજિસ્ટર્ડ ભાડા કરાર કે GSTN ના અભાવે નવી લોન/CC મંજૂરીનું વિતરણ અટકેલું છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "banker.q3": {
+                "text": "છેલ્લા 4 સપ્તાહમાં રિંગ રોડ શાખાઓમાં નવા બિઝનેસ એકાઉન્ટ ખોલવાની વિનંતીઓની સ્થિતિ શું છે?",
+                "options": [
+                  "ઘણી ઓછી",
+                  "યથાવત",
+                  "વધારે"
+                ]
+              }
+            }
+          },
+          "consultant": {
+            "label": "સુરત સીએ / GST સલાહકાર",
+            "questions": {
+              "consultant.q1": {
+                "text": "શું અશાંત ધારા હેઠળ દુકાનના ભાડા કરારના રજીસ્ટ્રેશનમાં અટકેલી કામગીરીનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "consultant.q2": {
+                "text": "છેલ્લા એક મહિનામાં ટેક્સટાઇલ વેપારીઓ માટે GST નોંધણી રદ થવા કે વિલંબના કિસ્સામાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સરખો",
+                  "વધારે",
+                  "ઘણો વધારે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
     "bc50b330045d": {
       "no_poll": false,
       "hypothesis": "Payment defaults and fraud cases between Surat and Ahmedabad textile traders are tightening unsecured trade credit terms and increasing receivables stress.",
@@ -1699,93 +1984,20 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
-    "ac3a2567d8aa": {
+    "884fb7020025": {
       "no_poll": false,
-      "hypothesis": "Propane price hike is squeezing operating margins of propane-fired tile units and driving fuel substitution or cost pressure.",
-      "event_phrase": "rise in propane gas prices",
+      "hypothesis": "Breakdown in collective gas bargaining is forcing Morbi tile units to shift individually to alternative fuels (propane/LPG) or face higher PNG input costs, straining working capital.",
+      "event_phrase": "dissolution or failure of the Morbi Ceramic Association Gas Committee",
       "roles": [
         {
-          "role": "supplier",
-          "label": "Propane / Gas distributor",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How has propane offtake by ceramic units changed in the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "Higher propane prices reduce offtake as units cut production or switch fuel.",
-              "contradicts_if": "Offtake remains robust despite price hikes."
-            },
-            {
-              "id": "supplier.q3",
-              "type": "choice",
-              "text": "What is the primary customer reaction to the propane price hike?",
-              "options": [
-                "Switching to PNG",
-                "Cutting production",
-                "Absorbing higher costs",
-                "Passing on to buyers"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Switching to PNG",
-                "Cutting production"
-              ],
-              "contradicts": [
-                "Absorbing higher costs"
-              ],
-              "supports_if": "Units actively switch fuels or cut output due to cost pressure.",
-              "contradicts_if": "Units absorb costs without operational changes."
-            }
-          ]
-        },
-        {
           "role": "operator",
-          "label": "Propane-fired tile manufacturer",
+          "label": "PNG / Propane-fired Tile Unit Operator",
           "proximity": 3,
           "questions": [
             {
               "id": "operator.q1",
               "type": "accuracy",
-              "text": "Is the reported rise in propane prices accurate in your experience?",
+              "text": "Is the reported dissolution or failure of the Morbi Ceramic Association Gas Committee accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
@@ -1807,60 +2019,110 @@
             {
               "id": "operator.q2",
               "type": "scale5",
-              "text": "How have your kiln fuel costs per box of tiles changed recently?",
+              "text": "How have your fuel input costs shifted in the past 2-4 weeks?",
               "options": [
                 "Much lower",
                 "Lower",
-                "Same",
+                "Unchanged",
                 "Higher",
                 "Much higher"
               ],
-              "mechanism": "margin",
+              "mechanism": "input_cost",
               "supports": [
                 "Higher",
                 "Much higher"
               ],
               "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "Fuel cost per box increases following propane price hike.",
-              "contradicts_if": "Fuel costs remain unaffected."
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How is your operating margin affected by current fuel prices?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "margin",
-              "supports": [
                 "Much lower",
                 "Lower"
               ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "Have you switched kiln fuel sources or altered kiln running days in the last 2-4 weeks?",
+              "options": [
+                "Switched fuel source",
+                "Reduced operating days",
+                "No change",
+                "Increased production"
               ],
-              "supports_if": "Margins contract due to higher fuel input costs.",
-              "contradicts_if": "Margins expand or remain stable."
+              "mechanism": "volume",
+              "supports": [
+                "Switched fuel source",
+                "Reduced operating days"
+              ],
+              "contradicts": [
+                "Increased production"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Propane / LPG Fuel Trader",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported dissolution or failure of the Morbi Ceramic Association Gas Committee accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How has demand for spot propane/LPG supply from tile units changed in the last 2-4 weeks?",
+              "options": [
+                "Substantially lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Substantially higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Substantially higher"
+              ],
+              "contradicts": [
+                "Substantially lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
             }
           ]
         },
         {
           "role": "banker",
-          "label": "Cluster branch credit officer",
+          "label": "Morbi Branch Credit Officer",
           "proximity": 2,
           "questions": [
             {
               "id": "banker.q1",
               "type": "accuracy",
-              "text": "Is the reported rise in propane prices accurate in your experience?",
+              "text": "Is the reported dissolution or failure of the Morbi Ceramic Association Gas Committee accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
@@ -1881,31 +2143,8 @@
             },
             {
               "id": "banker.q2",
-              "type": "scale5",
-              "text": "How has CC/OD utilization changed for propane-fired tile unit borrowers?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "Working capital utilization rises as liquidity is squeezed by higher fuel costs.",
-              "contradicts_if": "Credit utilization decreases or remains stable."
-            },
-            {
-              "id": "banker.q3",
               "type": "yes_no_notseen",
-              "text": "Have you noticed any ad-hoc working capital enhancement requests due to fuel costs?",
+              "text": "Have ceramic unit borrowers requested ad-hoc limits or CC/OD enhancements in the last 2-4 weeks?",
               "options": [
                 "Yes",
                 "No",
@@ -1918,8 +2157,8 @@
               "contradicts": [
                 "No"
               ],
-              "supports_if": "Borrowers request temporary credit lines to manage fuel price shocks.",
-              "contradicts_if": "No credit enhancement requests observed."
+              "supports_if": "",
+              "contradicts_if": ""
             }
           ]
         }
@@ -1927,44 +2166,11 @@
       "translation": {
         "lang": "gu",
         "roles": {
-          "supplier": {
-            "label": "પ્રોપેન / ગેસ વિતરક",
-            "questions": {
-              "supplier.q1": {
-                "text": "તમારા અનુભવ મુજબ પ્રોપેનના ભાવમાં જણાવેલ વધારો સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં સિરામિક યુનિટ્સ દ્વારા પ્રોપેનનો ઉપાડ કેવો રહ્યો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સમાન",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              },
-              "supplier.q3": {
-                "text": "પ્રોપેન ભાવ વધારા સામે ગ્રાહકોની મુખ્ય પ્રતિક્રિયા શું છે?",
-                "options": [
-                  "PNG પર સ્વિચ કરવું",
-                  "ઉત્પાદન ઘટાડવું",
-                  "ઊંચા ખર્ચને શોષી લેવો",
-                  "ખર્ચ ગ્રાહકો પર નાખવો"
-                ]
-              }
-            }
-          },
           "operator": {
-            "label": "પ્રોપેનથી ચાલતી ટાઇલ્સ ઉત્પાદક",
+            "label": "પીએનજી / પ્રોપેન આધારિત ટાઇલ્સ યુનિટ ઓપરેટર",
             "questions": {
               "operator.q1": {
-                "text": "તમારા અનુભવ મુજબ પ્રોપેનના ભાવમાં જણાવેલ વધારો સચોટ છે?",
+                "text": "શું મોરબી સિરામિક એસોસિએશન ગેસ કમિટીના વિસર્જન કે નિષ્ફળતાના અહેવાલો તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -1973,32 +2179,55 @@
                 ]
               },
               "operator.q2": {
-                "text": "તાજેતરમાં પ્રતિ બોક્સ ટાઇલ્સ પાછળ તમારો ઇંધણ ખર્ચ કેમ બદલાયો છે?",
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં તમારા બળતણનો ઇનપુટ ખર્ચ કેટલો બદલાયો છે?",
                 "options": [
                   "ઘણો ઓછો",
                   "ઓછો",
-                  "સમાન",
-                  "વધુ",
-                  "ઘણો વધુ"
+                  "અપરિવર્તિત",
+                  "વધારે",
+                  "ઘણો વધારે"
                 ]
               },
               "operator.q3": {
-                "text": "વર્તમાન ઇંધણના ભાવોથી તમારો ઓપરેટિંગ નફો કેવી રીતે પ્રભાવિત થયો છે?",
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં શું તમે ભઠ્ઠીના (kiln) બળતણમાં ફેરફાર કર્યો છે કે કામકાજના દિવસો ઘટાડ્યા છે?",
                 "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
+                  "બળતણ બદલ્યું",
+                  "કામકાજના દિવસો ઘટાડ્યા",
+                  "કોઈ ફેરફાર નહીં",
+                  "ઉત્પાદન વધાર્યું"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "પ્રોપેન / એલપીજી ફ્યુઅલ ટ્રેડર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું મોરબી સિરામિક એસોસિએશન ગેસ કમિટીના વિસર્જન કે નિષ્ફળતાના અહેવાલો તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં ટાઇલ્સ યુનિટ્સ તરફથી સ્પોટ પ્રોપેન/એલપીજીની માંગમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ખૂબ જ ઓછી",
+                  "ઓછી",
                   "સમાન",
-                  "વધુ",
-                  "ઘણો વધુ"
+                  "વધારે",
+                  "ખૂબ જ વધારે"
                 ]
               }
             }
           },
           "banker": {
-            "label": "ક્લસ્ટર બ્રાન્ચ ક્રેડિટ અધિકારી",
+            "label": "મોરબી બ્રાન્ચ ક્રેડિટ ઓફિસર",
             "questions": {
               "banker.q1": {
-                "text": "તમારા અનુભવ મુજબ પ્રોપેનના ભાવમાં જણાવેલ વધારો સચોટ છે?",
+                "text": "શું મોરબી સિરામિક એસોસિએશન ગેસ કમિટીના વિસર્જન કે નિષ્ફળતાના અહેવાલો તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -2007,17 +2236,7 @@
                 ]
               },
               "banker.q2": {
-                "text": "પ્રોપેનથી ચાલતી ટાઇલ્સ યુનિટના ધિરાણકર્તાઓ માટે CC/OD નો ઉપયોગ કેવી રીતે બદલાયો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સમાન",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              },
-              "banker.q3": {
-                "text": "શું તમે ઇંધણના ખર્ચને કારણે વર્કિંગ કેપિટલ વધારવાની કોઈ અસ્થાયી વિનંતીઓ નોંધી છે?",
+                "text": "શું સિરામિક યુનિટના ધિરાણધારકોએ છેલ્લા 2-4 અઠવાડિયામાં એડ-હોક લિમિટ અથવા CC/OD વધારા માટે વિનંતી કરી છે?",
                 "options": [
                   "હા",
                   "ના",
@@ -2028,7 +2247,555 @@
           }
         }
       },
-      "model": "gemini:gemini-3.5-flash-lite",
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "c501802bfc47": {
+      "no_poll": false,
+      "hypothesis": "Policy subsidy delays and trapped capital in Surat garment units are leading to stretched working capital cycles, delayed supplier payments, and increased credit facility utilization.",
+      "event_phrase": "uncertainty and investment delays from textile policy changes",
+      "roles": [
+        {
+          "role": "banker",
+          "label": "Surat textile credit manager",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported uncertainty and investment delays from textile policy changes accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "How have ad-hoc working capital or enhancement requests from garment/textile units changed in the last 4 weeks?",
+              "options": [
+                "Increased significantly",
+                "Increased slightly",
+                "Unchanged",
+                "Decreased"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Increased significantly",
+                "Increased slightly"
+              ],
+              "contradicts": [
+                "Decreased"
+              ],
+              "supports_if": "Units are facing liquidity pressure due to trapped capital.",
+              "contradicts_if": "Units have sufficient liquidity and do not need extra credit limits."
+            },
+            {
+              "id": "banker.q3",
+              "type": "choice",
+              "text": "What trend are you observing in SMA-0/1 slippages among garment and processing borrowers?",
+              "options": [
+                "Rising slippages",
+                "Stable / no change",
+                "Improving repayment"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Rising slippages"
+              ],
+              "contradicts": [
+                "Improving repayment"
+              ],
+              "supports_if": "Trapped capital is impacting debt servicing ability.",
+              "contradicts_if": "Borrowers are maintaining healthy cash flows."
+            }
+          ]
+        },
+        {
+          "role": "operator",
+          "label": "Garment unit operator",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported uncertainty and investment delays from textile policy changes accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "choice",
+              "text": "What is the current status of government policy subsidy releases for your unit/expansions?",
+              "options": [
+                "Delayed beyond 3 months",
+                "Slightly delayed",
+                "Received on time",
+                "Not applicable"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Delayed beyond 3 months",
+                "Slightly delayed"
+              ],
+              "contradicts": [
+                "Received on time"
+              ],
+              "supports_if": "Capital subsidy inflow is blocked or delayed.",
+              "contradicts_if": "Subsidies are flowing smoothly as per schedule."
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How have payment credit days allowed to your buyers changed in the past 30 days?",
+              "options": [
+                "Much longer",
+                "Longer",
+                "Same",
+                "Shorter",
+                "Much shorter"
+              ],
+              "mechanism": "creditors",
+              "supports": [
+                "Much longer",
+                "Longer"
+              ],
+              "contradicts": [
+                "Shorter",
+                "Much shorter"
+              ],
+              "supports_if": "Receivables are stretching across the chain due to liquidity tightness.",
+              "contradicts_if": "Working capital collection terms are improving."
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Fabric / processing job-worker supplier",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported uncertainty and investment delays from textile policy changes accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "choice",
+              "text": "Are garment unit buyers asking for extended credit terms on fabric/processing orders?",
+              "options": [
+                "Yes, demanding longer credit",
+                "No, normal terms",
+                "Paying in advance / cash"
+              ],
+              "mechanism": "creditors",
+              "supports": [
+                "Yes, demanding longer credit"
+              ],
+              "contradicts": [
+                "Paying in advance / cash"
+              ],
+              "supports_if": "Garment buyers are passing liquidity stress backward to suppliers.",
+              "contradicts_if": "Buyers have strong cash positions."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "banker": {
+            "label": "સુરત ટેક્સટાઇલ ક્રેડિટ મેનેજર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું ટેક્સટાઇલ નીતિના ફેરફારોથી અસ્થિરતા અને રોકાણમાં વિલંબનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q3": {
+                "text": "ગારમેન્ટ અને પ્રોસેસિંગ કરજદારોમાં SMA-0/1 સ્લિપેજમાં તમે કયો ટ્રેન્ડ જોઈ રહ્યા છો?",
+                "options": [
+                  "વધતી જતી સ્લિપેજ",
+                  "સ્થિર / કોઈ ફેરફાર નહીં",
+                  "ચુકવણીમાં સુધારો"
+                ]
+              }
+            }
+          },
+          "operator": {
+            "label": "ગારમેન્ટ યુનિટ ઓપરેટર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું ટેક્સટાઇલ નીતિના ફેરફારોથી અસ્થિરતા અને રોકાણમાં વિલંબનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "તમારા યુનિટ/વિસ્તરણ માટે સરકારી નીતિ સબસિડી મળવાની હાલની સ્થિતિ શું છે?",
+                "options": [
+                  "3 મહિનાથી વધુ વિલંબિત",
+                  "થોડો વિલંબ",
+                  "સમયસર મળી ગઈ",
+                  "લાગુ પડતું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા 30 દિવસમાં તમારા ગ્રાહકોને આપવામાં આવતી પેમેન્ટ ક્રેડિટ મુદતમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણી લાંબી",
+                  "લાંબી",
+                  "સરખી",
+                  "ટૂંકી",
+                  "ઘણી ટૂંકી"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "કાપડ / પ્રોસેસિંગ જોબ-વર્ક સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું ટેક્સટાઇલ નીતિના ફેરફારોથી અસ્થિરતા અને રોકાણમાં વિલંબનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "શું ગારમેન્ટ યુનિટ ખરીદદારો કાપડ/પ્રોસેસિંગ ઓર્ડર પર વધુ ક્રેડિટ મુદતની માંગ કરી રહ્યા છે?",
+                "options": [
+                  "હા, વધુ ક્રેડિટની માંગ કરી રહ્યા છે",
+                  "ના, સામાન્ય શરતો",
+                  "એડવાન્સ / રોકડમાં ચૂકવણી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "e642bbd36390": {
+      "no_poll": false,
+      "hypothesis": "Policy amendment delays are freezing capex expansions and creating cash flow stress due to pending incentive disbursements.",
+      "event_phrase": "delay in Gujarat Textile Policy 2024 amendments",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Weaving & Processing unit owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported delay in Gujarat Textile Policy 2024 amendments accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "choice",
+              "text": "How have your planned capital expenditure or expansion decisions been affected in the last 4 weeks?",
+              "options": [
+                "Put on hold",
+                "Proceeding as planned",
+                "Scaled down",
+                "Not applicable"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Put on hold",
+                "Scaled down"
+              ],
+              "contradicts": [
+                "Proceeding as planned"
+              ],
+              "supports_if": "Units are freezing capex due to policy uncertainty.",
+              "contradicts_if": "Units are proceeding with expansion despite delays."
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "How are delayed policy incentives impacting your current working capital position?",
+              "options": [
+                "Severe cash tightness",
+                "Moderate pressure",
+                "No impact",
+                "Managing via bank credit"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Severe cash tightness",
+                "Moderate pressure"
+              ],
+              "contradicts": [
+                "No impact"
+              ],
+              "supports_if": "Delayed incentives are directly straining liquidity.",
+              "contradicts_if": "Liquidity remains unaffected by policy delays."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Surat MSME credit officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported delay in Gujarat Textile Policy 2024 amendments accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "Have textile borrowers requested ad-hoc limits or term loan restructuring in the last 4 weeks?",
+              "options": [
+                "Significant rise",
+                "Slight increase",
+                "No change",
+                "Decrease"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Significant rise",
+                "Slight increase"
+              ],
+              "contradicts": [
+                "No change",
+                "Decrease"
+              ],
+              "supports_if": "Borrowers need bridging finance due to subsidy delays.",
+              "contradicts_if": "Credit demand/restructuring requests remain stable."
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Textile machinery supplier",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported delay in Gujarat Textile Policy 2024 amendments accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How are new machinery inquiry and order volumes compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Machinery orders are dropping due to subsidy uncertainty.",
+              "contradicts_if": "Machinery sales remain robust."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "વણાટ અને પ્રોસેસિંગ યુનિટના માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ટેક્સટાઇલ પોલિસી ૨૦૨૪ના સુધારામાં વિલંબના અહેવાલ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા ૪ અઠવાડિયામાં તમારા આયોજિત મૂડી રોકાણ (Capex) અથવા વિસ્તરણના નિર્ણયો પર કેવી અસર પડી છે?",
+                "options": [
+                  "મૌકૂફ રાખેલ છે",
+                  "આયોજન મુજબ ચાલુ છે",
+                  "ઘટાડવામાં આવેલ છે",
+                  "લાગુ પડતું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "પોલિસી પ્રોત્સાહનોમાં વિલંબથી તમારી કાર્યકારી મૂડી (Working Capital) ની સ્થિતિ પર કેવી અસર પડી રહી છે?",
+                "options": [
+                  "ગંભીર રોકડ તંગી",
+                  "મધ્યમ દબાણ",
+                  "કોઈ અસર નથી",
+                  "બેંક ક્રેડિટ દ્વારા સંચાલન"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "સુરત MSME ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ટેક્સટાઇલ પોલિસી ૨૦૨૪ના સુધારામાં વિલંબના અહેવાલ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું ટેક્સટાઈલ ઉધારકર્તાઓએ છેલ્લા ૪ અઠવાડિયામાં એડ-હોક મર્યાદા અથવા ટર્મ લોન પુનઃરચના માટે વિનંતી કરી છે?",
+                "options": [
+                  "નોંધપાત્ર વધારો",
+                  "સહેજ વધારો",
+                  "કોઈ ફેરફાર નહીં",
+                  "ઘટાડો"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "ટેક્સટાઇલ મશીનરી સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ટેક્સટાઇલ પોલિસી ૨૦૨૪ના સુધારામાં વિલંબના અહેવાલ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "ગયેલા મહિનાની સરખામણીમાં નવી મશીનરીની પૂછપરછ અને ઓર્ડરની માત્રા કેવી છે?",
+                "options": [
+                  "ઘણી ઓછી",
+                  "ઓછી",
+                  "સમાન",
+                  "વધુ",
+                  "ઘણી વધારે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
     "a4d28afd1e49": {
@@ -11955,544 +12722,6 @@
       "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
-    "07c90aad1788": {
-      "no_poll": false,
-      "hypothesis": "NMDC's rough diamond auction provides domestic supply, improving raw material availability for Surat's natural diamond cutters.",
-      "event_phrase": "NMDC auction of Panna rough diamonds",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Natural diamond cutting & polishing unit",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported NMDC auction of Panna rough diamonds accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "How has domestic rough diamond availability changed in the last 2-4 weeks?",
-              "options": [
-                "Improved significantly",
-                "Improved slightly",
-                "Unchanged",
-                "Tightened"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Improved significantly",
-                "Improved slightly"
-              ],
-              "contradicts": [
-                "Tightened"
-              ],
-              "supports_if": "Domestic supply from NMDC improves rough inventory access for local units.",
-              "contradicts_if": "Domestic rough supply remains tight despite auctions."
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How are raw material procurement costs for rough diamonds compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "Domestic auctions lower procurement costs compared to imported roughs.",
-              "contradicts_if": "High auction bidding drives up raw material costs."
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Rough diamond trader / broker",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported NMDC auction of Panna rough diamonds accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How has local trading volume of domestic rough diamonds shifted in the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Auctioned lots are actively entering the Surat trading hub.",
-              "contradicts_if": "Auctioned supply fails to spur trading volumes."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Diamond cluster credit manager",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported NMDC auction of Panna rough diamonds accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "Have natural diamond processing clients requested ad-hoc limits for rough procurement recently?",
-              "options": [
-                "Increased significantly",
-                "Increased moderately",
-                "No change",
-                "Decreased"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Increased significantly",
-                "Increased moderately"
-              ],
-              "contradicts": [
-                "Decreased"
-              ],
-              "supports_if": "Units seek working capital to bid for and purchase domestic rough lots.",
-              "contradicts_if": "No liquidity demand for purchasing auctioned rough inventory."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "કુદરતી હીરા કટીંગ અને પોલિશિંગ યુનિટ",
-            "questions": {
-              "operator.q1": {
-                "text": "શું પન્ના હીરાની NMDC હરાજીનો અહેવાલ આપના અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં સ્થાનિક કાચા હીરાની ઉપલબ્ધતામાં કેવો ફેરફાર થયો છે?",
-                "options": [
-                  "ખૂબ સુધારો થયો",
-                  "સહેજ સુધારો થયો",
-                  "યથાવત",
-                  "અછત વધી"
-                ]
-              },
-              "operator.q3": {
-                "text": "ગય મહિનાની સરખામણીમાં કાચા હીરાની ખરીદી કિંમત કેવી છે?",
-                "options": [
-                  "ખૂબ ઓછી",
-                  "ઓછી",
-                  "સરખી",
-                  "વધુ",
-                  "ખૂબ વધુ"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "કાચા હીરાના વેપારી / દલાલ",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું પન્ના હીરાની NMDC હરાજીનો અહેવાલ આપના અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં સ્થાનિક કાચા હીરાના વેપારનું પ્રોસેસિંગ વોલ્યુમ કેવું રહ્યું છે?",
-                "options": [
-                  "ખૂબ ઓછું",
-                  "ઓછું",
-                  "સરખું",
-                  "વધુ",
-                  "ખૂબ વધુ"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "ડાયમંડ ક્લસ્ટર ક્રેડિટ મેનેજર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું પન્ના હીરાની NMDC હરાજીનો અહેવાલ આપના અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું કુદરતી હીરા પ્રોસેસિંગ ગ્રાહકોએ તાજેતરમાં કાચા માલની ખરીદી માટે તદ્દન નવી કે એડ-હોક લિમિટ માંગી છે?",
-                "options": [
-                  "ખૂબ વધી",
-                  "મધ્યમ વધી",
-                  "કોઈ ફેરફાર નહીં",
-                  "ઘટી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "0f642d309dd8": {
-      "no_poll": false,
-      "hypothesis": "Somany Ceramics' debottlenecking-led capacity expansion is increasing competitive pressure and demand for local OEM suppliers and tile manufacturers in Morbi.",
-      "event_phrase": "Somany Ceramics' capacity hike via debottlenecking",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Ceramic tile manufacturer / OEM supplier",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported Somany Ceramics' capacity hike via debottlenecking accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How has your order book from large tile brands changed over the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Stable",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How has pricing pressure from major tile buyers moved in the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Stable",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Packaging & raw material supplier",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported Somany Ceramics' capacity hike via debottlenecking accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How is material offtake by local ceramic tile makers compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Stable",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Cluster branch banker",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported Somany Ceramics' capacity hike via debottlenecking accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "yes_no_notseen",
-              "text": "Have local ceramic units requested working capital limit enhancements for expansion in the last 2-4 weeks?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "સિરેમિક ટાઇલ ઉત્પાદક / OEM સપ્લાયર",
-            "questions": {
-              "operator.q1": {
-                "text": "તમારા અનુભવ મુજબ સોમાની સિરેમિક્સ દ્વારા ક્ષમતા વધારાનો અહેવાલ કેટલો સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં મોટી ટાઇલ બ્રાન્ડ્સ તરફથી તમારા ઓર્ડરની સ્થિતિ કેવી રહી છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સ્થિર",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              },
-              "operator.q3": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં મોટા ટાઇલ ખરીદદારો તરફથી ભાવનું દબાણ કેવું રહ્યું છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "સ્થિર",
-                  "વધુ",
-                  "ઘણું વધુ"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "પેકેજિંગ અને કાચા માલના સપ્લાયર",
-            "questions": {
-              "supplier.q1": {
-                "text": "તમારા અનુભવ મુજબ સોમાની સિરેમિક્સ દ્વારા ક્ષમતા વધારાનો અહેવાલ કેટલો સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "ગત મહિનાની સરખામણીમાં સ્થાનિક સિરેમિક ટાઇલ ઉત્પાદકો દ્વારા કાચા માલની ઉપાડ કેવી છે?",
-                "options": [
-                  "ઘણી ઓછી",
-                  "ઓછી",
-                  "સ્થિર",
-                  "વધુ",
-                  "ઘણી વધુ"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "ક્લસ્ટર બ્રાન્ચ બેન્કર",
-            "questions": {
-              "banker.q1": {
-                "text": "તમારા અનુભવ મુજબ સોમાની સિરેમિક્સ દ્વારા ક્ષમતા વધારાનો અહેવાલ કેટલો સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું છેલ્લા ૨-૪ અઠવાડિયામાં સ્થાનિક સિરેમિક એકમો દ્વારા વિસ્તરણ માટે વર્કિંગ કેપિટલ લિમિટ વધારવાની માંગણી કરવામાં આવી છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash-lite",
-      "prompt_version": "poll-v1"
-    },
     "5df302ec6454": {
       "no_poll": false,
       "hypothesis": "Record rail freight dispatches from Morbi indicate high outward movement of finished ceramic tiles, reducing factory inventory and accelerating cash/receivables realization.",
@@ -17427,6 +17656,299 @@
       "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
+    "1d579bd5ecdb": {
+      "no_poll": false,
+      "hypothesis": "Policy approvals are translating into fresh capex orders, improved banker confidence, and enhanced credit requests for textile units in Surat.",
+      "event_phrase": "approval of 627 applications under the Gujarat Textile Policy",
+      "roles": [
+        {
+          "role": "banker",
+          "label": "Textile SME Credit Officer",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported approval of 627 applications under the Gujarat Textile Policy accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have textile units requested fresh term loans or limit enhancements for capital expansion in the last 4 weeks?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q3",
+              "type": "scale5",
+              "text": "How have ad-hoc credit requests for subsidy bridge-funding moved over the past month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "operator",
+          "label": "Weaving & Processing Unit Owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported approval of 627 applications under the Gujarat Textile Policy accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "margin",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "yes_no_notseen",
+              "text": "Have you placed machinery orders or initiated expansion plans following recent policy approval updates?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "What is the status of government subsidy disbursals or interest subvention credits into your loan accounts?",
+              "options": [
+                "Received funds",
+                "Sanctioned but pending payout",
+                "No movement / Rejected",
+                "Not applied"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Received funds",
+                "Sanctioned but pending payout"
+              ],
+              "contradicts": [
+                "No movement / Rejected"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Textile Machinery & Spares Supplier",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported approval of 627 applications under the Gujarat Textile Policy accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How has the order book for new looms, processing machinery, or automation equipment changed compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "banker": {
+            "label": "ટેક્ષટાઇલ SME ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું ગુજરાત ટેક્સટાઈલ નીતિ હેઠળ ૬૨૭ અરજીઓની મંજૂરીનો રિપોર્ટ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું ટેક્સટાઈલ એકમોએ છેલ્લા ૪ અઠવાડિયામાં કેપિટલ એક્સપાન્શન માટે નવી ટર્મ લોન અથવા મર્યાદા વધારવાની વિનંતી કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "banker.q3": {
+                "text": "છેલ્લા એક મહિનામાં સબસીડી બ્રિજ-ફંડિંગ માટેની એડ-હોક ક્રેડિટ વિનંતીઓમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              }
+            }
+          },
+          "operator": {
+            "label": "વીવિંગ અને પ્રોસેસિંગ યુનિટ માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું ગુજરાત ટેક્સટાઈલ નીતિ હેઠળ ૬૨૭ અરજીઓની મંજૂરીનો રિપોર્ટ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "શું તમે તાજેતરની નીતિ મંજૂરી પછી મશીનરી ઓર્ડર આપ્યા છે કે વિસ્તરણ યોજનાઓ શરૂ કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "તમારા લોન ખાતામાં સરકારી સબસીડી ચૂકવણી અથવા વ્યાજ સહાય જમા થવાની સ્થિતિ શું છે?",
+                "options": [
+                  "નાણાં મળ્યા",
+                  "મંજૂર પરંતુ ચૂકવણી બાકી",
+                  "કોઈ હલચલ નથી / અસ્વીકૃત",
+                  "અરજી કરી નથી"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "ટેક્ષટાઇલ મશીનરી અને સ્પેરપાર્ટ્સ સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું ગુજરાત ટેક્સટાઈલ નીતિ હેઠળ ૬૨૭ અરજીઓની મંજૂરીનો રિપોર્ટ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "ગયા મહિનાની સરખામણીમાં નવા લૂમ્સ, પ્રોસેસિંગ મશીનરી કે ઓટોમેશન ઇક્વિપમેન્ટના ઓર્ડરમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
     "71350aa24679": {
       "no_poll": false,
       "hypothesis": "Crude oil drop has translated to lower POY/FDY and yarn prices, expanding margins for weavers and texturisers.",
@@ -18498,302 +19020,6 @@
         }
       },
       "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "7b6f123cdaf6": {
-      "no_poll": false,
-      "hypothesis": "Approval of 627 textile policy applications has led to increased capital expenditure, machinery orders, and improved credit sentiment among Surat MMF and weaving units.",
-      "event_phrase": "approval of 627 textile policy applications",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Weaving / Processing Unit Owner",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported approval of 627 textile policy applications accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How has your machinery or capex investment changed compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "higher",
-              "contradicts_if": "lower"
-            },
-            {
-              "id": "operator.q3",
-              "type": "yes_no_notseen",
-              "text": "Have you received official sanction or disbursement letters for textile policy incentives recently?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "yes",
-              "contradicts_if": "no"
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Textile Machinery / Spares Supplier",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported approval of 627 textile policy applications accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How are your equipment orders and inquiries from Surat weaving units compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "higher",
-              "contradicts_if": "lower"
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Surat Industrial Branch Banker",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported approval of 627 textile policy applications accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "scale5",
-              "text": "How are term loan or capex credit enhancement requests from textile clients compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "higher",
-              "contradicts_if": "lower"
-            },
-            {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have you observed any improvement in SMA-0/1 slippages for textile borrowers?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "yes",
-              "contradicts_if": "no"
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "વીવિંગ / પ્રોસેસિંગ યુનિટ માલિક",
-            "questions": {
-              "operator.q1": {
-                "text": "શું ટેક્સટાઇલ નીતિ હેઠળ ૬૨૭ અરજીઓ મંજૂર થયાના અહેવાલ તમારા અનુભવમાં સાચા છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "ગત મહિનાની સરખામણીમાં તમારું મશીનરી કે કેપેક્સ રોકાણ કેવું રહ્યું છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "સરખું",
-                  "વધુ",
-                  "ઘણું વધુ"
-                ]
-              },
-              "operator.q3": {
-                "text": "શું તમને તાજેતરમાં ટેક્સટાઇલ નીતિના પ્રોત્સાહનો માટે સત્તાવાર મંજૂરી કે સહાયના પત્રો મળ્યા છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "ટેક્સટાઇલ મશીનરી / સ્પેરપાર્ટ્સ સપ્લાયર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું ટેક્સટાઇલ નીતિ હેઠળ ૬૨૭ અરજીઓ મંજૂર થયાના અહેવાલ તમારા અનુભવમાં સાચા છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "ગત મહિનાની સરખામણીમાં સુરતના વીવિંગ યુનિટો પાસેથી મશીનરીના ઓર્ડર અને પૂછપરછ કેવી છે?",
-                "options": [
-                  "ઘણા ઓછા",
-                  "ઓછા",
-                  "સરખા",
-                  "વધુ",
-                  "ઘણા વધુ"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સુરત ઔદ્યોગિક શાખા બેંકર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું ટેક્સટાઇલ નીતિ હેઠળ ૬૨૭ અરજીઓ મંજૂર થયાના અહેવાલ તમારા અનુભવમાં સાચા છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "ગત મહિનાની સરખામણીમાં ટેક્સટાઇલ ગ્રાહકો તરફથી ટર્મ લોન અથવા કેપેક્સ ક્રેડિટની માંગ કેવી છે?",
-                "options": [
-                  "ઘણી ઓછી",
-                  "ઓછી",
-                  "સરખી",
-                  "વધુ",
-                  "ઘણી વધુ"
-                ]
-              },
-              "banker.q3": {
-                "text": "શું ટેક્સટાઇલ ધિરાણકર્તાઓમાં SMA-0/1 ઓવરડ્યુઝમાં કોઈ સુધારો જોવા મળ્યો છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     }
   }
