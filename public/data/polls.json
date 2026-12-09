@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:09:17.067Z",
+  "generated_at": "2026-12-09T01:22:58.764Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,8 +12,8 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 70,
-    "with_poll": 66,
+    "cards": 67,
+    "with_poll": 63,
     "no_poll": 4,
     "pending": 0
   },
@@ -1984,6 +1984,333 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
+    "0e2fb5434106": {
+      "no_poll": false,
+      "hypothesis": "Unauthorized textile dyeing units in Surat continue to run discreetly despite municipal notices, risking sudden utility cutoffs and payment disruptions.",
+      "event_phrase": "resumption of operations by unauthorized textile dyeing units",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Textile dyeing & processing house operator",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported resumption of operations by unauthorized textile dyeing units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How has local municipal or GPCB inspection frequency changed at dyeing facilities in the past 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "Increased enforcement indicates active crackdowns on unauthorized operations.",
+              "contradicts_if": "Decreased enforcement suggests no active administrative follow-through."
+            },
+            {
+              "id": "operator.q3",
+              "type": "yes_no_notseen",
+              "text": "Have you seen power or water disconnections by authorities at dyeing units in your cluster recently?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Confirming municipal/utility action against unauthorized dyeing mills.",
+              "contradicts_if": "Shows lack of actual physical enforcement against units."
+            }
+          ]
+        },
+        {
+          "role": "buyer",
+          "label": "Grey-fabric trader / Ring Road merchant",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "buyer.q1",
+              "type": "accuracy",
+              "text": "Is the reported resumption of operations by unauthorized textile dyeing units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "buyer.q2",
+              "type": "choice",
+              "text": "What is the primary operational status of your contracted dyeing and processing job-workers?",
+              "options": [
+                "Running normally",
+                "Running night-shifts/discreetly",
+                "Halted due to notices",
+                "Shifted to compliant units"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Running night-shifts/discreetly",
+                "Halted due to notices"
+              ],
+              "contradicts": [
+                "Running normally"
+              ],
+              "supports_if": "Indicates disruption or covert operations among non-compliant dyeing units.",
+              "contradicts_if": "Indicates no regulatory friction or disruption observed."
+            },
+            {
+              "id": "buyer.q3",
+              "type": "scale5",
+              "text": "How have dyeing job-work charges changed across small process houses over the last 4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Lower",
+                "Much lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Unauthorized units discounting charges to attract quick cash volume.",
+              "contradicts_if": "Compliant capacity commanding pricing power due to closures."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "SME credit officer (Textile cluster)",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported resumption of operations by unauthorized textile dyeing units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "scale5",
+              "text": "How have cheque bounces or ECS mandate returns trended among small dyeing/processing borrowers recently?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "Enforcement and cash-flow stress translating into repayment defaults.",
+              "contradicts_if": "Debt service remains smooth with no regulatory distress."
+            },
+            {
+              "id": "banker.q3",
+              "type": "choice",
+              "text": "Have dyeing unit borrowers requested ad-hoc limits or reported delayed stock submissions due to plant checks?",
+              "options": [
+                "Widespread requests",
+                "Isolated cases",
+                "None seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Widespread requests",
+                "Isolated cases"
+              ],
+              "contradicts": [
+                "None seen"
+              ],
+              "supports_if": "Working capital disruptions visible in banking channels.",
+              "contradicts_if": "Working capital usage is entirely normal."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "ટેક્સટાઇલ ડાઇંગ અને પ્રોસેસિંગ હાઉસ ઓપરેટર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું બિનઅધિકૃત ટેક્સટાઇલ ડાઇંગ એકમો ફરી શરૂ થવાના અહેવાલ તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં ડાઇંગ એકમો પર મ્યુનિસિપલ કે GPCB તપાસણીની આવૃત્તિમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ખૂબ ઓછી",
+                  "ઓછી",
+                  "તેટલી જ",
+                  "વધુ",
+                  "ખૂબ વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "શું તમે તાજેતરમાં તમારા ક્લસ્ટરમાં ડાઇંગ એકમો પર તંત્ર દ્વારા વીજળી કે પાણીના કનેક્શન કાપતા જોયા છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "buyer": {
+            "label": "ગ્રે-કાપડ વેપારી / રિંગ રોડ મર્ચન્ટ",
+            "questions": {
+              "buyer.q1": {
+                "text": "શું બિનઅધિકૃત ટેક્સટાઇલ ડાઇંગ એકમો ફરી શરૂ થવાના અહેવાલ તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "buyer.q2": {
+                "text": "તમારા ડાઇંગ અને પ્રોસેસિંગ જોબ-વર્કર્સની પ્રાથમિક ઓપરેટિંગ સ્થિતિ શું છે?",
+                "options": [
+                  "સામાન્ય રીતે ચાલુ",
+                  "નાઇટ-શિફ્ટ/છૂપી રીતે ચાલુ",
+                  "નોટિસને કારણે બંધ",
+                  "માન્યતા પ્રાપ્ત એકમોમાં ખસેડાયા"
+                ]
+              },
+              "buyer.q3": {
+                "text": "છેલ્લા ૪ અઠવાડિયામાં નાના પ્રોસેસિંગ ગૃહોમાં ડાઇંગ જોબ-વર્કના ભાવમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ખૂબ ઘટાડો",
+                  "ઘટાડો",
+                  "તેટલા જ",
+                  "વધારો",
+                  "ખૂબ વધારો"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "SME ક્રેડિટ ઓફિસર (ટેક્સટાઇલ ક્લસ્ટર)",
+            "questions": {
+              "banker.q1": {
+                "text": "શું બિનઅધિકૃત ટેક્સટાઇલ ડાઇંગ એકમો ફરી શરૂ થવાના અહેવાલ તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "તાજેતરમાં નાના ડાઇંગ/પ્રોસેસિંગ ઉધારકર્તાઓમાં ચેક બાઉન્સ કે ECS રિટર્નમાં કેવો ટ્રેન્ડ જોવા મળ્યો છે?",
+                "options": [
+                  "ખૂબ ઓછો",
+                  "ઓછો",
+                  "તેટલો જ",
+                  "વધુ",
+                  "ખૂબ વધુ"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું ડાઇંગ એકમના ઉધારકર્તાઓએ એડ-હોક લિમિટની વિનંતી કરી છે કે પ્લાન્ટ ચેકિંગને કારણે સ્ટોક સ્ટેટમેન્ટમાં વિલંબ કર્યો છે?",
+                "options": [
+                  "મોટા પાયે વિનંતીઓ",
+                  "છૂટાછવાયા કિસ્સા",
+                  "કંઈ જોવા મળ્યું નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.8-flash",
+      "prompt_version": "poll-v1"
+    },
     "884fb7020025": {
       "no_poll": false,
       "hypothesis": "Breakdown in collective gas bargaining is forcing Morbi tile units to shift individually to alternative fuels (propane/LPG) or face higher PNG input costs, straining working capital.",
@@ -2241,554 +2568,6 @@
                   "હા",
                   "ના",
                   "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "c501802bfc47": {
-      "no_poll": false,
-      "hypothesis": "Policy subsidy delays and trapped capital in Surat garment units are leading to stretched working capital cycles, delayed supplier payments, and increased credit facility utilization.",
-      "event_phrase": "uncertainty and investment delays from textile policy changes",
-      "roles": [
-        {
-          "role": "banker",
-          "label": "Surat textile credit manager",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported uncertainty and investment delays from textile policy changes accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "How have ad-hoc working capital or enhancement requests from garment/textile units changed in the last 4 weeks?",
-              "options": [
-                "Increased significantly",
-                "Increased slightly",
-                "Unchanged",
-                "Decreased"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Increased significantly",
-                "Increased slightly"
-              ],
-              "contradicts": [
-                "Decreased"
-              ],
-              "supports_if": "Units are facing liquidity pressure due to trapped capital.",
-              "contradicts_if": "Units have sufficient liquidity and do not need extra credit limits."
-            },
-            {
-              "id": "banker.q3",
-              "type": "choice",
-              "text": "What trend are you observing in SMA-0/1 slippages among garment and processing borrowers?",
-              "options": [
-                "Rising slippages",
-                "Stable / no change",
-                "Improving repayment"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "Rising slippages"
-              ],
-              "contradicts": [
-                "Improving repayment"
-              ],
-              "supports_if": "Trapped capital is impacting debt servicing ability.",
-              "contradicts_if": "Borrowers are maintaining healthy cash flows."
-            }
-          ]
-        },
-        {
-          "role": "operator",
-          "label": "Garment unit operator",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported uncertainty and investment delays from textile policy changes accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "What is the current status of government policy subsidy releases for your unit/expansions?",
-              "options": [
-                "Delayed beyond 3 months",
-                "Slightly delayed",
-                "Received on time",
-                "Not applicable"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Delayed beyond 3 months",
-                "Slightly delayed"
-              ],
-              "contradicts": [
-                "Received on time"
-              ],
-              "supports_if": "Capital subsidy inflow is blocked or delayed.",
-              "contradicts_if": "Subsidies are flowing smoothly as per schedule."
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How have payment credit days allowed to your buyers changed in the past 30 days?",
-              "options": [
-                "Much longer",
-                "Longer",
-                "Same",
-                "Shorter",
-                "Much shorter"
-              ],
-              "mechanism": "creditors",
-              "supports": [
-                "Much longer",
-                "Longer"
-              ],
-              "contradicts": [
-                "Shorter",
-                "Much shorter"
-              ],
-              "supports_if": "Receivables are stretching across the chain due to liquidity tightness.",
-              "contradicts_if": "Working capital collection terms are improving."
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Fabric / processing job-worker supplier",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported uncertainty and investment delays from textile policy changes accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "choice",
-              "text": "Are garment unit buyers asking for extended credit terms on fabric/processing orders?",
-              "options": [
-                "Yes, demanding longer credit",
-                "No, normal terms",
-                "Paying in advance / cash"
-              ],
-              "mechanism": "creditors",
-              "supports": [
-                "Yes, demanding longer credit"
-              ],
-              "contradicts": [
-                "Paying in advance / cash"
-              ],
-              "supports_if": "Garment buyers are passing liquidity stress backward to suppliers.",
-              "contradicts_if": "Buyers have strong cash positions."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "banker": {
-            "label": "સુરત ટેક્સટાઇલ ક્રેડિટ મેનેજર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું ટેક્સટાઇલ નીતિના ફેરફારોથી અસ્થિરતા અને રોકાણમાં વિલંબનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q3": {
-                "text": "ગારમેન્ટ અને પ્રોસેસિંગ કરજદારોમાં SMA-0/1 સ્લિપેજમાં તમે કયો ટ્રેન્ડ જોઈ રહ્યા છો?",
-                "options": [
-                  "વધતી જતી સ્લિપેજ",
-                  "સ્થિર / કોઈ ફેરફાર નહીં",
-                  "ચુકવણીમાં સુધારો"
-                ]
-              }
-            }
-          },
-          "operator": {
-            "label": "ગારમેન્ટ યુનિટ ઓપરેટર",
-            "questions": {
-              "operator.q1": {
-                "text": "શું ટેક્સટાઇલ નીતિના ફેરફારોથી અસ્થિરતા અને રોકાણમાં વિલંબનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "તમારા યુનિટ/વિસ્તરણ માટે સરકારી નીતિ સબસિડી મળવાની હાલની સ્થિતિ શું છે?",
-                "options": [
-                  "3 મહિનાથી વધુ વિલંબિત",
-                  "થોડો વિલંબ",
-                  "સમયસર મળી ગઈ",
-                  "લાગુ પડતું નથી"
-                ]
-              },
-              "operator.q3": {
-                "text": "છેલ્લા 30 દિવસમાં તમારા ગ્રાહકોને આપવામાં આવતી પેમેન્ટ ક્રેડિટ મુદતમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણી લાંબી",
-                  "લાંબી",
-                  "સરખી",
-                  "ટૂંકી",
-                  "ઘણી ટૂંકી"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "કાપડ / પ્રોસેસિંગ જોબ-વર્ક સપ્લાયર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું ટેક્સટાઇલ નીતિના ફેરફારોથી અસ્થિરતા અને રોકાણમાં વિલંબનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "શું ગારમેન્ટ યુનિટ ખરીદદારો કાપડ/પ્રોસેસિંગ ઓર્ડર પર વધુ ક્રેડિટ મુદતની માંગ કરી રહ્યા છે?",
-                "options": [
-                  "હા, વધુ ક્રેડિટની માંગ કરી રહ્યા છે",
-                  "ના, સામાન્ય શરતો",
-                  "એડવાન્સ / રોકડમાં ચૂકવણી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "e642bbd36390": {
-      "no_poll": false,
-      "hypothesis": "Policy amendment delays are freezing capex expansions and creating cash flow stress due to pending incentive disbursements.",
-      "event_phrase": "delay in Gujarat Textile Policy 2024 amendments",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Weaving & Processing unit owner",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported delay in Gujarat Textile Policy 2024 amendments accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "How have your planned capital expenditure or expansion decisions been affected in the last 4 weeks?",
-              "options": [
-                "Put on hold",
-                "Proceeding as planned",
-                "Scaled down",
-                "Not applicable"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Put on hold",
-                "Scaled down"
-              ],
-              "contradicts": [
-                "Proceeding as planned"
-              ],
-              "supports_if": "Units are freezing capex due to policy uncertainty.",
-              "contradicts_if": "Units are proceeding with expansion despite delays."
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "How are delayed policy incentives impacting your current working capital position?",
-              "options": [
-                "Severe cash tightness",
-                "Moderate pressure",
-                "No impact",
-                "Managing via bank credit"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Severe cash tightness",
-                "Moderate pressure"
-              ],
-              "contradicts": [
-                "No impact"
-              ],
-              "supports_if": "Delayed incentives are directly straining liquidity.",
-              "contradicts_if": "Liquidity remains unaffected by policy delays."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Surat MSME credit officer",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported delay in Gujarat Textile Policy 2024 amendments accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "Have textile borrowers requested ad-hoc limits or term loan restructuring in the last 4 weeks?",
-              "options": [
-                "Significant rise",
-                "Slight increase",
-                "No change",
-                "Decrease"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Significant rise",
-                "Slight increase"
-              ],
-              "contradicts": [
-                "No change",
-                "Decrease"
-              ],
-              "supports_if": "Borrowers need bridging finance due to subsidy delays.",
-              "contradicts_if": "Credit demand/restructuring requests remain stable."
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Textile machinery supplier",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported delay in Gujarat Textile Policy 2024 amendments accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How are new machinery inquiry and order volumes compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "Machinery orders are dropping due to subsidy uncertainty.",
-              "contradicts_if": "Machinery sales remain robust."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "વણાટ અને પ્રોસેસિંગ યુનિટના માલિક",
-            "questions": {
-              "operator.q1": {
-                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ટેક્સટાઇલ પોલિસી ૨૦૨૪ના સુધારામાં વિલંબના અહેવાલ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા ૪ અઠવાડિયામાં તમારા આયોજિત મૂડી રોકાણ (Capex) અથવા વિસ્તરણના નિર્ણયો પર કેવી અસર પડી છે?",
-                "options": [
-                  "મૌકૂફ રાખેલ છે",
-                  "આયોજન મુજબ ચાલુ છે",
-                  "ઘટાડવામાં આવેલ છે",
-                  "લાગુ પડતું નથી"
-                ]
-              },
-              "operator.q3": {
-                "text": "પોલિસી પ્રોત્સાહનોમાં વિલંબથી તમારી કાર્યકારી મૂડી (Working Capital) ની સ્થિતિ પર કેવી અસર પડી રહી છે?",
-                "options": [
-                  "ગંભીર રોકડ તંગી",
-                  "મધ્યમ દબાણ",
-                  "કોઈ અસર નથી",
-                  "બેંક ક્રેડિટ દ્વારા સંચાલન"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સુરત MSME ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ટેક્સટાઇલ પોલિસી ૨૦૨૪ના સુધારામાં વિલંબના અહેવાલ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું ટેક્સટાઈલ ઉધારકર્તાઓએ છેલ્લા ૪ અઠવાડિયામાં એડ-હોક મર્યાદા અથવા ટર્મ લોન પુનઃરચના માટે વિનંતી કરી છે?",
-                "options": [
-                  "નોંધપાત્ર વધારો",
-                  "સહેજ વધારો",
-                  "કોઈ ફેરફાર નહીં",
-                  "ઘટાડો"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "ટેક્સટાઇલ મશીનરી સપ્લાયર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ટેક્સટાઇલ પોલિસી ૨૦૨૪ના સુધારામાં વિલંબના અહેવાલ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "ગયેલા મહિનાની સરખામણીમાં નવી મશીનરીની પૂછપરછ અને ઓર્ડરની માત્રા કેવી છે?",
-                "options": [
-                  "ઘણી ઓછી",
-                  "ઓછી",
-                  "સમાન",
-                  "વધુ",
-                  "ઘણી વધારે"
                 ]
               }
             }
@@ -12213,506 +11992,6 @@
                   "સીધું બ્રાન્ડ એક્વિઝિશન",
                   "પોતાનો નવો પ્લાન્ટ સ્થાપવો",
                   "કોઈ સક્રિય હલચલ નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "ad48975ddfcf": {
-      "no_poll": false,
-      "hypothesis": "Surat textile printing houses have successfully enforced a 15% rate hike and tightened receivable cycles to 45 days post-Diwali.",
-      "event_phrase": "15% printing rate hike and 45-day payment terms",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Textile processing & printing unit owner",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported 15% printing rate hike and 45-day payment term accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "margin",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How has your average realization cycle for printing bills changed in the last 3-4 weeks?",
-              "options": [
-                "Below 45 days",
-                "Around 45 days",
-                "60-75 days",
-                "90 days",
-                "Above 90 days"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Below 45 days",
-                "Around 45 days"
-              ],
-              "contradicts": [
-                "90 days",
-                "Above 90 days"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        },
-        {
-          "role": "buyer",
-          "label": "Grey-fabric trader / dress-material seller",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "buyer.q1",
-              "type": "accuracy",
-              "text": "Is the reported 15% printing rate hike and 45-day payment term accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "buyer.q2",
-              "type": "scale5",
-              "text": "How much are processing houses charging you for printing compared to pre-Diwali rates?",
-              "options": [
-                "No change",
-                "5-10% higher",
-                "10-15% higher",
-                "Over 15% higher",
-                "Negotiated lower"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "10-15% higher",
-                "Over 15% higher"
-              ],
-              "contradicts": [
-                "No change",
-                "Negotiated lower"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Surat MMF cluster credit manager",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported 15% printing rate hike and 45-day payment term accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "How are processing unit borrowers utilizing their working capital limits post-Diwali?",
-              "options": [
-                "Utilisation dropped due to better cash flow",
-                "Utilisation stable",
-                "Utilisation elevated due to delayed trader payments"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Utilisation dropped due to better cash flow"
-              ],
-              "contradicts": [
-                "Utilisation elevated due to delayed trader payments"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "ટેક્સટાઇલ પ્રોસેસિંગ અને પ્રિન્ટિંગ યુનિટ માલિક",
-            "questions": {
-              "operator.q1": {
-                "text": "તમારા અનુભવ મુજબ શું પ્રિન્ટિંગ દર ૧૫% વધારા અને ૪૫-દિવસની ચુકવણીની શરતનો અહેવાલ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા ૩-૪ અઠવાડિયામાં પ્રિન્ટિંગ બિલની વસૂલાતનું સરેરાશ ચક્ર કેવી રીતે બદલાયું છે?",
-                "options": [
-                  "૪૫ દિવસથી ઓછું",
-                  "આશરે ૪૫ દિવસ",
-                  "૬૦-૭૫ દિવસ",
-                  "૯૦ દિવસ",
-                  "૯૦ દિવસથી વધુ"
-                ]
-              }
-            }
-          },
-          "buyer": {
-            "label": "ગ્રે-ફેબ્રિક વેપારી / ડ્રેસ-મટીરિયલ વેચનાર",
-            "questions": {
-              "buyer.q1": {
-                "text": "તમારા અનુભવ મુજબ શું પ્રિન્ટિંગ દર ૧૫% વધારા અને ૪૫-દિવસની ચુકવણીની શરતનો અહેવાલ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "buyer.q2": {
-                "text": "દીવાળી પહેલાના દરોની સરખામણીમાં પ્રોસેસિંગ હાઉસિસ પ્રિન્ટિંગ માટે કેટલો ચાર્જ લઈ રહ્યા છે?",
-                "options": [
-                  "કોઈ ફેરફાર નહીં",
-                  "૫-૧૦% વધુ",
-                  "૧૦-૧૫% વધુ",
-                  "૧૫% કરતા વધુ",
-                  "વાટાઘાટો કરીને ઓછો કર્યો"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સુરત એમએમએફ ક્લસ્ટર ક્રેડિટ મેનેજર",
-            "questions": {
-              "banker.q1": {
-                "text": "તમારા અનુભવ મુજબ શું પ્રિન્ટિંગ દર ૧૫% વધારા અને ૪૫-દિવસની ચુકવણીની શરતનો અહેવાલ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "દીવાળી પછી પ્રોસેસિંગ યુનિટના ધિરાણકર્તાઓ તેમની વર્કિંગ કેપિટલ લિમિટનો ઉપયોગ કેવી રીતે કરી રહ્યા છે?",
-                "options": [
-                  "વધુ સારી રોકડ પ્રવાહને કારણે ઉપયોગ ઘટ્યો",
-                  "ઉપયોગ સ્થિર છે",
-                  "વેપારીઓની વિલંબિત ચુકવણીને કારણે ઉપયોગ વધ્યો"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash-lite",
-      "prompt_version": "poll-v1"
-    },
-    "5177389da7be": {
-      "no_poll": false,
-      "hypothesis": "The Textile Ministry's capacity database drive is actively rolling out in Surat, causing weavers and processors to register looms and align formal records.",
-      "event_phrase": "Textile Ministry capacity database drive",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Weaving unit owner (Water-jet / Powerloom)",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported Textile Ministry capacity database drive accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "The drive is actively being enforced or implemented locally.",
-              "contradicts_if": "There is no local drive or it is exaggerated."
-            },
-            {
-              "id": "operator.q2",
-              "type": "yes_no_notseen",
-              "text": "Have local textile associations issued notices or guidance to register unit production capacity?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "Local cluster bodies are actively driving compliance.",
-              "contradicts_if": "No official communication or drive is happening on the ground."
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "How are unrecorded grey fabric production lines being handled this month?",
-              "options": [
-                "Normalizing records to portal",
-                "Pausing unrecorded looms",
-                "No operational change",
-                "Not seen"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Normalizing records to portal",
-                "Pausing unrecorded looms"
-              ],
-              "contradicts": [
-                "No operational change"
-              ],
-              "supports_if": "Weavers are altering operations or formalizing capacity to comply.",
-              "contradicts_if": "Business continues without any adjustments."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "SME credit manager (Surat textile cluster)",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported Textile Ministry capacity database drive accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "Bankers are seeing borrowers react to the database drive.",
-              "contradicts_if": "No bank-level impact or knowledge of the drive."
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "Have borrowers requested stock-statement reconciliations to match declared loom capacities recently?",
-              "options": [
-                "Increased significantly",
-                "Slight increase",
-                "No change",
-                "Not seen"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Increased significantly",
-                "Slight increase"
-              ],
-              "contradicts": [
-                "No change"
-              ],
-              "supports_if": "Borrowers are aligning bank stock statements with database figures.",
-              "contradicts_if": "No changes in stock reporting behavior."
-            }
-          ]
-        },
-        {
-          "role": "consultant",
-          "label": "Textile GST / compliance consultant",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "consultant.q1",
-              "type": "accuracy",
-              "text": "Is the reported Textile Ministry capacity database drive accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "Consultants are helping units register for the drive.",
-              "contradicts_if": "No client queries regarding capacity registration."
-            },
-            {
-              "id": "consultant.q2",
-              "type": "scale5",
-              "text": "How have client requests for loom capacity audit and portal filings changed over the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower",
-                "Same"
-              ],
-              "supports_if": "Firms are seeking compliance help for capacity declaration.",
-              "contradicts_if": "Demand for compliance assistance has not picked up."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "વીવિંગ યુનિટ માલિક (વોટર-જેટ / પાવરલૂમ)",
-            "questions": {
-              "operator.q1": {
-                "text": "શું કાપડ મંત્રાલયની ક્ષમતા ડેટાબેઝ ઝુંબેશનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "શું સ્થાનિક ટેક્સટાઇલ એસોસિએશનોએ ઉત્પાદન ક્ષમતા નોંધણી માટે સૂચનાઓ આપી છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              },
-              "operator.q3": {
-                "text": "આ મહિને અનરજિસ્ટર્ડ ગ્રે કાપડ ઉત્પાદન લાઇન કેવી રીતે સંચાલિત કરવામાં આવી રહી છે?",
-                "options": [
-                  "પોર્ટલ સાથે રેકોર્ડ સમાન કરવા",
-                  "અનરજિસ્ટર્ડ લૂમ્સ બંધ કરવા",
-                  "કોઈ ફેરફાર નહીં",
-                  "જોવા મળ્યું નથી"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "SME ક્રેડિટ મેનેજર (સુરત ટેક્સટાઇલ ક્લસ્ટર)",
-            "questions": {
-              "banker.q1": {
-                "text": "શું કાપડ મંત્રાલયની ક્ષમતા ડેટાબેઝ ઝુંબેશનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું તાજેતરમાં બોરોઅર્સે લૂમ ક્ષમતા મેળવવા માટે સ્ટોક સ્ટેટમેન્ટ મેળવવાની વિનંતી કરી છે?",
-                "options": [
-                  "ખૂબ વધી છે",
-                  "થોડી વધી છે",
-                  "કોઈ ફેરફાર નથી",
-                  "જોવા મળ્યું નથી"
-                ]
-              }
-            }
-          },
-          "consultant": {
-            "label": "ટેક્સટાઇલ GST / કમ્પ્લાયન્સ કન્સલ્ટન્ટ",
-            "questions": {
-              "consultant.q1": {
-                "text": "શું કાપડ મંત્રાલયની ક્ષમતા ડેટાબેઝ ઝુંબેશનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "consultant.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં લૂમ ક્ષમતા ઓડિટ અને પોર્ટલ ફાઇલિંગ માટે ગ્રાહકની વિનંતીઓમાં કેવો ફેરફાર થયો છે?",
-                "options": [
-                  "ખૂબ ઓછું",
-                  "ઓછું",
-                  "સરખું",
-                  "વધુ",
-                  "ખૂબ વધુ"
                 ]
               }
             }
