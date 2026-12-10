@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:23:46.214Z",
+  "generated_at": "2026-12-10T08:55:23.100Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,12 +12,310 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 75,
-    "with_poll": 70,
-    "no_poll": 5,
+    "cards": 77,
+    "with_poll": 71,
+    "no_poll": 6,
     "pending": 0
   },
   "polls": {
+    "1fb50e550d58": {
+      "no_poll": false,
+      "hypothesis": "Low occupancy at Surat Diamond Bourse (SDB) reflects reluctance or financial stress among diamond firms, leading to muted office fit-outs and potential commercial real estate loan stress.",
+      "event_phrase": "low operational occupancy at Surat Diamond Bourse",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Diamond trading / exporting firm",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported low operational occupancy at Surat Diamond Bourse accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "choice",
+              "text": "What is the current status of your office space in SDB?",
+              "options": [
+                "Operational",
+                "Fit-out in progress",
+                "Delayed / On hold",
+                "Not planning to shift"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Delayed / On hold",
+                "Not planning to shift"
+              ],
+              "contradicts": [
+                "Operational",
+                "Fit-out in progress"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has active trading movement shifted from Mumbai (BKC) to SDB in the last 4 weeks?",
+              "options": [
+                "Much lower than expected",
+                "Lower than expected",
+                "As expected",
+                "Higher than expected",
+                "Much higher than expected"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Much lower than expected",
+                "Lower than expected"
+              ],
+              "contradicts": [
+                "Higher than expected",
+                "Much higher than expected"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Diamond cluster credit manager",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported low operational occupancy at Surat Diamond Bourse accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "Are you observing restructuring or extension requests on commercial real estate loans for SDB offices?",
+              "options": [
+                "High increase",
+                "Moderate increase",
+                "No change",
+                "Decrease"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "High increase",
+                "Moderate increase"
+              ],
+              "contradicts": [
+                "No change",
+                "Decrease"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q3",
+              "type": "yes_no_notseen",
+              "text": "Have SMA-0/1 slippages risen among diamond units holding SDB commercial assets in the last month?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "consultant",
+          "label": "Commercial interior contractor / Broker",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "consultant.q1",
+              "type": "accuracy",
+              "text": "Is the reported low operational occupancy at Surat Diamond Bourse accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "consultant.q2",
+              "type": "scale5",
+              "text": "How are new office fit-out orders at SDB trending compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "ડાયમંડ ટ્રેડિંગ / એક્સપોર્ટિંગ પેઢી",
+            "questions": {
+              "operator.q1": {
+                "text": "શું સુરત ડાયમંડ બુર્સમાં ઓછી ઓફિસ કાર્યરત હોવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "SDB માં તમારી ઓફિસ સ્પેસની વર્તમાન સ્થિતિ શું છે?",
+                "options": [
+                  "કાર્યરત (ઓપરેશનલ)",
+                  "ફિટ-આઉટ ચાલુ છે",
+                  "વિલંબિત / મુલતવી",
+                  "શિફ્ટ થવાની યોજના નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા 4 અઠવાડિયામાં મુંબઈ (BKC) થી SDB તરફ સક્રિય વેપારનું શિફ્ટિંગ કેવું રહ્યું છે?",
+                "options": [
+                  "અપેક્ષા કરતાં ઘણું ઓછું",
+                  "અપેક્ષા કરતાં ઓછું",
+                  "અપેક્ષા મુજબ",
+                  "અપેક્ષા કરતાં વધુ",
+                  "અપેક્ષા કરતાં ઘણું વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ડાયમંડ ક્લસ્ટર ક્રેડિટ મેનેજર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું સુરત ડાયમંડ બુર્સમાં ઓછી ઓફિસ કાર્યરત હોવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું તમે SDB ઓફિસો માટેની કોમર્શિયલ રિયલ એસ્ટેટ લોનમાં પુનર્ગઠન અથવા મુદત વધારવાની માંગ જોઈ રહ્યા છો?",
+                "options": [
+                  "મોટો વધારો",
+                  "મધ્યમ વધારો",
+                  "કોઈ ફેરફાર નહીં",
+                  "ઘટાડો"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું છેલ્લા મહિનામાં SDB મિલકત ધરાવતા હીરા એકમોમાં SMA-0/1 સ્લિપેજ વધ્યા છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "consultant": {
+            "label": "કોમર્શિયલ ઈન્ટિરિયર કન્ટ્રાક્ટર / બ્રોકર",
+            "questions": {
+              "consultant.q1": {
+                "text": "શું સુરત ડાયમંડ બુર્સમાં ઓછી ઓફિસ કાર્યરત હોવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "consultant.q2": {
+                "text": "છેલ્લા મહિનાની સરખામણીમાં SDB માં નવી ઓફિસ ફિટ-આઉટ કામના ઓર્ડર કેવા રહ્યા છે?",
+                "options": [
+                  "ઘણા ઓછા",
+                  "ઓછા",
+                  "સરખા",
+                  "વધુ",
+                  "ઘણા વધુ"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
     "bef03e97b248": {
       "no_poll": false,
       "hypothesis": "Enforcement of Disturbed Areas Act rules is preventing new/rented textile traders from obtaining GST registrations, stalling new shop rollouts and credit demand.",
@@ -1984,98 +2282,27 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
-    "3c257cd85087": {
+    "5d09d93f61b9": {
       "no_poll": false,
-      "hypothesis": "Delays in making Surat Diamond Bourse fully operational are causing financial strain on local diamond firms paying loans on vacant SDB offices while maintaining dual setup costs.",
-      "event_phrase": "delay in SDB operationalisation and infrastructure support",
+      "hypothesis": "Government assurance to SDB is driving physical office fit-outs and initial trading office shifts to the bourse.",
+      "event_phrase": "government support to boost SDB operations",
       "roles": [
         {
-          "role": "banker",
-          "label": "Surat Diamond Credit Officer",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported delay in SDB operationalisation and infrastructure support accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "yes_no_notseen",
-              "text": "Are diamond traders requesting ad-hoc limits or loan restructuring due to dual office maintenance costs?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q3",
-              "type": "scale5",
-              "text": "How has cash credit / overdraft limit utilization changed among SDB office buyers over the last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        },
-        {
           "role": "operator",
-          "label": "Surat Diamond Unit / Exporter",
+          "label": "SDB office owner / Diamond trader",
           "proximity": 3,
           "questions": [
             {
               "id": "operator.q1",
               "type": "accuracy",
-              "text": "Is the reported delay in SDB operationalisation and infrastructure support accurate in your experience?",
+              "text": "Is the reported government support to boost SDB operations accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
                 "Understated",
                 "Not seeing it"
               ],
-              "mechanism": "margin",
+              "mechanism": "volume",
               "supports": [
                 "Accurate",
                 "Understated"
@@ -2090,58 +2317,104 @@
             {
               "id": "operator.q2",
               "type": "choice",
-              "text": "What is the current status of your office space at the Surat Diamond Bourse?",
+              "text": "What is the current status of office interior fit-outs or physical shifting to SDB offices?",
               "options": [
-                "Fully functional",
-                "Fit-out done but vacant",
-                "Construction/fit-out stalled",
-                "Not purchased"
+                "Accelerated / Shifting started",
+                "Unchanged / Work in progress",
+                "Deterred / Postponed indefinitely"
               ],
-              "mechanism": "inventory",
+              "mechanism": "volume",
               "supports": [
-                "Fit-out done but vacant",
-                "Construction/fit-out stalled"
+                "Accelerated / Shifting started"
               ],
               "contradicts": [
-                "Fully functional"
+                "Deterred / Postponed indefinitely"
+              ],
+              "supports_if": "Office owners are actively moving or finishing fit-outs to start trading.",
+              "contradicts_if": "Traders are delaying physical movement despite government meetings."
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How have daily trading footfalls and transactions at SDB changed compared to last month?",
+              "options": [
+                "Much lower",
+                "Slightly lower",
+                "Same",
+                "Slightly higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Slightly higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Slightly lower"
+              ],
+              "supports_if": "Actual ground activity and deal-making are picking up at the bourse.",
+              "contradicts_if": "Trading footfalls remain depressed or are falling."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Diamond cluster credit manager",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported government support to boost SDB operations accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
               ],
               "supports_if": "",
               "contradicts_if": ""
             },
             {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How have your fixed operating overhead costs changed due to maintaining dual offices in Mumbai and Surat?",
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have you seen fresh credit / limit enhancement requests specifically for opening or equipping SDB offices?",
               "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
+                "Yes",
+                "No",
+                "Not seen"
               ],
-              "mechanism": "input_cost",
+              "mechanism": "wc_utilisation",
               "supports": [
-                "Higher",
-                "Much higher"
+                "Yes"
               ],
               "contradicts": [
-                "Much lower",
-                "Lower"
+                "No"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Borrowers are taking on capex/working capital to operationalise SDB offices.",
+              "contradicts_if": "No financial activity or loan demand tied to SDB setup is occurring."
             }
           ]
         },
         {
           "role": "consultant",
-          "label": "Diamond Market Broker / Agent",
+          "label": "Customs broker / Logistics agent",
           "proximity": 2,
           "questions": [
             {
               "id": "consultant.q1",
               "type": "accuracy",
-              "text": "Is the reported delay in SDB operationalisation and infrastructure support accurate in your experience?",
+              "text": "Is the reported government support to boost SDB operations accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
@@ -2163,21 +2436,22 @@
             {
               "id": "consultant.q2",
               "type": "choice",
-              "text": "Where is the majority of high-value diamond trading activity currently taking place?",
+              "text": "How is the operational readiness of customs and safe-vault facilities at SDB progressing?",
               "options": [
-                "Shifted to SDB Surat",
-                "Still in Mumbai BDB / Mahidharpura",
-                "Split equally"
+                "Fully operational / Active intake",
+                "Partial operations started",
+                "No practical progress"
               ],
               "mechanism": "volume",
               "supports": [
-                "Still in Mumbai BDB / Mahidharpura"
+                "Fully operational / Active intake",
+                "Partial operations started"
               ],
               "contradicts": [
-                "Shifted to SDB Surat"
+                "No practical progress"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Customs clearance and security vaulting facilities are becoming functional.",
+              "contradicts_if": "Key trade infrastructure at SDB remains non-functional."
             }
           ]
         }
@@ -2185,43 +2459,11 @@
       "translation": {
         "lang": "gu",
         "roles": {
-          "banker": {
-            "label": "સુરત ડાયમંડ ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું એસડીબી (SDB) કાર્યાન્વિત થવામાં વિલંબ અને ઇન્ફ્રાસ્ટ્રક્ચર સપોર્ટની અહેવાલિત વાત તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું હીરા વેપારીઓ બેવડી ઓફિસના ખર્ચને કારણે એડ-હોક લિમિટ અથવા લોન રિસ્ટ્રક્ચરિંગની માંગ કરી રહ્યા છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              },
-              "banker.q3": {
-                "text": "છેલ્લા એક મહિનામાં SDB માં ઓફિસ ખરીદનારાઓની કેશ ક્રેડિટ / ઓવરડ્રાફ્ટ લિમિટનો વપરાશ કેવો રહ્યો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સરખો",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              }
-            }
-          },
           "operator": {
-            "label": "સુરત ડાયમંડ યુનિટ / નિકાસકાર",
+            "label": "SDB ઓફિસ માલિક / હીરા વેપારી",
             "questions": {
               "operator.q1": {
-                "text": "શું એસડીબી (SDB) કાર્યાન્વિત થવામાં વિલંબ અને ઇન્ફ્રાસ્ટ્રક્ચર સપોર્ટની અહેવાલિત વાત તમારા અનુભવ મુજબ સચોટ છે?",
+                "text": "શું SDB કામગીરીને વેગ આપવા માટે સરકારના ટેકાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -2230,31 +2472,52 @@
                 ]
               },
               "operator.q2": {
-                "text": "સુરત ડાયમંડ બુર્સમાં તમારી ઓફિસ જગ્યાની હાલની સ્થિતિ શું છે?",
+                "text": "SDB ઓફિસોમાં ફર્નિચર/ફિટ-આઉટ અથવા ફિઝિકલ શિફ્ટિંગની વર્તમાન સ્થિતિ શું છે?",
                 "options": [
-                  "સંપૂર્ણપણે કાર્યરત",
-                  "ફર્નિચર તૈયાર પણ ખાલી",
-                  "બાંધકામ/ફર્નિચર કામ અટકેલું",
-                  "ખરીદેલ નથી"
+                  "ઝડપી / શિફ્ટિંગ શરૂ થયું",
+                  "યથાવત / કામ ચાલુ છે",
+                  "અટકેલ / અચોક્કસ મુદત માટે મુલતવી"
                 ]
               },
               "operator.q3": {
-                "text": "મુંબઈ અને સુરતમાં બેવડી ઓફિસો જાળવવાને કારણે તમારા ફિક્સ્ડ ઓપરેટિંગ ખર્ચમાં શું ફેરફાર થયો છે?",
+                "text": "ગયા મહિનાની સરખામણીમાં SDB ખાતે દૈનિક વેપાર અને ચહલપહલમાં શું ફેરફાર થયો છે?",
                 "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સરખો",
-                  "વધુ",
-                  "ઘણો વધુ"
+                  "ઘણું ઓછું",
+                  "સેજ ઓછું",
+                  "એજ સરખું",
+                  "સેજ વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ડાયમંડ ક્લસ્ટર ક્રેડિટ મેનેજર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું SDB કામગીરીને વેગ આપવા માટે સરકારના ટેકાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું તમે SDB ઓફિસો શરૂ કરવા માટે નવી ધિરાણ/મર્યાદા વધારાની માંગણીઓ જોઈ છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
                 ]
               }
             }
           },
           "consultant": {
-            "label": "ડાયમંડ માર્કેટ બ્રોકર / એજન્ટ",
+            "label": "કસ્ટમ્સ બ્રોકર / લોજિસ્ટિક્સ એજન્ટ",
             "questions": {
               "consultant.q1": {
-                "text": "શું એસડીબી (SDB) કાર્યાન્વિત થવામાં વિલંબ અને ઇન્ફ્રાસ્ટ્રક્ચર સપોર્ટની અહેવાલિત વાત તમારા અનુભવ મુજબ સચોટ છે?",
+                "text": "શું SDB કામગીરીને વેગ આપવા માટે સરકારના ટેકાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -2263,11 +2526,11 @@
                 ]
               },
               "consultant.q2": {
-                "text": "હાલમાં ઉચ્ચ મૂલ્યના હીરા વેપારની મોટાભાગની પ્રવૃત્તિ ક્યાં થઈ રહી છે?",
+                "text": "SDB ખાતે કસ્ટમ્સ અને સુરક્ષિત તિજોરી (સુરક્ષા વૉલ્ટ) સુવિધાઓની કાર્યકારી તૈયારી કેવી ચાલી રહી છે?",
                 "options": [
-                  "SDB સુરત ખાતે શિફ્ટ થઈ ગઈ",
-                  "હજુ પણ મુંબઈ BDB / મહિધરપુરામાં",
-                  "સરખા ભાગે વહેંચાયેલ"
+                  "સંપૂર્ણ કાર્યરત / કામગીરી ચાલુ",
+                  "અંશતઃ કામગીરી શરૂ થઈ",
+                  "કોઈ વ્યવહારિક પ્રગતિ નથી"
                 ]
               }
             }
@@ -3397,273 +3660,6 @@
       "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
-    "5b0881b190fe": {
-      "no_poll": false,
-      "hypothesis": "Government incentive plans for SDB are driving preliminary relocation inquiries and footfall among diamond trading units in Surat.",
-      "event_phrase": "government plan for incentives to boost SDB operations",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Diamond unit operator / trader",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported government plan for incentives to boost SDB operations accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "What is the status of physical office setup/inquiries at SDB among peer traders in your network?",
-              "options": [
-                "Active shift/fit-outs started",
-                "Inquiries increased",
-                "No change in activity",
-                "Deferring relocation"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Active shift/fit-outs started",
-                "Inquiries increased"
-              ],
-              "contradicts": [
-                "No change in activity",
-                "Deferring relocation"
-              ],
-              "supports_if": "Traders are taking concrete steps or actively inquiring to move operations to SDB.",
-              "contradicts_if": "Traders remain indifferent or are actively putting off shifting to SDB."
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "How have rental or property inquiry rates for SDB offices moved in the past 4 weeks?",
-              "options": [
-                "Increased significantly",
-                "Slightly increased",
-                "Unchanged",
-                "Decreased"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Increased significantly",
-                "Slightly increased"
-              ],
-              "contradicts": [
-                "Unchanged",
-                "Decreased"
-              ],
-              "supports_if": "Demand for space at SDB is picking up on the back of incentive news.",
-              "contradicts_if": "Property interest in SDB remains flat or declining."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Surat diamond cluster credit officer",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported government plan for incentives to boost SDB operations accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "Have diamond clients requested fresh capex limits or office relocation financing for SDB recently?",
-              "options": [
-                "Increased noticeably",
-                "Few isolated requests",
-                "No requests seen",
-                "Clients canceling plans"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Increased noticeably",
-                "Few isolated requests"
-              ],
-              "contradicts": [
-                "No requests seen",
-                "Clients canceling plans"
-              ],
-              "supports_if": "Borrowers are approaching banks for credit to support SDB office setup.",
-              "contradicts_if": "There is no credit demand for SDB office fit-outs or relocations."
-            }
-          ]
-        },
-        {
-          "role": "consultant",
-          "label": "Diamond industry consultant / CA",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "consultant.q1",
-              "type": "accuracy",
-              "text": "Is the reported government plan for incentives to boost SDB operations accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "consultant.q2",
-              "type": "choice",
-              "text": "How many diamond trading clients are actively evaluating official incentive eligibility for shifting to SDB?",
-              "options": [
-                "Majority of clients",
-                "Some clients",
-                "Very few / None",
-                "Clients exiting SDB"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Majority of clients",
-                "Some clients"
-              ],
-              "contradicts": [
-                "Very few / None",
-                "Clients exiting SDB"
-              ],
-              "supports_if": "Clients are seeking advisory on policy benefits to transition to SDB.",
-              "contradicts_if": "Clients show little to no advisory interest regarding SDB incentives."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "હીરા યુનિટ ઓપરેટર / વેપારી",
-            "questions": {
-              "operator.q1": {
-                "text": "શું SDB કામગીરીને વેગ આપવા માટે પ્રોત્સાહનોની સરકારી યોજનાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "તમારા નેટવર્કના વેપારીઓમાં SDB ખાતે ફિઝિકલ ઓફિસ સેટઅપ/પૂછપરછની સ્થિતિ શું છે?",
-                "options": [
-                  "સક્રિય શિફ્ટ/ફિટ-આઉટ શરૂ થયા",
-                  "પૂછપરછ વધી છે",
-                  "પ્રવૃત્તિમાં કોઈ ફેરફાર નથી",
-                  "સ્થળાંતર મુલતવી રાખ્યું છે"
-                ]
-              },
-              "operator.q3": {
-                "text": "છેલ્લા 4 અઠવાડિયામાં SDB ઓફિસો માટે ભાડા અથવા પ્રોપર્ટી પૂછપરછના દરમાં કેવી હિલચાલ રહી છે?",
-                "options": [
-                  "નોંધપાત્ર વધારો થયો છે",
-                  "થોડો વધારો થયો છે",
-                  "યથાવત",
-                  "ઘટાડો થયો છે"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સુરત ડાયમંડ ક્લસ્ટર ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું SDB કામગીરીને વેગ આપવા માટે પ્રોત્સાહનોની સરકારી યોજનાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું હીરા ક્ષેત્રના ગ્રાહકોએ તાજેતરમાં SDB માટે નવી કેપેક્સ મર્યાદા અથવા ઓફિસ શિફ્ટિંગ ફાઇનાન્સિંગની વિનંતી કરી છે?",
-                "options": [
-                  "નોંધપાત્ર વધારો થયો છે",
-                  "કેટલીક છૂટીછવાઈ વિનંતીઓ",
-                  "કોઈ વિનંતીઓ મળી નથી",
-                  "ગ્રાહકો પ્લાન રદ કરી રહ્યા છે"
-                ]
-              }
-            }
-          },
-          "consultant": {
-            "label": "હીરા ઉદ્યોગ કન્સલ્ટન્ટ / CA",
-            "questions": {
-              "consultant.q1": {
-                "text": "શું SDB કામગીરીને વેગ આપવા માટે પ્રોત્સાહનોની સરકારી યોજનાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "consultant.q2": {
-                "text": "કેટલા ડાયમંડ ટ્રેડિંગ ક્લાયન્ટ્સ SDB માં શિફ્ટ થવા માટે અધિકૃત પ્રોત્સાહન પાત્રતાની સક્રિયપણે મૂલ્યાંકન કરી રહ્યા છે?",
-                "options": [
-                  "મોટાભાગના ગ્રાહકો",
-                  "કેટલાક ગ્રાહકો",
-                  "ખૂબ ઓછા / કોઈ નહીં",
-                  "ગ્રાહકો SDB માંથી બહાર નીકળી રહ્યા છે"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
     "884fb7020025": {
       "no_poll": false,
       "hypothesis": "Breakdown in collective gas bargaining is forcing Morbi tile units to shift individually to alternative fuels (propane/LPG) or face higher PNG input costs, straining working capital.",
@@ -4468,6 +4464,275 @@
                   "ઓછી",
                   "સમાન",
                   "વધુ",
+                  "ઘણી વધારે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "88124828875e": {
+      "no_poll": false,
+      "hypothesis": "Surat textile processing and printing houses are actively seeking capex loans and placing orders for upgraded printing machinery.",
+      "event_phrase": "drive by textile printers to expand capacity and capabilities",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Textile printing house owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported drive by textile printers to expand capacity and capabilities accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "yes_no_notseen",
+              "text": "Have you placed orders or applied for loans for upgraded printing machinery in the last 4 weeks?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has your processing unit's capacity utilisation changed compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Surat SME credit officer",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported drive by textile printers to expand capacity and capabilities accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "scale5",
+              "text": "How have term loan / capex enhancement applications from textile printing units moved in the past month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Textile machinery supplier",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported drive by textile printers to expand capacity and capabilities accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How have order inquiries for high-speed/digital textile printing machines moved over the last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "ટેક્ષટાઇલ પ્રિન્ટિંગ હાઉસ માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું ટેક્ષટાઇલ પ્રિન્ટર્સ દ્વારા ક્ષમતા અને ક્ષમતાઓના વિસ્તરણના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "શું તમે છેલ્લા ૪ અઠવાડિયામાં અપગ્રેડેડ પ્રિન્ટિંગ મશીનરી માટે ઓર્ડર આપ્યા છે કે લોન માટે અરજી કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા મહિનાની સરખામણીમાં તમારા પ્રોસેસિંગ યુનિટની ક્ષમતા વપરાશમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "સુરત SME ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું ટેક્ષટાઇલ પ્રિન્ટર્સ દ્વારા ક્ષમતા અને ક્ષમતાઓના વિસ્તરણના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "છેલ્લા મહિનામાં ટેક્ષટાઇલ પ્રિન્ટિંગ યુનિટ્સ તરફથી ટર્મ લોન / કેપેક્સ એન્હાન્સમેન્ટની અરજીઓ કેવી રહી છે?",
+                "options": [
+                  "ઘણી ઓછી",
+                  "ઓછી",
+                  "સરખી",
+                  "વધારે",
+                  "ઘણી વધારે"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "ટેક્ષટાઇલ મશીનરી સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું ટેક્ષટાઇલ પ્રિન્ટર્સ દ્વારા ક્ષમતા અને ક્ષમતાઓના વિસ્તરણના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા મહિનામાં હાઇ-સ્પીડ/ડિજિટલ ટેક્ષટાઇલ પ્રિન્ટિંગ મશીનો માટે ઓર્ડર પૂછપરછમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણી ઓછી",
+                  "ઓછી",
+                  "સરખી",
+                  "વધારે",
                   "ઘણી વધારે"
                 ]
               }
@@ -7972,328 +8237,6 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
-    "6396a32f35e0": {
-      "no_poll": false,
-      "hypothesis": "Propane price hikes in Morbi are squeezing manufacturer margins, leading to lower fuel off-take, reduced kiln utilization, and increased credit line utilization.",
-      "event_phrase": "rise in propane prices for ceramic units",
-      "roles": [
-        {
-          "role": "supplier",
-          "label": "Propane / LPG supplier",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices for ceramic units accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How has propane order volume from Morbi tile units changed compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "lower fuel off-take confirms production slowdown due to cost pressure",
-              "contradicts_if": "sustained fuel purchasing indicates uninterrupted plant operations"
-            },
-            {
-              "id": "supplier.q3",
-              "type": "choice",
-              "text": "What payment credit terms are tile units currently demanding for propane deliveries?",
-              "options": [
-                "Advance payment",
-                "Normal credit (15 days)",
-                "Extended credit (>30 days)",
-                "Requesting credit relaxations"
-              ],
-              "mechanism": "creditors",
-              "supports": [
-                "Extended credit (>30 days)",
-                "Requesting credit relaxations"
-              ],
-              "contradicts": [
-                "Advance payment",
-                "Normal credit (15 days)"
-              ],
-              "supports_if": "demanding longer credit signals liquidity stress from higher input costs",
-              "contradicts_if": "normal payment terms indicate manageable working capital"
-            }
-          ]
-        },
-        {
-          "role": "operator",
-          "label": "Tile manufacturer",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices for ceramic units accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "How are you responding to the increased propane fuel costs?",
-              "options": [
-                "Passing cost to buyers",
-                "Absorbing cost / lower margins",
-                "Switching to PNG / alternate fuel",
-                "Reducing kiln operating days"
-              ],
-              "mechanism": "margin",
-              "supports": [
-                "Absorbing cost / lower margins",
-                "Reducing kiln operating days"
-              ],
-              "contradicts": [
-                "Passing cost to buyers",
-                "Switching to PNG / alternate fuel"
-              ],
-              "supports_if": "inability to pass costs damages margins or forces plant slowdowns",
-              "contradicts_if": "successful cost pass-through or fuel flexibility protects margins"
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How has your kiln capacity utilization changed over the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "reduced capacity utilization reflects margin squeeze or shutdowns",
-              "contradicts_if": "stable or higher utilization shows strong operational resilience"
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Morbi SME credit officer",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices for ceramic units accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "Have tile manufacturing borrowers requested ad-hoc limits or working capital enhancements recently?",
-              "options": [
-                "Significant increase",
-                "Moderate increase",
-                "No change",
-                "Decrease"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Significant increase",
-                "Moderate increase"
-              ],
-              "contradicts": [
-                "No change",
-                "Decrease"
-              ],
-              "supports_if": "increased requests for working capital limits signal cash flow tightness",
-              "contradicts_if": "no extra credit requests imply adequate existing liquidity buffers"
-            },
-            {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have CC/OD account limit utilization levels crossed 90% for propane-reliant tile units?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "near-max credit utilization indicates worsening working capital stress",
-              "contradicts_if": "moderate credit limit utilization reflects stable cash flow"
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "supplier": {
-            "label": "પ્રોપેન / એલપીજી સપ્લાયર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું સિરામિક યુનિટો માટે પ્રોપેનના ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા મહિનાની સરખામણીમાં મોરબીના ટાઇલ્સ યુનિટ્સ તરફથી પ્રોપેનના ઓર્ડર વોલ્યુમમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "સરખું",
-                  "વધારે",
-                  "ઘણું વધારે"
-                ]
-              }
-            }
-          },
-          "operator": {
-            "label": "ટાઇલ્સ ઉત્પાદક",
-            "questions": {
-              "operator.q1": {
-                "text": "શું સિરામિક યુનિટો માટે પ્રોપેનના ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "પ્રોપેન બળતણના વધેલા ખર્ચ સામે તમે શું પગલાં લઈ રહ્યા છો?",
-                "options": [
-                  "ગ્રાહકો પર બોજ નાખવો",
-                  "ખર્ચ જાતે ભોગવવો / ઓછું માર્જિન",
-                  "PNG / અન્ય બળતણ પર શિફ્ટ થવું",
-                  "ભઠ્ઠી (કિલન) ચાલવાના દિવસો ઘટાડવા"
-                ]
-              },
-              "operator.q3": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં તમારી કિલન ક્ષમતાના વપરાશમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સરખો",
-                  "વધારે",
-                  "ઘણો વધારે"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "મોરબી SME ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું સિરામિક યુનિટો માટે પ્રોપેનના ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું ટાઇલ્સ ઉત્પાદન કરતા ઉધારકર્તાઓએ તાજેતરમાં એડ-હોક લિમિટ અથવા વર્કિંગ કેપિટલ વધારાની માંગ કરી છે?",
-                "options": [
-                  "મોટો વધારો",
-                  "મધ્યમ વધારો",
-                  "કોઈ ફેરફાર નથી",
-                  "ઘટાડો"
-                ]
-              },
-              "banker.q3": {
-                "text": "શું પ્રોપેન પર નિર્ભર ટાઇલ્સ યુનિટ્સના CC/OD ખાતાની લિમિટનો વપરાશ 90% ને વટાવી ગયો છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
     "750daf4642ee": {
       "no_poll": false,
       "hypothesis": "Surat textile traders and exporters are seeing initial trade inquiries or payment/credit terms being negotiated for Afghanistan exports post-expo.",
@@ -11281,6 +11224,329 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
+    "110c391e9124": {
+      "no_poll": false,
+      "hypothesis": "Surat weavers' demand to shift yarn administration to the Textiles Ministry is driving uncertainty in synthetic yarn availability and pricing.",
+      "event_phrase": "demand to shift yarn administration to the Textiles Ministry",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Water-jet / powerloom weaver",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported demand to shift yarn administration to the Textiles Ministry accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have synthetic yarn procurement costs moved in the last 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Stable",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How is your current loom capacity utilization compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Stable",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Lower",
+                "Much lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "POY / FDY yarn spinner or trader",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported demand to shift yarn administration to the Textiles Ministry accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How has synthetic yarn offtake by weavers changed in the last 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Stable",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Lower",
+                "Much lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q3",
+              "type": "choice",
+              "text": "What credit terms are weavers currently demanding for yarn purchases?",
+              "options": [
+                "Shorter credit / advance",
+                "Normal credit days",
+                "Extended credit days demanded"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Extended credit days demanded"
+              ],
+              "contradicts": [
+                "Shorter credit / advance"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Weaving unit credit officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported demand to shift yarn administration to the Textiles Ministry accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have weaving clients requested ad-hoc working capital limits due to raw material issues?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q3",
+              "type": "yes_no_notseen",
+              "text": "Have you observed any increase in cheque bounces or SMA-0 slippages among weavers?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "WATER-JET / પાવરલૂમ વીવર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું યાર્ન વહીવટ કાપડ મંત્રાલયમાં ખસેડવાની માંગનો અહેવાલ તમારા અનુભવમાં સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં સિન્થેટિક યાર્નની ખરીદીના ખર્ચમાં કેવી રીતે ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સ્થિર",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "ગયા મહિનાની સરખામણીમાં તમારી વર્તમાન લૂમ ક્ષમતાનો ઉપયોગ કેવો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સ્થિર",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "POY / FDY યાર્ન સ્પિનર અથવા વેપારી",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું યાર્ન વહીવટ કાપડ મંત્રાલયમાં ખસેડવાની માંગનો અહેવાલ તમારા અનુભવમાં સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં વીવર્સ દ્વારા યાર્નનું ઉપાડ કેવી રીતે બદલાયું છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સ્થિર",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "supplier.q3": {
+                "text": "વીવર્સ હાલમાં યાર્ન ખરીદી માટે કઈ ક્રેડિટ શરતોની માંગ કરી રહ્યા છે?",
+                "options": [
+                  "ટૂંકી ક્રેડિટ / અગાઉથી ચુકવણી",
+                  "સામાન્ય ક્રેડિટ દિવસો",
+                  "લાંબા ક્રેડિટ દિવસોની માંગ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "વીવિંગ યુનિટ ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું યાર્ન વહીવટ કાપડ મંત્રાલયમાં ખસેડવાની માંગનો અહેવાલ તમારા અનુભવમાં સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું વીવિંગ ગ્રાહકોએ કાચા مالની સમસ્યાઓને કારણે એડ-હોક વર્કિંગ કેપિટલ મર્યાદાની વિનંતી કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું તમે વીવર્સમાં ચેક બાઉન્સ અથવા SMA-0 સ્લીપેજમાં કોઈ વધારો જોયો છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
     "42eec153691a": {
       "no_poll": false,
       "hypothesis": "Falling polyester and viscose yarn prices reflect weak downstream fabric demand and are causing raw material inventory devaluation for spinners while lowering input costs for weavers.",
@@ -13381,6 +13647,12 @@
           }
         }
       },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "317f5c9fd10d": {
+      "no_poll": true,
+      "reason": "The news describes an isolated local fire incident at a single textile waste godown with unknown ownership and no systemic impact on the wider Surat MMF textile value chain or overall credit indicators.",
       "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
@@ -19993,27 +20265,27 @@
       "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
-    "81469af468f3": {
+    "9a733c8e294f": {
       "no_poll": false,
-      "hypothesis": "Morbi tile units are switching fuel from PNG to cheaper propane, lowering input costs and improving operating margins.",
-      "event_phrase": "reduction in PNG consumption due to improved propane supply",
+      "hypothesis": "LGD wholesale price increases are stabilizing operational margins and improving cash flows for Surat LGD units.",
+      "event_phrase": "rise in lab-grown diamond wholesale prices",
       "roles": [
         {
           "role": "operator",
-          "label": "Tile plant operator",
+          "label": "LGD grower / polisher unit",
           "proximity": 3,
           "questions": [
             {
               "id": "operator.q1",
               "type": "accuracy",
-              "text": "Is the reported reduction in PNG consumption due to improved propane supply accurate in your experience?",
+              "text": "Is the reported rise in lab-grown diamond wholesale prices accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
                 "Understated",
                 "Not seeing it"
               ],
-              "mechanism": "input_cost",
+              "mechanism": "realisation",
               "supports": [
                 "Accurate",
                 "Understated"
@@ -20022,13 +20294,13 @@
                 "Overstated",
                 "Not seeing it"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Price increases are real on the ground",
+              "contradicts_if": "Prices have not increased or the claim is inflated"
             },
             {
               "id": "operator.q2",
               "type": "scale5",
-              "text": "How has your kiln fuel cost per unit of output changed in the last 2-4 weeks?",
+              "text": "How have your profit margins per carat changed over the past 2-4 weeks?",
               "options": [
                 "Much lower",
                 "Lower",
@@ -20036,80 +20308,7 @@
                 "Higher",
                 "Much higher"
               ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "Fuel cost per unit has dropped due to cheaper propane substitution.",
-              "contradicts_if": "Fuel costs remain flat or elevated."
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "What is the primary fuel source your unit is currently using for kilns?",
-              "options": [
-                "Exclusively Propane",
-                "Mostly Propane with PNG mix",
-                "Equal mix of PNG and Propane",
-                "Exclusively PNG"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Exclusively Propane",
-                "Mostly Propane with PNG mix"
-              ],
-              "contradicts": [
-                "Exclusively PNG"
-              ],
-              "supports_if": "Significant shift toward propane usage.",
-              "contradicts_if": "Continued complete reliance on PNG."
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Propane / PNG distributor",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported reduction in PNG consumption due to improved propane supply accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How have industrial propane delivery volumes to Morbi ceramic units changed over the last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
+              "mechanism": "margin",
               "supports": [
                 "Higher",
                 "Much higher"
@@ -20118,27 +20317,47 @@
                 "Lower",
                 "Much lower"
               ],
-              "supports_if": "Propane off-take has increased significantly.",
-              "contradicts_if": "Propane volumes are flat or falling."
+              "supports_if": "Price rise is expanding or stabilizing margins",
+              "contradicts_if": "Margins continue to shrink despite the reported price rise"
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "What is the status of finished LGD inventory at your unit compared to last month?",
+              "options": [
+                "Depleting rapidly",
+                "Normal turnover",
+                "Accumulating / unsold"
+              ],
+              "mechanism": "inventory",
+              "supports": [
+                "Depleting rapidly",
+                "Normal turnover"
+              ],
+              "contradicts": [
+                "Accumulating / unsold"
+              ],
+              "supports_if": "Demand is absorbing higher prices",
+              "contradicts_if": "Higher prices are resulting in unsold stock build-up"
             }
           ]
         },
         {
-          "role": "banker",
-          "label": "Cluster credit officer",
-          "proximity": 2,
+          "role": "buyer",
+          "label": "LGD trader / exporter",
+          "proximity": 3,
           "questions": [
             {
-              "id": "banker.q1",
+              "id": "buyer.q1",
               "type": "accuracy",
-              "text": "Is the reported reduction in PNG consumption due to improved propane supply accurate in your experience?",
+              "text": "Is the reported rise in lab-grown diamond wholesale prices accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
                 "Understated",
                 "Not seeing it"
               ],
-              "mechanism": "input_cost",
+              "mechanism": "realisation",
               "supports": [
                 "Accurate",
                 "Understated"
@@ -20147,31 +20366,76 @@
                 "Overstated",
                 "Not seeing it"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Traders are paying higher wholesale rates",
+              "contradicts_if": "Traders report flat or falling prices"
+            },
+            {
+              "id": "buyer.q2",
+              "type": "choice",
+              "text": "How are overseas buyers reacting to the current LGD price quotes?",
+              "options": [
+                "Accepting higher prices",
+                "Negotiating heavily",
+                "Delaying / cancelling orders"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accepting higher prices"
+              ],
+              "contradicts": [
+                "Delaying / cancelling orders"
+              ],
+              "supports_if": "End-market demand supports the price hike",
+              "contradicts_if": "Buyers reject higher prices, stalling order flow"
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "LGD cluster credit officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported rise in lab-grown diamond wholesale prices accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "Banker sees improved realizations reflected in unit cash flows",
+              "contradicts_if": "Banker sees no improvement in client financials"
             },
             {
               "id": "banker.q2",
-              "type": "scale5",
-              "text": "How has cash credit / working capital limit utilization changed for tile manufacturers in the last 30 days?",
+              "type": "choice",
+              "text": "What trend are you observing in working capital / CC limit utilization for LGD borrowers?",
               "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
+                "Utilisation reducing / normal",
+                "Stuck near 100% limit",
+                "Increased ad-hoc requests"
               ],
               "mechanism": "wc_utilisation",
               "supports": [
-                "Much lower",
-                "Lower"
+                "Utilisation reducing / normal"
               ],
               "contradicts": [
-                "Higher",
-                "Much higher"
+                "Stuck near 100% limit",
+                "Increased ad-hoc requests"
               ],
-              "supports_if": "Lower fuel expenses reduce working capital drawdowns.",
-              "contradicts_if": "Working capital strain remains high despite reported fuel cost benefits."
+              "supports_if": "Cash liquidity is improving",
+              "contradicts_if": "Working capital remains under severe strain"
             }
           ]
         }
@@ -20180,10 +20444,10 @@
         "lang": "gu",
         "roles": {
           "operator": {
-            "label": "ટાઇલ્સ ફેક્ટરી માલિક / ઓપરેટર",
+            "label": "LGD ગ્રોઅર / પોલિશર યુનિટ",
             "questions": {
               "operator.q1": {
-                "text": "શું પ્રોપેનનો પુરવઠો સુધારવાને કારણે PNG ના વપરાશમાં ઘટાડો થવાનો રિપોર્ટ તમારા અનુભવ મુજબ સચોટ છે?",
+                "text": "શું લેબ-ગ્રોન ડાયમંડના જથ્થાબંધ ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -20192,31 +20456,30 @@
                 ]
               },
               "operator.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં ઉત્પાદન દીઠ તમારી ભઠ્ઠી (kiln) બળતણ પડતરમાં શું ફેરફાર થયો છે?",
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં તમારા કેરેટ દીઠ પ્રોફિટ માર્જિનમાં શું ફેરફાર થયો છે?",
                 "options": [
                   "ઘણો ઓછો",
                   "ઓછો",
-                  "સરખો",
-                  "વધારે",
-                  "ઘણો વધારે"
+                  "યથાવત",
+                  "વધુ",
+                  "ઘણો વધુ"
                 ]
               },
               "operator.q3": {
-                "text": "હાલમાં તમારી ફેક્ટરીમાં ભઠ્ઠી માટે કયા પ્રાથમિક બળતણનો ઉપયોગ થઈ રહ્યો છે?",
+                "text": "ગયા મહિનાની સરખામણીએ તમારા યુનિટમાં તૈયાર LGD સ્ટોકની સ્થિતિ શું છે?",
                 "options": [
-                  "માત્ર પ્રોપેન (Exclusively Propane)",
-                  "PNG સાથે મોટે ભાગે પ્રોપેન",
-                  "PNG અને પ્રોપેનનું સરખું મિશ્રણ",
-                  "માત્ર PNG (Exclusively PNG)"
+                  "ઝડપથી ઘટી રહ્યો છે",
+                  "સામાન્ય વેચાણ",
+                  "ભરાવો / અણવેચાયેલ"
                 ]
               }
             }
           },
-          "supplier": {
-            "label": "પ્રોપેન / PNG વિતરક",
+          "buyer": {
+            "label": "LGD વેપારી / નિકાસકાર",
             "questions": {
-              "supplier.q1": {
-                "text": "શું પ્રોપેનનો પુરવઠો સુધારવાને કારણે PNG ના વપરાશમાં ઘટાડો થવાનો રિપોર્ટ તમારા અનુભવ મુજબ સચોટ છે?",
+              "buyer.q1": {
+                "text": "શું લેબ-ગ્રોન ડાયમંડના જથ્થાબંધ ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -20224,23 +20487,21 @@
                   "મને દેખાતું નથી"
                 ]
               },
-              "supplier.q2": {
-                "text": "છેલ્લા એક મહિનામાં મોરબી સિરામિક એકમોને પ્રોપેન સપ્લાયના વોલ્યુમમાં શું ફેરફાર થયો છે?",
+              "buyer.q2": {
+                "text": "વિદેશી ખરીદદારો વર્તમાન LGD ભાવ પર કેવી પ્રતિક્રિયા આપી રહ્યા છે?",
                 "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સરખો",
-                  "વધારે",
-                  "ઘણો વધારે"
+                  "ઉંચા ભાવ સ્વીકારી રહ્યા છે",
+                  "ભારે સસદાબાજી કરી રહ્યા છે",
+                  "ઓર્ડર મોકૂફ / રદ કરી રહ્યા છે"
                 ]
               }
             }
           },
           "banker": {
-            "label": "ક્લસ્ટર ક્રેડિટ ઓફિસર (બેંકર)",
+            "label": "LGD ક્લસ્ટર ક્રેડિટ ઓફિસર",
             "questions": {
               "banker.q1": {
-                "text": "શું પ્રોપેનનો પુરવઠો સુધારવાને કારણે PNG ના વપરાશમાં ઘટાડો થવાનો રિપોર્ટ તમારા અનુભવ મુજબ સચોટ છે?",
+                "text": "શું લેબ-ગ્રોન ડાયમંડના જથ્થાબંધ ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -20249,13 +20510,11 @@
                 ]
               },
               "banker.q2": {
-                "text": "છેલ્લા 30 દિવસમાં ટાઇલ્સ ઉત્પાદકો માટે કૅશ ક્રેડિટ (CC) / વર્કિંગ કેપિટલ લિમિટના વપરાશમાં શું ફેરફાર થયો છે?",
+                "text": "LGD દેવાદારો માટે વર્કિંગ કેપિટલ / CC લિમિટના વપરાશમાં તમે શું ટ્રેન્ડ જોઈ રહ્યા છો?",
                 "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સરખો",
-                  "વધારે",
-                  "ઘણો વધારે"
+                  "વપરાશ ઘટી રહ્યો છે / સામાન્ય",
+                  "100% લિમિટ પાસે અટકેલ",
+                  "એડ-હોક વિનંતીઓમાં વધારો"
                 ]
               }
             }
