@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T02:08:02.983Z",
+  "generated_at": "2026-12-14T22:49:26.886Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,8 +12,8 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 71,
-    "with_poll": 67,
+    "cards": 72,
+    "with_poll": 68,
     "no_poll": 4,
     "pending": 0
   },
@@ -2611,6 +2611,560 @@
         }
       },
       "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
+    "28b83875f4b7": {
+      "no_poll": false,
+      "hypothesis": "Surat textile operators are evaluating capacity expansion in Bihar, but near-term local credit demand and capex deployment in Surat remain unaffected.",
+      "event_phrase": "discussions on textile investments in Bihar",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Weaving / Processing unit owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported discussions on textile investments in Bihar accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "choice",
+              "text": "Are local peers actively planning greenfield capex or machinery allocation outside Gujarat?",
+              "options": [
+                "Actively evaluating Bihar/other states",
+                "Only initial informal talks",
+                "No plans to invest outside Surat"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Actively evaluating Bihar/other states"
+              ],
+              "contradicts": [
+                "No plans to invest outside Surat"
+              ],
+              "supports_if": "Peers are seriously budgeting capital away from Surat cluster.",
+              "contradicts_if": "Talks are non-binding and industrialists are keeping capex local."
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has your local planned machinery capex for next 12 months changed vs last quarter?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Local Surat capex is cut in anticipation of out-of-state investments.",
+              "contradicts_if": "Local capacity additions continue unabated."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "SME Credit Manager (Surat cluster)",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported discussions on textile investments in Bihar accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have borrowers sought term loans or in-principle approvals for new textile projects outside Gujarat?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Credit proposals are appearing for multi-state expansion.",
+              "contradicts_if": "No formal term loan proposals have emerged."
+            }
+          ]
+        },
+        {
+          "role": "labour",
+          "label": "Textile labour contractor",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "labour.q1",
+              "type": "accuracy",
+              "text": "Is the reported discussions on textile investments in Bihar accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "labour.q2",
+              "type": "choice",
+              "text": "How has migrant labour availability from Bihar/UP changed in Surat textile units this month?",
+              "options": [
+                "Severe shortage / reverse migration",
+                "Normal availability",
+                "Surplus labour arriving"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Severe shortage / reverse migration"
+              ],
+              "contradicts": [
+                "Normal availability",
+                "Surplus labour arriving"
+              ],
+              "supports_if": "Workers are staying back or moving home ahead of industrial activity.",
+              "contradicts_if": "Migrant workforce flows to Surat remain stable."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "વીવિંગ / પ્રોસેસિંગ યુનિટ માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું બિહારમાં ટેક્સટાઇલ રોકાણ અંગેની ચર્ચાનો અહેવાલ આપના અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "શું સ્થાનિક સાથીઓ ગુજરાત બહાર નવા પ્રોજેક્ટ્સ કે મશીનરી રોકાણનું સક્રિય આયોજન કરી રહ્યા છે?",
+                "options": [
+                  "બિહાર/અન્ય રાજ્યોનું સક્રિય મૂલ્યાંકન",
+                  "માત્ર પ્રાથમિક ઔપચારિક વાતો",
+                  "સુરત બહાર રોકાણ કરવાની કોઈ યોજના નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "આગામી 12 મહિના માટે સ્થાનિક મશીનરી મૂડી ખર્ચમાં પાછલા ત્રિમાસિક ગાળાની સરખામણીએ કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "એટલો જ",
+                  "વધારે",
+                  "ઘણો વધારે"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "SME ક્રેડિટ મેનેજર (સુરત ક્લસ્ટર)",
+            "questions": {
+              "banker.q1": {
+                "text": "શું બિહારમાં ટેક્સટાઇલ રોકાણ અંગેની ચર્ચાનો અહેવાલ આપના અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું ઉધાર લેનારાઓએ ગુજરાત બહાર નવા ટેક્સટાઇલ પ્રોજેક્ટ માટે ટર્મ લોન કે સૈદ્ધાંતિક મંજૂરી માંગી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "labour": {
+            "label": "ટેક્સટાઇલ શ્રમ કોન્ટ્રાક્ટર",
+            "questions": {
+              "labour.q1": {
+                "text": "શું બિહારમાં ટેક્સટાઇલ રોકાણ અંગેની ચર્ચાનો અહેવાલ આપના અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "labour.q2": {
+                "text": "આ મહિને સુરત ટેક્સટાઇલ એકમોમાં બિહાર/યુપીથી આવતા પરપ્રાંતીય શ્રમિકોની ઉપલબ્ધતામાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ભારે અછત / વતન પરત જવું",
+                  "સામાન્ય ઉપલબ્ધતા",
+                  "વધારાના શ્રમિકો આવી રહ્યા છે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.8-flash",
+      "prompt_version": "poll-v1"
+    },
+    "4ac3cf2a3d7b": {
+      "no_poll": false,
+      "hypothesis": "Customs evasion crackdowns on diamond jewellers are leading to consignment holds, delayed export realisations, and heightened scrutiny on trade finance facilities in Surat.",
+      "event_phrase": "customs evasion charges and import-export scrutiny on jewelers",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Diamond Cutting & Export Unit",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported customs evasion charges and import-export scrutiny on jewelers accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have customs clearance times for your export/import parcels changed over the past 2-4 weeks?",
+              "options": [
+                "Much slower",
+                "Slower",
+                "Unchanged",
+                "Faster",
+                "Much faster"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much slower",
+                "Slower"
+              ],
+              "contradicts": [
+                "Unchanged",
+                "Faster",
+                "Much faster"
+              ],
+              "supports_if": "Shipment clearances are facing delays due to increased inspection.",
+              "contradicts_if": "Parcels are clearing customs normally without delays."
+            },
+            {
+              "id": "operator.q3",
+              "type": "yes_no_notseen",
+              "text": "Have foreign buyers delayed payments citing customs queries or documentation holds in the past 4 weeks?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Receivables are stuck due to customs issues.",
+              "contradicts_if": "Buyer remittances continue smoothly without holds."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Forex & Diamond SME Credit Officer",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported customs evasion charges and import-export scrutiny on jewelers accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "scale5",
+              "text": "How has the volume of overdue export bills (EDPMS cautions) among diamond borrowers changed recently?",
+              "options": [
+                "Much higher",
+                "Higher",
+                "Same",
+                "Lower",
+                "Much lower"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Much higher",
+                "Higher"
+              ],
+              "contradicts": [
+                "Same",
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "Overdue bills and EDPMS flags are increasing among diamond exporters.",
+              "contradicts_if": "Export bills are getting regularized on schedule."
+            },
+            {
+              "id": "banker.q3",
+              "type": "yes_no_notseen",
+              "text": "Have you seen requests for packing credit (PCFC) tenure extensions or ad-hoc limits due to stuck parcels?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Exporters need credit extensions because shipments or remittances are frozen.",
+              "contradicts_if": "Exporters are managing within existing limits without extensions."
+            }
+          ]
+        },
+        {
+          "role": "consultant",
+          "label": "Customs Broker / Trade Consultant",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "consultant.q1",
+              "type": "accuracy",
+              "text": "Is the reported customs evasion charges and import-export scrutiny on jewelers accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "consultant.q2",
+              "type": "choice",
+              "text": "What level of physical valuation checks and documentary audits are customs authorities conducting on diamond parcels?",
+              "options": [
+                "Strict 100% check",
+                "Higher than usual",
+                "Routine sampling",
+                "No change"
+              ],
+              "mechanism": "margin",
+              "supports": [
+                "Strict 100% check",
+                "Higher than usual"
+              ],
+              "contradicts": [
+                "Routine sampling",
+                "No change"
+              ],
+              "supports_if": "Authorities are enforcing rigorous inspections and valuation audits.",
+              "contradicts_if": "Customs clearance remains under standard routine sampling."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "હીરા કટિંગ અને નિકાસ યુનિટ",
+            "questions": {
+              "operator.q1": {
+                "text": "શું જ્વેલર્સ પર કસ્ટમ્સ ચોરીના આરોપો અને આયાત-નિકાસ તપાસનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં તમારા નિકાસ/આયાત પાર્સલના કસ્ટમ્સ ક્લિયરન્સ સમયમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ધીમો",
+                  "ધીમો",
+                  "કોઈ ફેરફાર નહીં",
+                  "ઝડપી",
+                  "ઘણો ઝડપી"
+                ]
+              },
+              "operator.q3": {
+                "text": "શું વિદેશી ખરીદદારોએ કસ્ટમ્સ પ્રશ્નો અથવા દસ્તાવેજ રોકાણનું કારણ આપીને છેલ્લા 4 અઠવાડિયામાં ચૂકવણી મોડી કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ફોરેક્સ અને ડાયમંડ SME ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું જ્વેલર્સ પર કસ્ટમ્સ ચોરીના આરોપો અને આયાત-નિકાસ તપાસનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "હીરા ઉદ્યોગના ગ્રાહકોમાં બાકી નિકાસ બિલ (EDPMS ચેતવણીઓ) નું પ્રમાણ તાજેતરમાં કેવું રહ્યું છે?",
+                "options": [
+                  "ઘણું વધારે",
+                  "વધારે",
+                  "તેટલું જ",
+                  "ઓછું",
+                  "ઘણું ઓછું"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું પાર્સલ અટકવાને કારણે પેકિંગ ક્રેડિટ (PCFC) મુદત વધારવા કે વધારાની લિમિટની માંગણીઓ આવી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "consultant": {
+            "label": "કસ્ટમ્સ બ્રોકર / ટ્રેડ કન્સલ્ટન્ટ",
+            "questions": {
+              "consultant.q1": {
+                "text": "શું જ્વેલર્સ પર કસ્ટમ્સ ચોરીના આરોપો અને આયાત-નિકાસ તપાસનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "consultant.q2": {
+                "text": "કસ્ટમ્સ સત્તાવાળાઓ દ્વારા હીરાના પાર્સલ પર ભૌતિક મૂલ્યાંકન અને દસ્તાવેજ તપાસનું સ્તર કેવું છે?",
+                "options": [
+                  "કડક 100% તપાસ",
+                  "સામાન્ય કરતાં વધુ",
+                  "સામાન્ય સેમ્પલિંગ",
+                  "કોઈ ફેરફાર નહીં"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
     "75a30952760e": {
@@ -12110,6 +12664,269 @@
       "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
+    "386760347e06": {
+      "no_poll": false,
+      "hypothesis": "Factory fire in Sachin GIDC impacts local production continuity, property insurance claims, and working capital recovery for nearby weaving and processing units.",
+      "event_phrase": "factory fire in Sachin GIDC",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Textile unit owner, Sachin GIDC",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported factory fire in Sachin GIDC accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "yes_no_notseen",
+              "text": "Have you faced any temporary power or production disruption due to this incident?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has this incident affected your view on factory safety and insurance coverage?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "MSME Branch Manager, Sachin GIDC",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported factory fire in Sachin GIDC accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have any borrowing clients approached you for ad-hoc credit or insurance claim assistance?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Yarn / Chemical supplier, Sachin GIDC",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported factory fire in Sachin GIDC accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How have material dispatches to units in the affected GIDC pocket changed this week?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Lower",
+                "Much lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "ટેક્સટાઇલ યુનિટ માલિક, સચીન જીઆઈડીસી",
+            "questions": {
+              "operator.q1": {
+                "text": "શું સચીન જીઆઈડીસીમાં ફેક્ટરીમાં આગ લાગવાની અહેવાલ તમારી જાણ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "શું તમને આ ઘટનાને કારણે કોઈ કામચલાઉ વીજળી કે ઉત્પાદન વિક્ષેપનો સામનો કરવો પડ્યો છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "આ ઘટનાએ ફેક્ટરી સલામતી અને વીમા કવરેજ અંગેના તમારા દૃષ્ટિકોણને કેવી રીતે અસર કરી છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સમાન",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "એમએસએમઈ બ્રાન્ચ મેનેજર, સચીન જીઆઈડીસી",
+            "questions": {
+              "banker.q1": {
+                "text": "શું સચીન જીઆઈડીસીમાં ફેક્ટરીમાં આગ લાગવાની અહેવાલ તમારી જાણ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું કોઈ ધિરાણ ગ્રાહકે તમારી પાસે એડ-હોક ક્રેડિટ અથવા વીમા દાવા સહાય માટે સંપર્ક કર્યો છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "યાર્ન / કેમિકલ સપ્લાયર, સચીન જીઆઈડીસી",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું સચીન જીઆઈડીસીમાં ફેક્ટરીમાં આગ લાગવાની અહેવાલ તમારી જાણ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "આ અઠવાડિયે પ્રભાવિત જીઆઈડીસી વિસ્તારના યુનિટોમાં માલસામાન મોકલવામાં કેવી ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સમાન",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
     "6b71d51b04bd": {
       "no_poll": false,
       "hypothesis": "Global competition and premium demand shifts are lengthening export realization cycles and pressuring margins for Morbi vitrified tile manufacturers.",
@@ -13323,273 +14140,6 @@
         }
       },
       "model": "gemini:gemini-3.8-flash",
-      "prompt_version": "poll-v1"
-    },
-    "21ba34330cb5": {
-      "no_poll": false,
-      "hypothesis": "Post-Diwali reopening of Surat textile markets is translating into immediate order inflows and prompt trade debt collections.",
-      "event_phrase": "post-Diwali reopening of textile markets on Labh Panchami",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Ring Road Textile Trader",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported post-Diwali reopening of textile markets on Labh Panchami accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How are fresh order inflows from outstation buyers compared to post-Diwali expectations?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Buyer demand is picking up strongly right after reopening.",
-              "contradicts_if": "Outstation buyers are hesitating or delaying new orders."
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "What is the status of overdue receivables collection from pre-Diwali sales?",
-              "options": [
-                "Prompt payments received",
-                "Normal credit terms maintained",
-                "Buyers demanding extra credit time",
-                "Significant payment delays"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Prompt payments received",
-                "Normal credit terms maintained"
-              ],
-              "contradicts": [
-                "Buyers demanding extra credit time",
-                "Significant payment delays"
-              ],
-              "supports_if": "Liquidity is returning smoothly post-holidays.",
-              "contradicts_if": "Buyers are facing liquidity tightness and pushing out repayment dates."
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Grey Fabric Trader / Weaver",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported post-Diwali reopening of textile markets on Labh Panchami accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How are dispatch orders from market traders to weaving/processing units since reopening?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Traders are quickly transmitting demand down the value chain.",
-              "contradicts_if": "Traders are holding off on fresh gray fabric requirements."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "SME Credit Officer (Surat Textiles)",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported post-Diwali reopening of textile markets on Labh Panchami accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "yes_no_notseen",
-              "text": "Have you observed ad-hoc working capital enhancement requests from textile traders post-reopening?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "Traders need active liquidity to fund fresh post-holiday inventory and orders.",
-              "contradicts_if": "Lack of demand means existing CC limits remain unutilized."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "રિંગ રોડ કાપડ વેપારી",
-            "questions": {
-              "operator.q1": {
-                "text": "શું લાભ પાંચમ પર કાપડ બજારોનું પોસ્ટ-દિવાળી પુનઃપ્રારંભ તમા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "દિવાળી પછીની અપેક્ષાઓની સરખામણીમાં બહારગામના ખરીદદારો તરફથી નવા ઓર્ડરની સ્થિતિ કેવી છે?",
-                "options": [
-                  "ઘણી ઓછી",
-                  "ઓછી",
-                  "સમાન",
-                  "વધારે",
-                  "ઘણી વધારે"
-                ]
-              },
-              "operator.q3": {
-                "text": "દિવાળી પહેલાના વેચાણની બાકી વસૂલાતની સ્થિતિ શું છે?",
-                "options": [
-                  "તુરંત ચુકવણી મળી",
-                  "સામાન્ય ક્રેડિટ શરતો જળવાઈ",
-                  "ખરીદદારો વધુ સમય માંગી રહ્યા છે",
-                  "ચુકવણીમાં નોંધપાત્ર વિલંબ"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "ગ્રે કાપડ વેપારી / વણકર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું લાભ પાંચમ પર કાપડ બજારોનું પોસ્ટ-દિવાળી પુનઃપ્રારંભ તમા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "બજારના વેપારીઓ તરફથી વણાટ/પ્રોસેસિંગ યુનિટ્સને ડિસ્પેચ ઓર્ડર કેવા છે?",
-                "options": [
-                  "ઘણા ઓછા",
-                  "ઓછા",
-                  "સમાન",
-                  "વધારે",
-                  "ઘણા વધારે"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "SME ક્રેડિટ ઓફિસર (સુરત ટેક્સટાઇલ્સ)",
-            "questions": {
-              "banker.q1": {
-                "text": "શું લાભ પાંચમ પર કાપડ બજારોનું પોસ્ટ-દિવાળી પુનઃપ્રારંભ તમા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું તમે માર્કેટ ખુલ્યા પછી કાપડ વેપારીઓ તરફથી એડ-હોક વર્કિંગ કેપિટલ વધારાની વિનંતીઓ જોઈ છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
     "bb22bf0ae899": {
@@ -15530,290 +16080,6 @@
                   "મધ્યમ રીતે વધુ",
                   "સ્થિર",
                   "ઓછી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "4d253221988a": {
-      "no_poll": false,
-      "hypothesis": "Cooling precious metals prices have improved order volumes and cash flows for Surat diamond cutting, polishing, and trading units.",
-      "event_phrase": "pick-up in diamond demand following lower precious metal prices",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Diamond unit owner / Polisher",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How have polished diamond order volumes changed in the last 2-4 weeks compared to the previous month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Order volumes are increasing",
-              "contradicts_if": "Order volumes are flat or declining"
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "What is the status of finished polished diamond inventory at your unit or market counter?",
-              "options": [
-                "Depleting fast",
-                "Stable / Normal levels",
-                "Accumulating / Piling up"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Depleting fast"
-              ],
-              "contradicts": [
-                "Accumulating / Piling up"
-              ],
-              "supports_if": "Inventory is clearing faster due to demand",
-              "contradicts_if": "Inventory continues to pile up"
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Rough diamond merchant / Trader",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "choice",
-              "text": "How has rough diamond offtake by local processing units moved over the past 2-4 weeks?",
-              "options": [
-                "Increased significantly",
-                "Remained unchanged",
-                "Decreased further"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Increased significantly"
-              ],
-              "contradicts": [
-                "Decreased further"
-              ],
-              "supports_if": "Processing units are buying more rough stones",
-              "contradicts_if": "Rough stone buying has slowed down further"
-            },
-            {
-              "id": "supplier.q3",
-              "type": "choice",
-              "text": "What are buyers demanding regarding credit payment terms for rough diamond purchases?",
-              "options": [
-                "Asking for longer credit days",
-                "Standard credit terms",
-                "Willing to pay cash / faster"
-              ],
-              "mechanism": "creditors",
-              "supports": [
-                "Willing to pay cash / faster"
-              ],
-              "contradicts": [
-                "Asking for longer credit days"
-              ],
-              "supports_if": "Liquidity and confidence are improving",
-              "contradicts_if": "Buyers are asking for stretched credit terms"
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Surat MSME Credit Officer",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "How are export bill realizations and CC account turnovers in diamond portfolios behaving currently?",
-              "options": [
-                "Faster realizations",
-                "Normal / On schedule",
-                "Delayed realizations / High CC usage"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Faster realizations"
-              ],
-              "contradicts": [
-                "Delayed realizations / High CC usage"
-              ],
-              "supports_if": "Cash flows are speeding up in diamond accounts",
-              "contradicts_if": "Working capital remains stretched with delayed realizations"
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "હીરા યુનિટના માલિક / પોલિશર",
-            "questions": {
-              "operator.q1": {
-                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં અગાઉના મહિનાની સરખામણીમાં પોલિશ્ડ હીરાના ઓર્ડર વોલ્યુમમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "સરખું",
-                  "વધારે",
-                  "ઘણું વધારે"
-                ]
-              },
-              "operator.q3": {
-                "text": "તમારા યુનિટ અથવા માર્કેટ કાઉન્ટર પર તૈયાર પોલિશ્ડ હીરાના સ્ટોકની સ્થિતિ શું છે?",
-                "options": [
-                  "ઝડપથી ઘટી રહ્યો છે",
-                  "સામાન્ય / સ્થિર સ્તર",
-                  "એકઠો થઈ રહ્યો છે / ભરાવો"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "કાચા હીરાના વેપારી / ટ્રેડર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં સ્થાનિક પ્રોસેસિંગ યુનિટ્સ દ્વારા કાચા હીરાની ખરીદી કેવી રહી છે?",
-                "options": [
-                  "નોંધપાત્ર વધારો થયો છે",
-                  "કોઈ ફેરફાર થયો નથી",
-                  "વધુ ઘટાડો થયો છે"
-                ]
-              },
-              "supplier.q3": {
-                "text": "કાચા હીરાની ખરીદી માટે ચુકવણીની ક્રેડિટ મુદત અંગે ખરીદદારોની શું માગણી છે?",
-                "options": [
-                  "વધુ ક્રેડિટ દિવસોની માંગણી",
-                  "સામાન્ય ક્રેડિટ શરતો",
-                  "રોકડ / ઝડપી ચુકવણી કરવા તૈયાર"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સુરત MSME ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "હાલમાં ડાયમંડ પોર્ટફોલિયોમાં એક્સપોર્ટ બિલ જમા થવા અને CC ખાતાના ટર્નઓવરની સ્થિતિ કેવી છે?",
-                "options": [
-                  "ઝડપી રિયલાઇઝેશન",
-                  "સામાન્ય / સમયસર",
-                  "વિલંબિત રિયલાઇઝેશન / ઊંચું CC વપરાશ"
                 ]
               }
             }
