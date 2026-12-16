@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:14:34.796Z",
+  "generated_at": "2026-12-16T20:03:29.017Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,8 +12,8 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 75,
-    "with_poll": 71,
+    "cards": 76,
+    "with_poll": 72,
     "no_poll": 4,
     "pending": 0
   },
@@ -2913,6 +2913,333 @@
         }
       },
       "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
+    "9a687163755f": {
+      "no_poll": false,
+      "hypothesis": "Ricon Textile's new polyester plant has commenced commercial operations, increasing local yarn demand while adding competitive volume to standard grey fabric supply.",
+      "event_phrase": "commencement of production at Ricon Textile's new polyester facility",
+      "roles": [
+        {
+          "role": "supplier",
+          "label": "Yarn spinner / Texturiser (POY/FDY supplier)",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported commencement of production at Ricon Textile's new polyester facility accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How has yarn order volume from newly commissioned weaving units changed over the past 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower",
+                "Same"
+              ],
+              "supports_if": "Incremental off-take confirms the new polyester capacity is actively sourcing raw material.",
+              "contradicts_if": "Flat or falling yarn demand implies operations have stalled or remained symbolic."
+            },
+            {
+              "id": "supplier.q3",
+              "type": "choice",
+              "text": "What payment terms are large corporate buyers asking for on fresh polyester yarn dispatches?",
+              "options": [
+                "Advance payment",
+                "Usual credit (15-30 days)",
+                "Extended credit (45+ days)",
+                "Letter of Credit / Bank Guarantee"
+              ],
+              "mechanism": "creditors",
+              "supports": [
+                "Usual credit (15-30 days)",
+                "Letter of Credit / Bank Guarantee"
+              ],
+              "contradicts": [
+                "Extended credit (45+ days)"
+              ],
+              "supports_if": "Healthy working capital support without unusual credit extension.",
+              "contradicts_if": "Demanding prolonged credit terms signals early working capital pressure."
+            }
+          ]
+        },
+        {
+          "role": "operator",
+          "label": "Water-jet / Powerloom weaver",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported commencement of production at Ricon Textile's new polyester facility accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have spot market rates for standard polyester grey fabric moved over the past 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Lower",
+                "Much lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Downward pricing pressure confirms new supply entering the local grey market.",
+              "contradicts_if": "Rising or stable prices show no immediate supply overhang from the new plant."
+            },
+            {
+              "id": "operator.q3",
+              "type": "yes_no_notseen",
+              "text": "Have you noticed any order cancellations or price undercutting from larger corporate-backed weavers recently?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "margin",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Competitive supply displacement is actively affecting MSME weavers.",
+              "contradicts_if": "Market absorption remains unaffected by the new capacity."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Textile cluster credit manager",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported commencement of production at Ricon Textile's new polyester facility accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "scale5",
+              "text": "How has CC/OD utilisation trended among small-to-mid weaving units over the past month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "Increased limit utilisation indicates margin pressure or inventory holding among competitors.",
+              "contradicts_if": "Lower utilization suggests comfortable working capital or reduced operations."
+            },
+            {
+              "id": "banker.q3",
+              "type": "yes_no_notseen",
+              "text": "Are local weaving units requesting enhancement or ad-hoc limits due to slower receivables or inventory accumulation?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Working capital stress is building across competing weaving accounts.",
+              "contradicts_if": "Working capital cycles remain steady across the cluster."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "supplier": {
+            "label": "યાર્ન સ્પિનર / ટેક્સચરાઇઝર (POY/FDY સપ્લાયર)",
+            "questions": {
+              "supplier.q1": {
+                "text": "તમારા અનુભવ મુજબ રિકોન ટેક્સટાઇલના નવા પોલિએસ્ટર પ્લાન્ટમાં ઉત્પાદન શરૂ થયાનો અહેવાલ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં નવા શરૂ થયેલા વિવિંગ એકમો તરફથી યાર્નના ઓર્ડર વોલ્યુમમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "તેટલું જ",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              },
+              "supplier.q3": {
+                "text": "મોટા કોર્પોરેટ ખરીદદારો નવા પોલિએસ્ટર યાર્નની ડિલિવરી માટે કઈ ચુકવણી શરતો માંગી રહ્યા છે?",
+                "options": [
+                  "એડવાન્સ પેમેન્ટ",
+                  "સામાન્ય ક્રેડિટ (૧૫-૩૦ દિવસ)",
+                  "લાંબી ક્રેડિટ (૪૫+ દિવસ)",
+                  "લેટર ઓફ ક્રેડિટ / બેંક ગેરંટી"
+                ]
+              }
+            }
+          },
+          "operator": {
+            "label": "વોટર-જેટ / પાવરલૂમ વિવર્સ",
+            "questions": {
+              "operator.q1": {
+                "text": "તમારા અનુભવ મુજબ રિકોન ટેક્સટાઇલના નવા પોલિએસ્ટર પ્લાન્ટમાં ઉત્પાદન શરૂ થયાનો અહેવાલ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં સામાન્ય પોલિએસ્ટર ગ્રે કાપડના સ્પોટ માર્કેટ રેટમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "તેટલો જ",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "શું તમે તાજેતરમાં મોટા કોર્પોરેટ વિવર્સ દ્વારા ભાવ ઘટાડવા અથવા ઓર્ડર રદ થવાનું જોયું છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ટેક્સટાઇલ ક્લસ્ટર ક્રેડિટ મેનેજર",
+            "questions": {
+              "banker.q1": {
+                "text": "તમારા અનુભવ મુજબ રિકોન ટેક્સટાઇલના નવા પોલિએસ્ટર પ્લાન્ટમાં ઉત્પાદન શરૂ થયાનો અહેવાલ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "છેલ્લા મહિનામાં નાના-મધ્યમ વિવિંગ એકમોમાં CC/OD વપરાશનું વલણ કેવું રહ્યું છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "તેટલું જ",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું સ્થાનિક વિવિંગ એકમો ધીમી વસૂલાત અથવા સ્ટોક ભરાવાને કારણે લિમિટ વધારવા કે એડ-હોકની માંગ કરી રહ્યા છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
     "93878945ebd2": {
