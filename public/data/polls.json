@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:03:29.017Z",
+  "generated_at": "2026-12-17T01:35:05.934Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,12 +12,302 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 76,
-    "with_poll": 72,
+    "cards": 72,
+    "with_poll": 68,
     "no_poll": 4,
     "pending": 0
   },
   "polls": {
+    "59d43fc69f79": {
+      "no_poll": false,
+      "hypothesis": "Fuel supply disruptions from the Middle East crisis have caused widespread ceramic kiln shutdowns in Morbi, leading to immediate production cutbacks and liquidity stress.",
+      "event_phrase": "fuel supply disruption and factory shutdowns",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Ceramic tile unit operator",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported fuel supply disruption and factory shutdowns accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "choice",
+              "text": "What is the current operational status of your kilns compared to last month?",
+              "options": [
+                "Shut down due to fuel shortage",
+                "Running at reduced capacity",
+                "Operating normally",
+                "Increased production"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Shut down due to fuel shortage",
+                "Running at reduced capacity"
+              ],
+              "contradicts": [
+                "Operating normally",
+                "Increased production"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "How has your fuel supplier availability/delivery changed over the past 2 weeks?",
+              "options": [
+                "Severe delivery delays / non-supply",
+                "Partial supply with rationing",
+                "Normal timely deliveries"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Severe delivery delays / non-supply",
+                "Partial supply with rationing"
+              ],
+              "contradicts": [
+                "Normal timely deliveries"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Propane / LPG distributor",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported fuel supply disruption and factory shutdowns accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How have your LPG/propane supply volumes to Morbi ceramic units changed in the last 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Slightly lower",
+                "Unchanged",
+                "Slightly higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Slightly lower"
+              ],
+              "contradicts": [
+                "Unchanged",
+                "Slightly higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Morbi SME credit officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported fuel supply disruption and factory shutdowns accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have ceramic borrowers requested ad-hoc credit lines or loan restructuring in the last 2-4 weeks?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q3",
+              "type": "yes_no_notseen",
+              "text": "Are working capital limit utilizations touching maximum allowed caps for tile manufacturing accounts?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "સિરામિક ટાઇલ્સ યુનિટ ઓપરેટર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું બળતણ પુરવઠામાં વિક્ષેપ અને ફેક્ટરીઓ બંધ થવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "ગયા મહિનાની સરખામણીમાં તમારા કિલન (ભઠ્ઠી) ની વર્તમાન કામગીરીની સ્થિતિ શું છે?",
+                "options": [
+                  "બળતણની અછતને કારણે બંધ છે",
+                  "ઓછી ક્ષમતા પર ચાલી રહી છે",
+                  "સામાન્ય રીતે ચાલી રહી છે",
+                  "ઉત્પાદન વધાર્યું છે"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા 2 અઠવાડિયામાં તમારા બળતણ પુરવઠાની ઉપલબ્ધતા/ડિલિવરીમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ડિલિવરીમાં ભારે વિલંબ / સપ્લાય બંધ",
+                  "રેશનિંગ સાથે આંશિક સપ્લાય",
+                  "સામાન્ય સમયસર ડિલિવરી"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "પ્રોપેન / એલપીજી ડિસ્ટ્રીબ્યુટર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું બળતણ પુરવઠામાં વિક્ષેપ અને ફેક્ટરીઓ બંધ થવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં મોરબી સિરામિક યુનિટ્સને તમારા એલપીજી/પ્રોપેન સપ્લાય વોલ્યુમમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "થોડું ઓછું",
+                  "કોઈ ફેરફાર નથી",
+                  "થોડું વધારે",
+                  "ઘણું વધારે"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "મોરબી SME ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું બળતણ પુરવઠામાં વિક્ષેપ અને ફેક્ટરીઓ બંધ થવાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું સિરામિક ઋણદાતાઓએ છેલ્લા 2-4 અઠવાડિયામાં એડ-હોક ક્રેડિટ લાઇન અથવા લોન પુનઃરચના માટે વિનંતી કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું ટાઇલ્સ ઉત્પાદન ખાતાઓ માટે વર્કિંગ કેપિટલ મર્યાદાનો ઉપયોગ મહત્તમ મંજૂર મર્યાદા સુધી પહોંચી રહ્યો છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
     "a442ed7a47a1": {
       "no_poll": false,
       "hypothesis": "Drought-driven water curbs in Maharashtra have slowed tile dispatches from Morbi, leading to inventory build-up and delayed dealer receivables.",
@@ -5002,339 +5292,6 @@
       "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
-    "66c71402e2db": {
-      "no_poll": false,
-      "hypothesis": "Surat LGD units are actively expanding reactor capacity and sustaining order flow despite global price erosion pressures.",
-      "event_phrase": "surge in Gujarat's lab-grown diamond production and expansion",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "LGD Grower / Polisher",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported surge in Gujarat's lab-grown diamond production and expansion accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How has your operational reactor capacity utilisation changed compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Capacity utilisation is expanding or staying very high to compete globally.",
-              "contradicts_if": "Idle reactor capacity indicates weak demand or falling unit margins."
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How have your per-carat polished LGD realizations moved over the last month?",
-              "options": [
-                "Sharp fall",
-                "Moderate fall",
-                "Stable",
-                "Moderate rise",
-                "Sharp rise"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Stable",
-                "Moderate rise",
-                "Sharp rise"
-              ],
-              "contradicts": [
-                "Sharp fall"
-              ],
-              "supports_if": "Realizations are holding up, supporting debt service on high capex reactor loans.",
-              "contradicts_if": "Sharp price falls compress operating margins and threaten cash flows."
-            }
-          ]
-        },
-        {
-          "role": "buyer",
-          "label": "LGD Trader / Exporter",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "buyer.q1",
-              "type": "accuracy",
-              "text": "Is the reported surge in Gujarat's lab-grown diamond production and expansion accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "buyer.q2",
-              "type": "scale5",
-              "text": "How has export order demand for Surat LGD changed in the past 4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Overseas order volumes are expanding significantly.",
-              "contradicts_if": "Export orders are stagnating or falling."
-            },
-            {
-              "id": "buyer.q3",
-              "type": "scale5",
-              "text": "What is the trend in receivables collection cycles from overseas buyers for LGD shipments?",
-              "options": [
-                "Over 30 days longer",
-                "15-30 days longer",
-                "Unchanged",
-                "Faster collection",
-                "Immediate / Advance"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Unchanged",
-                "Faster collection",
-                "Immediate / Advance"
-              ],
-              "contradicts": [
-                "Over 30 days longer",
-                "15-30 days longer"
-              ],
-              "supports_if": "Receivables cycles remain tight and healthy.",
-              "contradicts_if": "Elongated buyer credit cycles signal inventory digestion problems abroad."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "SME Diamond Credit Manager",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported surge in Gujarat's lab-grown diamond production and expansion accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "What is the trend in credit enhancement or new term loan requests for LGD reactor setups?",
-              "options": [
-                "Sharp increase",
-                "Moderate increase",
-                "No change",
-                "Decline / Repayments only"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Sharp increase",
-                "Moderate increase"
-              ],
-              "contradicts": [
-                "Decline / Repayments only"
-              ],
-              "supports_if": "Borrowers are actively raising debt to finance capex and working capital.",
-              "contradicts_if": "Lack of borrowing appetite indicates reluctance to expand capacity."
-            },
-            {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have you seen any spike in SMA-0/1 stress in LGD machinery term loans over the last month?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "No"
-              ],
-              "contradicts": [
-                "Yes"
-              ],
-              "supports_if": "Installments are being serviced smoothly without early stress markers.",
-              "contradicts_if": "SMA stress indicates debt service strain from falling per-carat margins."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "LGD ઉત્પાદક / પોલીશર",
-            "questions": {
-              "operator.q1": {
-                "text": "તમારા અનુભવ મુજબ ગુજરાતમાં લેબ-ગ્રોન હીરાના ઉત્પાદન અને વિસ્તરણમાં નોંધાયેલ ઉછાળો સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "ગયા મહિનાની સરખામણીમાં તમારા ઓપરેશનલ રિએક્ટર ક્ષમતાના ઉપયોગમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "તેટલો જ",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              },
-              "operator.q3": {
-                "text": "છેલ્લા એક મહિનામાં તમારા કેરેટ દીઠ પોલિશ્ડ LGD ના ભાવમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "મોટો ઘટાડો",
-                  "સાધારણ ઘટાડો",
-                  "સ્થિર",
-                  "સાધારણ વધારો",
-                  "મોટો વધારો"
-                ]
-              }
-            }
-          },
-          "buyer": {
-            "label": "LGD વેપારી / નિકાસકાર",
-            "questions": {
-              "buyer.q1": {
-                "text": "તમારા અનુભવ મુજબ ગુજરાતમાં લેબ-ગ્રોન હીરાના ઉત્પાદન અને વિસ્તરણમાં નોંધાયેલ ઉછાળો સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "buyer.q2": {
-                "text": "છેલ્લા 4 અઠવાડિયામાં સુરતના LGD માટે નિકાસ ઓર્ડરની માંગ કેવી રહી છે?",
-                "options": [
-                  "ઘણી ઓછી",
-                  "ઓછી",
-                  "તેટલી જ",
-                  "વધુ",
-                  "ઘણી વધુ"
-                ]
-              },
-              "buyer.q3": {
-                "text": "વિદેશી ખરીદદારો પાસેથી પેમેન્ટ વસૂલાતની સમયમર્યાદામાં શું વલણ દેખાય છે?",
-                "options": [
-                  "30 દિવસથી વધુ વિલંબ",
-                  "15-30 દિવસ વિલંબ",
-                  "યથાવત",
-                  "ઝડપી વસૂલાત",
-                  "તરત / એડવાન્સ"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "SME ડાયમંડ ક્રેડિટ મેનેજર",
-            "questions": {
-              "banker.q1": {
-                "text": "તમારા અનુભવ મુજબ ગુજરાતમાં લેબ-ગ્રોન હીરાના ઉત્પાદન અને વિસ્તરણમાં નોંધાયેલ ઉછાળો સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "LGD રિએક્ટર સેટઅપ માટે નવી ટર્મ લોન અથવા ક્રેડિટ લિમિટ વધારવાની અરજીઓમાં શું વલણ છે?",
-                "options": [
-                  "મોટો વધારો",
-                  "સાધારણ વધારો",
-                  "કોઈ ફેરફાર નહીં",
-                  "ઘટાડો / ફક્ત ચુકવણી"
-                ]
-              },
-              "banker.q3": {
-                "text": "શું તમે છેલ્લા એક મહિનામાં LGD મશીનરી ટર્મ લોનમાં SMA-0/1 તણાવમાં કોઈ વધારો જોયો છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.8-flash",
-      "prompt_version": "poll-v1"
-    },
     "851170c4ba5d": {
       "no_poll": false,
       "hypothesis": "Customs-GJEPC coordination is easing export processing turnaround times and unlocking working capital for Surat diamond exporters.",
@@ -7558,333 +7515,6 @@
         }
       },
       "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "065072e53b21": {
-      "no_poll": false,
-      "hypothesis": "Middle East conflict is disrupting container movement and maritime freight, delaying Morbi tile export shipments and lengthening export credit cycles.",
-      "event_phrase": "export shipment disruptions and transit delays",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Tile exporter (Gulf / Western markets)",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported export shipment disruptions and transit delays accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "How have your ocean freight rates or vessel space availability changed in the last 2-4 weeks?",
-              "options": [
-                "Surged / space tight",
-                "Moderate increase",
-                "No change",
-                "Rates softened"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Surged / space tight",
-                "Moderate increase"
-              ],
-              "contradicts": [
-                "No change",
-                "Rates softened"
-              ],
-              "supports_if": "Ocean freight has surged or space is tight due to corridor disruption.",
-              "contradicts_if": "Freight rates and space are stable or softening."
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "Finished goods inventory waiting for container dispatch compared to last month is:",
-              "options": [
-                "Much higher",
-                "Higher",
-                "Same",
-                "Lower",
-                "Much lower"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Much higher",
-                "Higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "Export inventory is backing up at factory godowns.",
-              "contradicts_if": "Export inventory levels are normal or lower."
-            }
-          ]
-        },
-        {
-          "role": "logistics",
-          "label": "Container freight forwarder / Mundra transporter",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "logistics.q1",
-              "type": "accuracy",
-              "text": "Is the reported export shipment disruptions and transit delays accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "logistics.q2",
-              "type": "choice",
-              "text": "Are you facing blank sailings or delayed vessel berthing for Middle East routes at Mundra/Kandla?",
-              "options": [
-                "Frequent delays",
-                "Occasional delays",
-                "Normal schedules",
-                "Not applicable"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Frequent delays",
-                "Occasional delays"
-              ],
-              "contradicts": [
-                "Normal schedules"
-              ],
-              "supports_if": "Port-level shipping schedules show disruption.",
-              "contradicts_if": "Sailings and berthings operate without hitch."
-            },
-            {
-              "id": "logistics.q3",
-              "type": "yes_no_notseen",
-              "text": "Have container detention or port demurrage charges increased for Morbi tile shipments recently?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "Demurrage charges are actively mounting for exporters.",
-              "contradicts_if": "No unusual detention or demurrage reported."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Commercial branch manager / Credit officer",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported export shipment disruptions and transit delays accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "Have tile export clients requested PCFC/EPC tenure extensions or ad-hoc limits in the past 4 weeks?",
-              "options": [
-                "Multiple requests",
-                "Few requests",
-                "None",
-                "Not seen"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Multiple requests",
-                "Few requests"
-              ],
-              "contradicts": [
-                "None"
-              ],
-              "supports_if": "Borrowers need credit extension due to export realization delays.",
-              "contradicts_if": "No extension requests seen from tile exporters."
-            },
-            {
-              "id": "banker.q3",
-              "type": "scale5",
-              "text": "Turnaround time for export bill realization compared to the previous quarter is:",
-              "options": [
-                "Much longer",
-                "Longer",
-                "Same",
-                "Faster",
-                "Much faster"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "Much longer",
-                "Longer"
-              ],
-              "contradicts": [
-                "Faster",
-                "Much faster"
-              ],
-              "supports_if": "Export realizations are getting stretched on slower transit.",
-              "contradicts_if": "Realizations are arriving on or ahead of time."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "ટાઇલ્સ નિકાસકાર (ગલ્ફ / પશ્ચિમી બજારો)",
-            "questions": {
-              "operator.q1": {
-                "text": "શું અહેવાલ મુજબ નિકાસ શિપમેન્ટમાં વિક્ષેપ અને ટ્રાન્ઝિટ વિલંબ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં સમુદ્રી નૂર (ઓશન ફ્રેટ) દરો અથવા કન્ટેનર સ્પેસમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "મોટો વધારો / સ્પેસની તંગી",
-                  "સાધારણ વધારો",
-                  "કોઈ ફેરફાર નહીં",
-                  "દરો ઘટ્યા"
-                ]
-              },
-              "operator.q3": {
-                "text": "ગયા મહિનાની સરખામણીએ કન્ટેનર રવાનગીની રાહ જોઈ રહેલો ફિનિશ્ડ માલનો સ્ટોક કેવો છે?",
-                "options": [
-                  "ખૂબ વધારે",
-                  "વધારે",
-                  "સરખો",
-                  "ઓછો",
-                  "ખૂબ ઓછો"
-                ]
-              }
-            }
-          },
-          "logistics": {
-            "label": "કન્ટેનર ફ્રેટ ફોરવર્ડર / મુન્દ્રા ટ્રાન્સપોર્ટર",
-            "questions": {
-              "logistics.q1": {
-                "text": "શું અહેવાલ મુજબ નિકાસ શિપમેન્ટમાં વિક્ષેપ અને ટ્રાન્ઝિટ વિલંબ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "logistics.q2": {
-                "text": "શું મુન્દ્રા/કંડલા પર મિડલ ઈસ્ટ રૂટ માટે બ્લૅન્ક સેઇલિંગ અથવા જહાજ બર્થિંગમાં વિલંબ થઈ રહ્યો છે?",
-                "options": [
-                  "વારંવાર વિલંબ",
-                  "ક્યારેક વિલંબ",
-                  "સામાન્ય સમયપત્રક",
-                  "લાગુ પડતું નથી"
-                ]
-              },
-              "logistics.q3": {
-                "text": "શું તાજેતરમાં મોરબીના ટાઇલ્સ કન્સાઇનમેન્ટ પર કન્ટેનર ડિટેન્શન અથવા પોર્ટ ડેમરેજ ચાર્જ વધ્યા છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "કમર્શિયલ બ્રાન્ચ મેનેજર / ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું અહેવાલ મુજબ નિકાસ શિપમેન્ટમાં વિક્ષેપ અને ટ્રાન્ઝિટ વિલંબ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું છેલ્લા ૪ અઠવાડિયામાં ટાઇલ્સ નિકાસકારોએ PCFC/EPC મુદત વધારવા કે એડ-હોક લિમિટની માંગણી કરી છે?",
-                "options": [
-                  "ઘણી વિનંતીઓ",
-                  "થોડી વિનંતીઓ",
-                  "એક પણ નહીં",
-                  "જોવા મળેલ નથી"
-                ]
-              },
-              "banker.q3": {
-                "text": "પાછલા ક્વાર્ટરની સરખામણીએ એક્સપોર્ટ બિલ વસૂલાત (રીયલાઇઝેશન) નો સમયગાળો કેવો છે?",
-                "options": [
-                  "ખૂબ લાંબો",
-                  "લાંબો",
-                  "સરખો",
-                  "ઝડપી",
-                  "ખૂબ ઝડપી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
     "38ebe4eb03b3": {
@@ -11651,328 +11281,6 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
-    "6396a32f35e0": {
-      "no_poll": false,
-      "hypothesis": "Propane price hikes in Morbi are squeezing manufacturer margins, leading to lower fuel off-take, reduced kiln utilization, and increased credit line utilization.",
-      "event_phrase": "rise in propane prices for ceramic units",
-      "roles": [
-        {
-          "role": "supplier",
-          "label": "Propane / LPG supplier",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices for ceramic units accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How has propane order volume from Morbi tile units changed compared to last month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "lower fuel off-take confirms production slowdown due to cost pressure",
-              "contradicts_if": "sustained fuel purchasing indicates uninterrupted plant operations"
-            },
-            {
-              "id": "supplier.q3",
-              "type": "choice",
-              "text": "What payment credit terms are tile units currently demanding for propane deliveries?",
-              "options": [
-                "Advance payment",
-                "Normal credit (15 days)",
-                "Extended credit (>30 days)",
-                "Requesting credit relaxations"
-              ],
-              "mechanism": "creditors",
-              "supports": [
-                "Extended credit (>30 days)",
-                "Requesting credit relaxations"
-              ],
-              "contradicts": [
-                "Advance payment",
-                "Normal credit (15 days)"
-              ],
-              "supports_if": "demanding longer credit signals liquidity stress from higher input costs",
-              "contradicts_if": "normal payment terms indicate manageable working capital"
-            }
-          ]
-        },
-        {
-          "role": "operator",
-          "label": "Tile manufacturer",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices for ceramic units accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "How are you responding to the increased propane fuel costs?",
-              "options": [
-                "Passing cost to buyers",
-                "Absorbing cost / lower margins",
-                "Switching to PNG / alternate fuel",
-                "Reducing kiln operating days"
-              ],
-              "mechanism": "margin",
-              "supports": [
-                "Absorbing cost / lower margins",
-                "Reducing kiln operating days"
-              ],
-              "contradicts": [
-                "Passing cost to buyers",
-                "Switching to PNG / alternate fuel"
-              ],
-              "supports_if": "inability to pass costs damages margins or forces plant slowdowns",
-              "contradicts_if": "successful cost pass-through or fuel flexibility protects margins"
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How has your kiln capacity utilization changed over the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "reduced capacity utilization reflects margin squeeze or shutdowns",
-              "contradicts_if": "stable or higher utilization shows strong operational resilience"
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Morbi SME credit officer",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices for ceramic units accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "Have tile manufacturing borrowers requested ad-hoc limits or working capital enhancements recently?",
-              "options": [
-                "Significant increase",
-                "Moderate increase",
-                "No change",
-                "Decrease"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Significant increase",
-                "Moderate increase"
-              ],
-              "contradicts": [
-                "No change",
-                "Decrease"
-              ],
-              "supports_if": "increased requests for working capital limits signal cash flow tightness",
-              "contradicts_if": "no extra credit requests imply adequate existing liquidity buffers"
-            },
-            {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have CC/OD account limit utilization levels crossed 90% for propane-reliant tile units?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "near-max credit utilization indicates worsening working capital stress",
-              "contradicts_if": "moderate credit limit utilization reflects stable cash flow"
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "supplier": {
-            "label": "પ્રોપેન / એલપીજી સપ્લાયર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું સિરામિક યુનિટો માટે પ્રોપેનના ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા મહિનાની સરખામણીમાં મોરબીના ટાઇલ્સ યુનિટ્સ તરફથી પ્રોપેનના ઓર્ડર વોલ્યુમમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "સરખું",
-                  "વધારે",
-                  "ઘણું વધારે"
-                ]
-              }
-            }
-          },
-          "operator": {
-            "label": "ટાઇલ્સ ઉત્પાદક",
-            "questions": {
-              "operator.q1": {
-                "text": "શું સિરામિક યુનિટો માટે પ્રોપેનના ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "પ્રોપેન બળતણના વધેલા ખર્ચ સામે તમે શું પગલાં લઈ રહ્યા છો?",
-                "options": [
-                  "ગ્રાહકો પર બોજ નાખવો",
-                  "ખર્ચ જાતે ભોગવવો / ઓછું માર્જિન",
-                  "PNG / અન્ય બળતણ પર શિફ્ટ થવું",
-                  "ભઠ્ઠી (કિલન) ચાલવાના દિવસો ઘટાડવા"
-                ]
-              },
-              "operator.q3": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં તમારી કિલન ક્ષમતાના વપરાશમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "સરખો",
-                  "વધારે",
-                  "ઘણો વધારે"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "મોરબી SME ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું સિરામિક યુનિટો માટે પ્રોપેનના ભાવમાં વધારાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું ટાઇલ્સ ઉત્પાદન કરતા ઉધારકર્તાઓએ તાજેતરમાં એડ-હોક લિમિટ અથવા વર્કિંગ કેપિટલ વધારાની માંગ કરી છે?",
-                "options": [
-                  "મોટો વધારો",
-                  "મધ્યમ વધારો",
-                  "કોઈ ફેરફાર નથી",
-                  "ઘટાડો"
-                ]
-              },
-              "banker.q3": {
-                "text": "શું પ્રોપેન પર નિર્ભર ટાઇલ્સ યુનિટ્સના CC/OD ખાતાની લિમિટનો વપરાશ 90% ને વટાવી ગયો છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
     "750daf4642ee": {
       "no_poll": false,
       "hypothesis": "Surat textile traders and exporters are seeing initial trade inquiries or payment/credit terms being negotiated for Afghanistan exports post-expo.",
@@ -15152,6 +14460,275 @@
       "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
+    "fbd6d30c2b1c": {
+      "no_poll": false,
+      "hypothesis": "Speculation or early movement around zero Canadian import duty is driving increased export inquiry/booking volumes and credit demand among Morbi tile exporters.",
+      "event_phrase": "proposals or reports of Canada reducing tile import duties to zero",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Ceramic Tile Exporter",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported proposal of Canada zero-duty access accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have export inquiries from North American buyers changed in the past 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "yes_no_notseen",
+              "text": "Are overseas buyers asking to defer shipments until duty clarity emerges?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "No"
+              ],
+              "contradicts": [
+                "Yes"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Morbi Commercial Banker",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported potential duty reduction for Canada exports accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "scale5",
+              "text": "How has borrower demand for Post-Shipment Export Credit / PCFC changed this past month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "logistics",
+          "label": "Mundra Freight Forwarder",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "logistics.q1",
+              "type": "accuracy",
+              "text": "Is the reported proposals or reports of Canada reducing tile import duties to zero accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "logistics.q2",
+              "type": "scale5",
+              "text": "How have container bookings for North American routes from Mundra changed recently?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "સિરામિક ટાઇલ્સ નિકાસકાર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું કેનેડા દ્વારા ઝીરો-ડ્યૂટી પ્રોત્સાહન અંગેના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં ઉત્તર અમેરિકાના ખરીદદારોની નિકાસ પૂછપરછમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સરખો",
+                  "વધારે",
+                  "ઘણો વધારે"
+                ]
+              },
+              "operator.q3": {
+                "text": "શું વિદેશી ખરીદદારો ડ્યૂટી અંગે સ્પષ્ટતા ન થાય ત્યાં સુધી શિપમેન્ટ મુલતવી રાખવા કહી રહ્યા છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "મોરબી કોમર્શિયલ બેંકર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું કેનેડા નિકાસ માટે સંભવિત ડ્યૂટી ઘટાડાના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "છેલ્લા મહિનામાં પોસ્ટ-શિપમેન્ટ એક્સપોર્ટ ક્રેડિટ / PCFC માટે ધિરાણકર્તાઓની માંગમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સરખો",
+                  "વધારે",
+                  "ઘણો વધારે"
+                ]
+              }
+            }
+          },
+          "logistics": {
+            "label": "મુન્દ્રા ફ્રેટ ફોરવર્ડર",
+            "questions": {
+              "logistics.q1": {
+                "text": "શું કેનેડા ઝીરો-ડ્યૂટી નિકાસની તક બજારની પ્રવૃત્તિમાં પ્રતિબિંબિત થાય છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "logistics.q2": {
+                "text": "હાલમાં મુન્દ્રાથી ઉત્તર અમેરિકાના રૂટ માટે કન્ટેનર બુકિંગમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સરખો",
+                  "વધારે",
+                  "ઘણો વધારે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
     "993451974a72": {
       "no_poll": false,
       "hypothesis": "The India-US trade pact announcement is leading to an immediate surge in US export order books and higher export credit (PCFC) inquiries among Morbi tile exporters.",
@@ -17389,290 +16966,6 @@
                   "મધ્યમ રીતે વધુ",
                   "સ્થિર",
                   "ઓછી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "4d253221988a": {
-      "no_poll": false,
-      "hypothesis": "Cooling precious metals prices have improved order volumes and cash flows for Surat diamond cutting, polishing, and trading units.",
-      "event_phrase": "pick-up in diamond demand following lower precious metal prices",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Diamond unit owner / Polisher",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How have polished diamond order volumes changed in the last 2-4 weeks compared to the previous month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Order volumes are increasing",
-              "contradicts_if": "Order volumes are flat or declining"
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "What is the status of finished polished diamond inventory at your unit or market counter?",
-              "options": [
-                "Depleting fast",
-                "Stable / Normal levels",
-                "Accumulating / Piling up"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Depleting fast"
-              ],
-              "contradicts": [
-                "Accumulating / Piling up"
-              ],
-              "supports_if": "Inventory is clearing faster due to demand",
-              "contradicts_if": "Inventory continues to pile up"
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Rough diamond merchant / Trader",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "choice",
-              "text": "How has rough diamond offtake by local processing units moved over the past 2-4 weeks?",
-              "options": [
-                "Increased significantly",
-                "Remained unchanged",
-                "Decreased further"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Increased significantly"
-              ],
-              "contradicts": [
-                "Decreased further"
-              ],
-              "supports_if": "Processing units are buying more rough stones",
-              "contradicts_if": "Rough stone buying has slowed down further"
-            },
-            {
-              "id": "supplier.q3",
-              "type": "choice",
-              "text": "What are buyers demanding regarding credit payment terms for rough diamond purchases?",
-              "options": [
-                "Asking for longer credit days",
-                "Standard credit terms",
-                "Willing to pay cash / faster"
-              ],
-              "mechanism": "creditors",
-              "supports": [
-                "Willing to pay cash / faster"
-              ],
-              "contradicts": [
-                "Asking for longer credit days"
-              ],
-              "supports_if": "Liquidity and confidence are improving",
-              "contradicts_if": "Buyers are asking for stretched credit terms"
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Surat MSME Credit Officer",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "realisation",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "choice",
-              "text": "How are export bill realizations and CC account turnovers in diamond portfolios behaving currently?",
-              "options": [
-                "Faster realizations",
-                "Normal / On schedule",
-                "Delayed realizations / High CC usage"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Faster realizations"
-              ],
-              "contradicts": [
-                "Delayed realizations / High CC usage"
-              ],
-              "supports_if": "Cash flows are speeding up in diamond accounts",
-              "contradicts_if": "Working capital remains stretched with delayed realizations"
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "હીરા યુનિટના માલિક / પોલિશર",
-            "questions": {
-              "operator.q1": {
-                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં અગાઉના મહિનાની સરખામણીમાં પોલિશ્ડ હીરાના ઓર્ડર વોલ્યુમમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "સરખું",
-                  "વધારે",
-                  "ઘણું વધારે"
-                ]
-              },
-              "operator.q3": {
-                "text": "તમારા યુનિટ અથવા માર્કેટ કાઉન્ટર પર તૈયાર પોલિશ્ડ હીરાના સ્ટોકની સ્થિતિ શું છે?",
-                "options": [
-                  "ઝડપથી ઘટી રહ્યો છે",
-                  "સામાન્ય / સ્થિર સ્તર",
-                  "એકઠો થઈ રહ્યો છે / ભરાવો"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "કાચા હીરાના વેપારી / ટ્રેડર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા 2-4 અઠવાડિયામાં સ્થાનિક પ્રોસેસિંગ યુનિટ્સ દ્વારા કાચા હીરાની ખરીદી કેવી રહી છે?",
-                "options": [
-                  "નોંધપાત્ર વધારો થયો છે",
-                  "કોઈ ફેરફાર થયો નથી",
-                  "વધુ ઘટાડો થયો છે"
-                ]
-              },
-              "supplier.q3": {
-                "text": "કાચા હીરાની ખરીદી માટે ચુકવણીની ક્રેડિટ મુદત અંગે ખરીદદારોની શું માગણી છે?",
-                "options": [
-                  "વધુ ક્રેડિટ દિવસોની માંગણી",
-                  "સામાન્ય ક્રેડિટ શરતો",
-                  "રોકડ / ઝડપી ચુકવણી કરવા તૈયાર"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સુરત MSME ક્રેડિટ ઓફિસર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "હાલમાં ડાયમંડ પોર્ટફોલિયોમાં એક્સપોર્ટ બિલ જમા થવા અને CC ખાતાના ટર્નઓવરની સ્થિતિ કેવી છે?",
-                "options": [
-                  "ઝડપી રિયલાઇઝેશન",
-                  "સામાન્ય / સમયસર",
-                  "વિલંબિત રિયલાઇઝેશન / ઊંચું CC વપરાશ"
                 ]
               }
             }
@@ -20405,636 +19698,6 @@
         }
       },
       "model": "gemini:gemini-3.5-flash-lite",
-      "prompt_version": "poll-v1"
-    },
-    "ffee544acb58": {
-      "no_poll": false,
-      "hypothesis": "Surat diamond exporters are seeing higher order volumes and faster export bill realizations, leading to improved working capital headroom.",
-      "event_phrase": "surge in LGD and recovery in natural diamond exports",
-      "roles": [
-        {
-          "role": "banker",
-          "label": "Surat diamond cluster branch manager",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported surge in LGD and recovery in natural diamond exports accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "scale5",
-              "text": "Over the past month, how has timely liquidation of PCFC/PSFC export credit by diamond units moved?",
-              "options": [
-                "Much slower",
-                "Slower",
-                "Unchanged",
-                "Faster",
-                "Much faster"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "Faster",
-                "Much faster"
-              ],
-              "contradicts": [
-                "Much slower",
-                "Slower"
-              ],
-              "supports_if": "faster export remittance liquation confirms real export turnover",
-              "contradicts_if": "slower liquidation indicates paper growth without cash flow"
-            },
-            {
-              "id": "banker.q3",
-              "type": "scale5",
-              "text": "What is the trend in diamond exporters seeking limit enhancements or ad-hoc export facilities?",
-              "options": [
-                "Sharp decline",
-                "Decline",
-                "Stable",
-                "Increase",
-                "Sharp increase"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Increase",
-                "Sharp increase"
-              ],
-              "contradicts": [
-                "Sharp decline",
-                "Decline"
-              ],
-              "supports_if": "increased limit requests reflect order-book expansion",
-              "contradicts_if": "declining requests indicate lack of genuine business growth"
-            }
-          ]
-        },
-        {
-          "role": "operator",
-          "label": "LGD & natural diamond polisher / exporter",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported surge in LGD and recovery in natural diamond exports accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "Compared to last month, how has your export order book for polished stones changed?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Unchanged",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "growing order books confirm ground-level export surge",
-              "contradicts_if": "lower order books contradict reported export recovery"
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "What is the typical receivable cycle from overseas diamond buyers currently?",
-              "options": [
-                "Under 60 days",
-                "60-90 days",
-                "90-120 days",
-                "Over 120 days / Stretched"
-              ],
-              "mechanism": "receivables",
-              "supports": [
-                "Under 60 days",
-                "60-90 days"
-              ],
-              "contradicts": [
-                "Over 120 days / Stretched"
-              ],
-              "supports_if": "healthy receivable cycles validate genuine export liquidity",
-              "contradicts_if": "stretched cycles suggest unsold stock or buyer payment trouble"
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Rough diamond / seed trader",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported surge in LGD and recovery in natural diamond exports accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How has rough diamond and LGD seed offtake from Surat processing units trended in the past 4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "higher raw material procurement confirms rising factory production",
-              "contradicts_if": "lower offtake implies no manufacturing expansion"
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "banker": {
-            "label": "સુરત ડાયમંડ ક્લસ્ટર બ્રાન્ચ મેનેજર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું LGD નિકાસમાં ઉછાળો અને નેચરલ હીરાની નિકાસમાં રિકવરી તમારા અનુભવ મુજબ સાચી છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "છેલ્લા મહિનામાં, ડાયમંડ એકમો દ્વારા PCFC/PSFC એક્સપોર્ટ ક્રેડિટનું સમયસર ક્લિયરિંગ કેવું રહ્યું છે?",
-                "options": [
-                  "ખૂબ ધીમું",
-                  "ધીમું",
-                  "યથાવત",
-                  "ઝડપી",
-                  "ખૂબ ઝડપી"
-                ]
-              },
-              "banker.q3": {
-                "text": "ડાયમંડ નિકાસકારો તરફથી ક્રેડિટ લિમિટ વધારવા અથવા એડ-હોક સુવિધાની માંગમાં કેવો ટ્રેન્ડ છે?",
-                "options": [
-                  "તીવ્ર ઘટાડો",
-                  "ઘટાડો",
-                  "સ્થિર",
-                  "વધારો",
-                  "તીવ્ર વધારો"
-                ]
-              }
-            }
-          },
-          "operator": {
-            "label": "LGD અને નેચરલ હીરા પોલિશર / નિકાસકાર",
-            "questions": {
-              "operator.q1": {
-                "text": "શું LGD નિકાસમાં ઉછાળો અને નેચરલ હીરાની નિકાસમાં રિકવરી તમારા અનુભવ મુજબ સાચી છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા મહિનાની સરખામણીમાં, તમારા પોલિશ્ડ હીરાની એક્સપોર્ટ ઓર્ડર બુકમાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ખૂબ ઓછો",
-                  "ઓછો",
-                  "યથાવત",
-                  "વધુ",
-                  "ખૂબ વધુ"
-                ]
-              },
-              "operator.q3": {
-                "text": "હાલમાં વિદેશી ખરીદદારો પાસેથી પેમેન્ટ સાયકલ સામાન્ય રીતે કેટલા દિવસની છે?",
-                "options": [
-                  "60 દિવસથી ઓછી",
-                  "60-90 દિવસ",
-                  "90-120 દિવસ",
-                  "120 દિવસથી વધુ / ખેંચાયેલ"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "રફ હીરા / સીડ વેપારી",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું LGD નિકાસમાં ઉછાળો અને નેચરલ હીરાની નિકાસમાં રિકવરી તમારા અનુભવ મુજબ સાચી છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા 4 અઠવાડિયામાં સુરતના પ્રોસેસિંગ એકમો દ્વારા રફ હીરા અને LGD સીડની ખરીદી કેવી રહી છે?",
-                "options": [
-                  "ખૂબ ઓછી",
-                  "ઓછી",
-                  "તેટલી જ",
-                  "વધુ",
-                  "ખૂબ વધુ"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.8-flash",
-      "prompt_version": "poll-v1"
-    },
-    "b6b6f83da93a": {
-      "no_poll": false,
-      "hypothesis": "Falling polyester FDY and staple fibre prices reduce raw material costs and improve cash flows for weavers, easing working capital strain.",
-      "event_phrase": "drop in polyester FDY and staple fibre prices",
-      "roles": [
-        {
-          "role": "supplier",
-          "label": "Yarn trader / texturiser",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported drop in polyester FDY and staple fibre prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How has weavers' yarn procurement volume changed over the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Weavers buy more yarn due to lower raw material prices",
-              "contradicts_if": "Yarn buying remains subdued or drops further"
-            },
-            {
-              "id": "supplier.q3",
-              "type": "choice",
-              "text": "What payment terms are weaving units currently demanding for fresh yarn purchases?",
-              "options": [
-                "Stricter advance / cash",
-                "Standard credit terms",
-                "Longer credit period"
-              ],
-              "mechanism": "creditors",
-              "supports": [
-                "Standard credit terms"
-              ],
-              "contradicts": [
-                "Longer credit period",
-                "Stricter advance / cash"
-              ],
-              "supports_if": "Working capital pressure has eased, stabilizing payment terms",
-              "contradicts_if": "Weavers still face cash flow stress and demand longer credit"
-            }
-          ]
-        },
-        {
-          "role": "operator",
-          "label": "Water-jet / air-jet weaving unit",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported drop in polyester FDY and staple fibre prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How have your unit's operating margins moved in the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "margin",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Much lower",
-                "Lower"
-              ],
-              "supports_if": "Lower yarn costs translate directly into improved weaving margins",
-              "contradicts_if": "Grey fabric price cuts wiped out raw material gains"
-            },
-            {
-              "id": "operator.q3",
-              "type": "choice",
-              "text": "How is your current raw material inventory holding compared to normal levels?",
-              "options": [
-                "High-cost stock stuck",
-                "Normal inventory levels",
-                "Fresh lower-cost stocking"
-              ],
-              "mechanism": "inventory",
-              "supports": [
-                "Fresh lower-cost stocking",
-                "Normal inventory levels"
-              ],
-              "contradicts": [
-                "High-cost stock stuck"
-              ],
-              "supports_if": "Units have cleared expensive inventory and are procuring at new rates",
-              "contradicts_if": "High-cost yarn inventory is stuck, causing temporary losses"
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Surat textile cluster SME banker",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported drop in polyester FDY and staple fibre prices accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "scale5",
-              "text": "How has cash credit (CC) limit utilisation among weaving borrowers moved over the past month?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "Lower input costs have reduced working capital drawdowns",
-              "contradicts_if": "Borrowers remain stretched near limits despite yarn price drops"
-            },
-            {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have you seen a drop in ad-hoc limit requests from weaving units recently?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "Lower input costs have curtailed emergency liquidity requests",
-              "contradicts_if": "Weavers continue to seek emergency credit extensions"
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "supplier": {
-            "label": "યાર્ન વેપારી / ટેક્સચુરાઇઝર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું પોલિએસ્ટર FDY અને સ્ટેપલ ફાઇબરના ભાવમાં ઘટાડાનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં વણકરો (વીવર્સ) દ્વારા યાર્નની ખરીદીમાં કેવો ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "તેટલું જ",
-                  "વધુ",
-                  "ઘણું વધુ"
-                ]
-              },
-              "supplier.q3": {
-                "text": "યાર્નની નવી ખરીદી માટે વીવિંગ એકમો હાલમાં કઈ ચૂકવણી શરતો માંગી રહ્યા છે?",
-                "options": [
-                  "કડક એડવાન્સ / રોકડ",
-                  "સામાન્ય ક્રેડિટ મુદત",
-                  "લાંબી ક્રેડિટ મુદત"
-                ]
-              }
-            }
-          },
-          "operator": {
-            "label": "વોટર-જેટ / એર-જેટ વીવિંગ એકમ",
-            "questions": {
-              "operator.q1": {
-                "text": "શું પોલિએસ્ટર FDY અને સ્ટેપલ ફાઇબરના ભાવમાં ઘટાડાનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં તમારા એકમના ઓપરેટિંગ માર્જિનમાં કેવો ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "તેટલું જ",
-                  "વધુ",
-                  "ઘણું વધુ"
-                ]
-              },
-              "operator.q3": {
-                "text": "સામાન્ય સ્તરની સરખામણીમાં તમારા કાચા માલના સ્ટોકની સ્થિતિ કેવી છે?",
-                "options": [
-                  "મોંઘો માલ ફસાયેલો છે",
-                  "સામાન્ય સ્ટોક સ્તર",
-                  "નવા સસ્તા ભાવે નવો સ્ટોક"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સુરત ટેક્સટાઇલ ક્લસ્ટર SME બેન્કર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું પોલિએસ્ટર FDY અને સ્ટેપલ ફાઇબરના ભાવમાં ઘટાડાનો અહેવાલ તમારા અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "છેલ્લા એક મહિનામાં વીવિંગ એકમોના કેશ ક્રેડિટ (CC) વપરાશમાં કેવો ફેરફાર જોવા મળ્યો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "તેટલો જ",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              },
-              "banker.q3": {
-                "text": "શું તાજેતરમાં વીવિંગ એકમો તરફથી એડ-હોક લિમિટની વિનંતીઓમાં ઘટાડો જોવા મળ્યો છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     }
   }
