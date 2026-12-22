@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T20:06:00.982Z",
+  "generated_at": "2026-12-22T02:14:11.104Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -13,11 +13,347 @@
   },
   "coverage": {
     "cards": 89,
-    "with_poll": 85,
+    "with_poll": 86,
     "no_poll": 3,
-    "pending": 1
+    "pending": 0
   },
   "polls": {
+    "49ea74b6ce01": {
+      "no_poll": false,
+      "hypothesis": "Morbi wall tile units face severe liquidity stress from doubled gas costs and sharp export declines, leading to kiln slowdowns and working capital strain.",
+      "event_phrase": "export crash and doubling of gas prices for wall tile units",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Wall tile unit owner / plant manager",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported export crash and doubling of gas prices for wall tile units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have your kiln operational days or capacity utilisation changed over the past 3-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Kiln utilisation or operational days dropped significantly due to high costs and weak demand.",
+              "contradicts_if": "Kiln operational levels remain steady or higher."
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has your finished goods inventory changed over the last 3-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "inventory",
+              "supports": [
+                "Much higher",
+                "Higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "Finished goods inventory is piling up due to stalled exports.",
+              "contradicts_if": "Inventories are declining or stable."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Cluster MSME branch manager / credit officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported export crash and doubling of gas prices for wall tile units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "margin",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "scale5",
+              "text": "What is the trend in requests for ad-hoc limits or working capital enhancements from tile manufacturers?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower",
+                "Same"
+              ],
+              "supports_if": "Borrowers are seeking liquidity relief to absorb gas cost surges and delayed export receipts.",
+              "contradicts_if": "Ad-hoc limit requests are normal or decreasing."
+            },
+            {
+              "id": "banker.q3",
+              "type": "yes_no_notseen",
+              "text": "Have you seen an increase in cheque/ECS returns or SMA-0/1 slippages among wall tile borrowers recently?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "Cash flows are impaired, leading to debt-service delays or bounces.",
+              "contradicts_if": "Debt service and clearings remain regular."
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Fuel (PNG/propane) / raw material supplier",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported export crash and doubling of gas prices for wall tile units accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How has total fuel/raw material offtake from wall tile manufacturing units changed in the last 4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Units have curtailed input purchases as production runs slow down.",
+              "contradicts_if": "Offtake of gas or raw materials is unaffected."
+            },
+            {
+              "id": "supplier.q3",
+              "type": "choice",
+              "text": "What credit payment terms are wall tile manufacturers seeking from suppliers currently?",
+              "options": [
+                "Longer credit days requested",
+                "Standard terms intact",
+                "Shifted to advance payments",
+                "Defaults/delays observed"
+              ],
+              "mechanism": "creditors",
+              "supports": [
+                "Longer credit days requested",
+                "Defaults/delays observed"
+              ],
+              "contradicts": [
+                "Standard terms intact",
+                "Shifted to advance payments"
+              ],
+              "supports_if": "Buyers are requesting extended credit periods or delaying payments due to liquidity crunches.",
+              "contradicts_if": "Payment terms and settlements remain normal or cash-based."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "વોલ ટાઇલ યુનિટ માલિક / પ્લાન્ટ મેનેજર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું વોલ ટાઇલ એકમો માટે નિકાસમાં કડાકો અને ગેસના ભાવ બમણા થવાના અહેવાલ તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા ૩-૪ અઠવાડિયામાં તમારા ભઠ્ઠા (કિલ્ન) ચાલવાના દિવસો અથવા ક્ષમતા વપરાશમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "તેટલો જ",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા ૩-૪ અઠવાડિયામાં તમારા ફિનિશ્ડ માલના સ્ટોક (ઇન્વેન્ટરી) માં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "તેટલો જ",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ક્લસ્ટર MSME બ્રાન્ચ મેનેજર / ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું વોલ ટાઇલ એકમો માટે નિકાસમાં કડાકો અને ગેસના ભાવ બમણા થવાના અહેવાલ તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "ટાઇલ ઉત્પાદકો તરફથી એડ-હોક લિમિટ અથવા વર્કિંગ કેપિટલ વધારવાની માંગણીઓમાં કેવો ટ્રેન્ડ છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "તેટલો જ",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું તાજેતરમાં વોલ ટાઇલ એકમોમાં ચેક/ECS રિટર્ન અથવા SMA-0/1 સ્લિપેજમાં વધારો જોવા મળ્યો છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "ઈંધણ (PNG/પ્રોપેન) / કાચા માલના સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું વોલ ટાઇલ એકમો માટે નિકાસમાં કડાકો અને ગેસના ભાવ બમણા થવાના અહેવાલ તમારા અનુભવ મુજબ સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા ૪ અઠવાડિયામાં વોલ ટાઇલ ઉત્પાદકો દ્વારા ઈંધણ/કાચા માલના ઉપાડમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "તેટલો જ",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "supplier.q3": {
+                "text": "વોલ ટાઇલ ઉત્પાદકો હાલમાં સપ્લાયર્સ પાસેથી પેમેન્ટ માટે કેવી શરતો માંગી રહ્યા છે?",
+                "options": [
+                  "વધુ ઉધાર દિવસોની માંગ",
+                  "સામાન્ય શરતો યથાવત",
+                  "એડવાન્સ પેમેન્ટમાં ફેરવાયું",
+                  "ડિફોલ્ટ/વિલંબ જોવા મળ્યો"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.8-flash",
+      "prompt_version": "poll-v1"
+    },
     "3a3bff260626": {
       "no_poll": false,
       "hypothesis": "widespread operational shutdowns across 124 Morbi ceramic tile units are causing immediate demand contraction for raw materials, inventory liquidations, and heightened credit stress.",
