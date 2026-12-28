@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T00:00:52.338Z",
+  "generated_at": "2026-12-28T06:43:27.411Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,12 +12,281 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 91,
-    "with_poll": 88,
+    "cards": 94,
+    "with_poll": 91,
     "no_poll": 3,
     "pending": 0
   },
   "polls": {
+    "7eba66440904": {
+      "no_poll": false,
+      "hypothesis": "Sustained high coal purchase bills causing margin contraction and processing fee pressure in Surat processing units",
+      "event_phrase": "rise in coal prices over the last two months",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Processing / Dyeing Unit Owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported rise in coal prices accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have your monthly coal purchase expenses changed compared to two months ago?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Lower",
+                "Much lower"
+              ],
+              "supports_if": "higher",
+              "contradicts_if": "lower"
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has your operating margin moved after factoring in current energy costs?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "margin",
+              "supports": [
+                "Lower",
+                "Much lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "lower",
+              "contradicts_if": "higher"
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Coal / Fuel Supplier",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported rise in coal prices accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How is the volume of coal offtake by processing units compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Lower",
+                "Much lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "lower",
+              "contradicts_if": "higher"
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "MSME Branch Credit Officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported rise in coal prices accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "input_cost",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "Have processing unit clients requested ad-hoc CC limit enhancements due to rising working capital cycle?",
+              "options": [
+                "Yes, frequent requests",
+                "Few requests",
+                "No requests"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes, frequent requests"
+              ],
+              "contradicts": [
+                "No requests"
+              ],
+              "supports_if": "yes",
+              "contradicts_if": "no"
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "પ્રોસેસિંગ / ડાઈંગ યુનિટ માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "તમારા અનુભવ મુજબ કોલસાના ભાવમાં નોંધાયેલો વધારો સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "બે મહિના પહેલાની સરખામણીમાં તમારા કોલસા ખરીદીના માસિક ખર્ચમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સરખો",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "વર્તમાન ઊર્જા ખર્ચને ધ્યાનમાં લીધા પછી તમારો ઓપરેટિંગ નફો (માર્જિન) કેવો રહ્યો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સરખો",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "કોલસા / બળતણ સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "તમારા અનુભવ મુજબ કોલસાના ભાવમાં નોંધાયેલો વધારો સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "ગત મહિનાની સરખામણીમાં પ્રોસેસિંગ યુનિટ્સ દ્વારા કોલસાની ઉપાડ (ઓફટેક) કેવી છે?",
+                "options": [
+                  "ઘણી ઓછી",
+                  "ઓછી",
+                  "સરખી",
+                  "વધુ",
+                  "ઘણી વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "એમએસએમઈ બ્રાન્ચ ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "તમારા અનુભવ મુજબ કોલસાના ભાવમાં નોંધાયેલો વધારો સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "વર્કિંગ કેપિટલ સાયકલ વધવાને કારણે શું પ્રોસેસિંગ યુનિટ ગ્રાહકોએ એડ-હોક સીસી લિમિટ વધારવાની માંગણી કરી છે?",
+                "options": [
+                  "હા, વારંવાર માંગણીઓ",
+                  "થોડી માંગણીઓ",
+                  "કોઈ માંગણી નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
     "cab980c8dcec": {
       "no_poll": false,
       "hypothesis": "Gas price hike to Rs 72/scm compresses gross margins and increases working capital utilisation for PNG-fired tile and sanitaryware units.",
@@ -4626,6 +4895,263 @@
                   "હા",
                   "ના",
                   "જોયું નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
+    "fd865f49b776": {
+      "no_poll": false,
+      "hypothesis": "Diamond promoters diversifying into semiconductors are diverting liquidity or cash flows away from core cutting and polishing units.",
+      "event_phrase": "promoter diversification into semiconductors by Surat diamond houses",
+      "roles": [
+        {
+          "role": "banker",
+          "label": "Banker to diamond exporters",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported promoter diversification into semiconductors accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "Have you observed any diversion of working capital limits for external capex?",
+              "options": [
+                "Yes, significant diversion",
+                "Minor requests",
+                "No diversion observed"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes, significant diversion"
+              ],
+              "contradicts": [
+                "No diversion observed"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q3",
+              "type": "yes_no_notseen",
+              "text": "Are existing diamond borrowing accounts showing stock-statement delays?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "operator",
+          "label": "Natural diamond unit partner",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported promoter diversification into semiconductors accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "margin",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How has group-level cash support for your unit changed over the last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Rough diamond supplier/broker",
+          "proximity": 1,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported promoter diversification into semiconductors accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "choice",
+              "text": "Have payment terms for rough diamond purchases tightened recently?",
+              "options": [
+                "Shorter credit / cash demanded",
+                "No change",
+                "Extended credit offered"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Shorter credit / cash demanded"
+              ],
+              "contradicts": [
+                "Extended credit offered"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "banker": {
+            "label": "ડાયમંડ એક્સપોર્ટરના બેંકર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું ડાયમંડ પ્રમોટર્સ દ્વારા સેમિકન્ડક્ટર ક્ષેત્રે પ્રવેશના અહેવાલો તમારા અનુભવમાં સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું તમે બહારના કેપેક્સ માટે વર્કિંગ કેપિટલ લિમિટના ડાયવર્ઝનનું નિરીક્ષણ કર્યું છે?",
+                "options": [
+                  "હા, નોંધપાત્ર ડાયવર્ઝન",
+                  "નાની વિનંતીઓ",
+                  "કોઈ ડાયવર્ઝન નથી"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું હાલના ડાયમંડ લોન ખાતાઓમાં સ્ટોક-સ્ટેટમેન્ટમાં વિલંબ થઈ રહ્યો છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "operator": {
+            "label": "નેચરલ ડાયમંડ યુનિટના ભાગીદાર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું ડાયમંડ પ્રમોટર્સ દ્વારા સેમિકન્ડક્ટર ક્ષેત્રે પ્રવેશના અહેવાલો તમારા અનુભવમાં સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા મહિનામાં તમારા યુનિટ માટે ગ્રુપ-સ્તરનું રોકડ સમર્થન કેવી રીતે બદલાયું છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "એ જ",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "રફ ડાયમંડ સપ્લાયર / બ્રોકર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું ડાયમંડ પ્રમોટર્સ દ્વારા સેમિકન્ડક્ટર ક્ષેત્રે પ્રવેશના અહેવાલો તમારા અનુભવમાં સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "શું રફ ડાયમંડ ખરીદી માટેની ચુકવણીની શરતો તાજેતરમાં કડક થઈ છે?",
+                "options": [
+                  "ટૂંકી ક્રેડિટ / રોકડની માંગ",
+                  "કોઈ ફેરફાર નહીં",
+                  "વધુ ક્રેડિટ સમય"
                 ]
               }
             }
@@ -25022,6 +25548,290 @@
                   "મધ્યમ રીતે વધુ",
                   "સ્થિર",
                   "ઓછી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "4d253221988a": {
+      "no_poll": false,
+      "hypothesis": "Cooling precious metals prices have improved order volumes and cash flows for Surat diamond cutting, polishing, and trading units.",
+      "event_phrase": "pick-up in diamond demand following lower precious metal prices",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Diamond unit owner / Polisher",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have polished diamond order volumes changed in the last 2-4 weeks compared to the previous month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "Order volumes are increasing",
+              "contradicts_if": "Order volumes are flat or declining"
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "What is the status of finished polished diamond inventory at your unit or market counter?",
+              "options": [
+                "Depleting fast",
+                "Stable / Normal levels",
+                "Accumulating / Piling up"
+              ],
+              "mechanism": "inventory",
+              "supports": [
+                "Depleting fast"
+              ],
+              "contradicts": [
+                "Accumulating / Piling up"
+              ],
+              "supports_if": "Inventory is clearing faster due to demand",
+              "contradicts_if": "Inventory continues to pile up"
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Rough diamond merchant / Trader",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "choice",
+              "text": "How has rough diamond offtake by local processing units moved over the past 2-4 weeks?",
+              "options": [
+                "Increased significantly",
+                "Remained unchanged",
+                "Decreased further"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Increased significantly"
+              ],
+              "contradicts": [
+                "Decreased further"
+              ],
+              "supports_if": "Processing units are buying more rough stones",
+              "contradicts_if": "Rough stone buying has slowed down further"
+            },
+            {
+              "id": "supplier.q3",
+              "type": "choice",
+              "text": "What are buyers demanding regarding credit payment terms for rough diamond purchases?",
+              "options": [
+                "Asking for longer credit days",
+                "Standard credit terms",
+                "Willing to pay cash / faster"
+              ],
+              "mechanism": "creditors",
+              "supports": [
+                "Willing to pay cash / faster"
+              ],
+              "contradicts": [
+                "Asking for longer credit days"
+              ],
+              "supports_if": "Liquidity and confidence are improving",
+              "contradicts_if": "Buyers are asking for stretched credit terms"
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Surat MSME Credit Officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported pick-up in diamond demand following lower precious metal prices accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "How are export bill realizations and CC account turnovers in diamond portfolios behaving currently?",
+              "options": [
+                "Faster realizations",
+                "Normal / On schedule",
+                "Delayed realizations / High CC usage"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Faster realizations"
+              ],
+              "contradicts": [
+                "Delayed realizations / High CC usage"
+              ],
+              "supports_if": "Cash flows are speeding up in diamond accounts",
+              "contradicts_if": "Working capital remains stretched with delayed realizations"
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "હીરા યુનિટના માલિક / પોલિશર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં અગાઉના મહિનાની સરખામણીમાં પોલિશ્ડ હીરાના ઓર્ડર વોલ્યુમમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              },
+              "operator.q3": {
+                "text": "તમારા યુનિટ અથવા માર્કેટ કાઉન્ટર પર તૈયાર પોલિશ્ડ હીરાના સ્ટોકની સ્થિતિ શું છે?",
+                "options": [
+                  "ઝડપથી ઘટી રહ્યો છે",
+                  "સામાન્ય / સ્થિર સ્તર",
+                  "એકઠો થઈ રહ્યો છે / ભરાવો"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "કાચા હીરાના વેપારી / ટ્રેડર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં સ્થાનિક પ્રોસેસિંગ યુનિટ્સ દ્વારા કાચા હીરાની ખરીદી કેવી રહી છે?",
+                "options": [
+                  "નોંધપાત્ર વધારો થયો છે",
+                  "કોઈ ફેરફાર થયો નથી",
+                  "વધુ ઘટાડો થયો છે"
+                ]
+              },
+              "supplier.q3": {
+                "text": "કાચા હીરાની ખરીદી માટે ચુકવણીની ક્રેડિટ મુદત અંગે ખરીદદારોની શું માગણી છે?",
+                "options": [
+                  "વધુ ક્રેડિટ દિવસોની માંગણી",
+                  "સામાન્ય ક્રેડિટ શરતો",
+                  "રોકડ / ઝડપી ચુકવણી કરવા તૈયાર"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "સુરત MSME ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું કિંમતી ધાતુઓના ભાવ ઘટ્યા પછી હીરાની માંગમાં સુધારાના અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "હાલમાં ડાયમંડ પોર્ટફોલિયોમાં એક્સપોર્ટ બિલ જમા થવા અને CC ખાતાના ટર્નઓવરની સ્થિતિ કેવી છે?",
+                "options": [
+                  "ઝડપી રિયલાઇઝેશન",
+                  "સામાન્ય / સમયસર",
+                  "વિલંબિત રિયલાઇઝેશન / ઊંચું CC વપરાશ"
                 ]
               }
             }
