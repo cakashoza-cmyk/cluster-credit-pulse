@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T06:26:10.670Z",
+  "generated_at": "2026-12-31T18:13:19.125Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,9 +12,9 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 92,
-    "with_poll": 89,
-    "no_poll": 3,
+    "cards": 97,
+    "with_poll": 93,
+    "no_poll": 4,
     "pending": 0
   },
   "polls": {
@@ -4033,27 +4033,33 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
-    "8e4f00bf646b": {
+    "67a503ed34ce": {
+      "no_poll": true,
+      "reason": "The news card reports only on future policy expectations (PM MITRA Park and upcoming textile policy) with no immediate ground-level operational changes, fiscal outlays, or verifiable cash-flow signals observable in the last 2-4 weeks.",
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "a3a2517e4dbf": {
       "no_poll": false,
-      "hypothesis": "Propane price hike to Rs 117 is forcing propane-fired ceramic units to halt kiln operations, squeezing their margins and triggering credit stress.",
-      "event_phrase": "rise in propane prices to Rs 117",
+      "hypothesis": "Surat diamond traders are increasingly clearing rough diamond imports directly locally rather than routing invoices and consignments through Dubai or Antwerp.",
+      "event_phrase": "shift towards direct rough diamond trading in Surat",
       "roles": [
         {
           "role": "operator",
-          "label": "Propane-fired tile plant owner",
+          "label": "Rough diamond importer / cutter",
           "proximity": 3,
           "questions": [
             {
               "id": "operator.q1",
               "type": "accuracy",
-              "text": "Is the reported rise in propane prices to Rs 117 accurate in your experience?",
+              "text": "Is the reported shift towards direct rough diamond trading in Surat accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
                 "Understated",
                 "Not seeing it"
               ],
-              "mechanism": "input_cost",
+              "mechanism": "volume",
               "supports": [
                 "Accurate",
                 "Understated"
@@ -4067,48 +4073,42 @@
             },
             {
               "id": "operator.q2",
-              "type": "yes_no_notseen",
-              "text": "Have you temporarily shut down or reduced kiln operations due to propane pricing?",
+              "type": "choice",
+              "text": "How have your primary rough diamond procurement origins shifted over the past 4 weeks?",
               "options": [
-                "Yes",
-                "No",
-                "Not seen"
+                "Mostly direct to Surat",
+                "Still via Dubai/Antwerp",
+                "No change"
               ],
               "mechanism": "volume",
               "supports": [
-                "Yes"
+                "Mostly direct to Surat"
               ],
               "contradicts": [
-                "No"
+                "Still via Dubai/Antwerp"
               ],
               "supports_if": "",
               "contradicts_if": ""
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Propane / Gas distributor",
-          "proximity": 3,
-          "questions": [
+            },
             {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported rise in propane prices to Rs 117 accurate in your experience?",
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How have direct rough diamond inventory holding cycles changed recently?",
               "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
+                "Much shorter",
+                "Shorter",
+                "Unchanged",
+                "Longer",
+                "Much longer"
               ],
-              "mechanism": "input_cost",
+              "mechanism": "inventory",
               "supports": [
-                "Accurate",
-                "Understated"
+                "Much shorter",
+                "Shorter"
               ],
               "contradicts": [
-                "Overstated",
-                "Not seeing it"
+                "Longer",
+                "Much longer"
               ],
               "supports_if": "",
               "contradicts_if": ""
@@ -4117,20 +4117,20 @@
         },
         {
           "role": "banker",
-          "label": "Cluster branch credit manager",
-          "proximity": 2,
+          "label": "Diamond cluster credit officer",
+          "proximity": 3,
           "questions": [
             {
               "id": "banker.q1",
               "type": "accuracy",
-              "text": "Is the reported rise in propane prices to Rs 117 accurate in your experience?",
+              "text": "Is the reported shift towards direct rough diamond trading in Surat accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
                 "Understated",
                 "Not seeing it"
               ],
-              "mechanism": "input_cost",
+              "mechanism": "volume",
               "supports": [
                 "Accurate",
                 "Understated"
@@ -4144,38 +4144,74 @@
             },
             {
               "id": "banker.q2",
-              "type": "yes_no_notseen",
-              "text": "Have propane-fired tile accounts requested ad-hoc working capital limits or waivers?",
+              "type": "choice",
+              "text": "Have you seen increased demand for import LC issuance for direct rough diamond imports into Surat?",
               "options": [
-                "Yes",
-                "No",
-                "Not seen"
+                "Increased significantly",
+                "Increased slightly",
+                "No change",
+                "Decreased"
               ],
               "mechanism": "wc_utilisation",
               "supports": [
-                "Yes"
+                "Increased significantly",
+                "Increased slightly"
               ],
               "contradicts": [
-                "No"
+                "Decreased",
+                "No change"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "consultant",
+          "label": "Customs broker / Diamond bourse advisor",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "consultant.q1",
+              "type": "accuracy",
+              "text": "Is the reported shift towards direct rough diamond trading in Surat accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
               ],
               "supports_if": "",
               "contradicts_if": ""
             },
             {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have you noticed any bounce in cheques or ECS returns from ceramic unit borrowers?",
+              "id": "consultant.q2",
+              "type": "scale5",
+              "text": "What is the trend in physical rough diamond customs clearance volume at Surat in the last 4 weeks?",
               "options": [
-                "Yes",
-                "No",
-                "Not seen"
+                "Much lower",
+                "Lower",
+                "Substantially higher",
+                "Higher",
+                "Unchanged"
               ],
-              "mechanism": "repayment",
+              "mechanism": "volume",
               "supports": [
-                "Yes"
+                "Substantially higher",
+                "Higher"
               ],
               "contradicts": [
-                "No"
+                "Much lower",
+                "Lower"
               ],
               "supports_if": "",
               "contradicts_if": ""
@@ -4187,10 +4223,10 @@
         "lang": "gu",
         "roles": {
           "operator": {
-            "label": "પ્રોપેનથી ચાલતા ટાઇલ્સ યુનિટના માલિક",
+            "label": "કાચા હીરા આયાતકાર / કટિંગ યુનિટ",
             "questions": {
               "operator.q1": {
-                "text": "શું પ્રોપેનના ભાવ વધીને રૂ. 117 થયા હોવાના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "text": "શું સુરતમાં સીધા કાચા હીરાના વેપાર તરફનો અહેવાલ આપેલો ફેરફાર તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -4199,34 +4235,30 @@
                 ]
               },
               "operator.q2": {
-                "text": "શું તમે પ્રોપેનના ભાવ વધારાને કારણે ભઠ્ઠી (કિલન) બંધ કરી છે કે ઉત્પાદન ઘટાડ્યું છે?",
+                "text": "છેલ્લા 4 સપ્તાહમાં કાચા હીરાની ખરીદીના મુખ્ય સ્ત્રોતમાં શું ફેરફાર થયો છે?",
                 "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
+                  "મુખ્યત્વે સીધા સુરત ખાતે",
+                  "હજુ પણ દુબઈ/એન્ટવર્પ મારફતે",
+                  "કોઈ ફેરફાર નથી"
                 ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "પ્રોપેન / ગેસ વિતરક",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું પ્રોપેનના ભાવ વધીને રૂ. 117 થયા હોવાના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+              },
+              "operator.q3": {
+                "text": "હાલમાં કાચા હીરાના સ્ટોક હોલ્ડિંગ સાયકલમાં કેવો ફેરફાર થયો છે?",
                 "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
+                  "ઘણો ટૂંકો",
+                  "ટૂંકો",
+                  "અપરિવર્તિત",
+                  "લાંબો",
+                  "ઘણો લાંબો"
                 ]
               }
             }
           },
           "banker": {
-            "label": "ક્લસ્ટર બ્રાન્ચ ક્રેડિટ મેનેજર",
+            "label": "ડાયમંડ ક્લસ્ટર ક્રેડિટ ઓફિસર",
             "questions": {
               "banker.q1": {
-                "text": "શું પ્રોપેનના ભાવ વધીને રૂ. 117 થયા હોવાના અહેવાલો તમારા અનુભવ મુજબ સાચા છે?",
+                "text": "શું સુરતમાં સીધા કાચા હીરાના વેપાર તરફનો અહેવાલ આપેલો ફેરફાર તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -4235,26 +4267,43 @@
                 ]
               },
               "banker.q2": {
-                "text": "શું પ્રોપેનથી ચાલતા ટાઇલ્સ ખાતાઓએ વધારાના વર્કિંગ કેપિટલ લિમિટ માટે અરજી કરી છે?",
+                "text": "શું સુરતમાં સીધી કાચા હીરાની આયાત માટે ઈમ્પોર્ટ એલસી (LC) માંગમાં વધારો થયો છે?",
                 "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
+                  "નોંધપાત્ર વધારો",
+                  "સહેજ વધારો",
+                  "કોઈ ફેરફાર નથી",
+                  "ઘટાડો થયો"
+                ]
+              }
+            }
+          },
+          "consultant": {
+            "label": "કસ્ટમ્સ બ્રોકર / ડાયમંડ બોર્સ એડવાઇઝર",
+            "questions": {
+              "consultant.q1": {
+                "text": "શું સુરતમાં સીધા કાચા હીરાના વેપાર તરફનો અહેવાલ આપેલો ફેરફાર તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
                 ]
               },
-              "banker.q3": {
-                "text": "શું સિરામિક યુનિટના borrowers ના ચેક કે ECS રિટર્ન થયા હોવાનું તમારા ધ્યાનમાં આવ્યું છે?",
+              "consultant.q2": {
+                "text": "છેલ્લા 4 સપ્તાહમાં સુરતમાં ભૌતિક કાચા હીરાના કસ્ટમ્સ ક્લીયરન્સ વોલ્યુમમાં કેવો ટ્રેન્ડ છે?",
                 "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "નોંધપાત્ર રીતે વધુ",
+                  "વધુ",
+                  "અપરિવર્તિત"
                 ]
               }
             }
           }
         }
       },
-      "model": "gemini:gemini-3.5-flash-lite",
+      "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
     "843438875d5e": {
@@ -9762,6 +9811,269 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
+    "2fa49a5451ad": {
+      "no_poll": false,
+      "hypothesis": "Surat textile park fire triggers sudden safety audits, operational halts, and inspection delays affecting park units.",
+      "event_phrase": "textile park fire and subsequent safety audits in Surat",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Textile park weaving / processing unit owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported textile park fire and subsequent safety audits in Surat accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "yes_no_notseen",
+              "text": "Have municipal or fire department officials temporarily halted operations at your or neighboring park units?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How has your daily factory power consumption changed over the last 2 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Surat textile cluster MSME credit manager",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported textile park fire and subsequent safety audits in Surat accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have borrowers from textile parks requested ad-hoc limits or delayed stock statements due to disruptions?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "logistics",
+          "label": "Textile park transport / tempo operator",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "logistics.q1",
+              "type": "accuracy",
+              "text": "Is the reported textile park fire and subsequent safety audits in Surat accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "logistics.q2",
+              "type": "scale5",
+              "text": "How has freight pickup volume from textile parks changed compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "ટેક્સટાઇલ પાર્ક વીવિંગ / પ્રોસેસિંગ યુનિટ માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું સુરતમાં ટેક્સટાઇલ પાર્કમાં આગ અને ત્યારબાદની સુરક્ષા તપાસના અહેવાલો તમારા અનુભવમાં સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "શું મ્યુનિસિપલ કે ફાયર વિભાગના અધિકારીઓએ તમારા કે બાજુના પાર્ક યુનિટોમાં કામગીરી અસ્થાયી રૂપે અટકાવી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા 2 અઠવાડિયામાં તમારા ફેક્ટરીના વીજળીના વપરાશમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "સુરત ટેક્સટાઇલ ક્લસ્ટર એમએસએમઇ ક્રેડિટ મેનેજર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું સુરતમાં ટેક્સટાઇલ પાર્કમાં આગ અને ત્યારબાદની સુરક્ષા તપાસના અહેવાલો તમારા અનુભવમાં સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું ટેક્સટાઇલ પાર્કના ધિરાણકર્તાઓ દ્વારા વધારાની મર્યાદા અથવા સ્ટોક સ્ટેટમેન્ટ મોડા રજૂ કરવાની માંગણી કરવામાં આવી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "logistics": {
+            "label": "ટેક્સટાઇલ પાર્ક ટ્રાન્સપોર્ટ / ટેમ્પો ઓપરેટર",
+            "questions": {
+              "logistics.q1": {
+                "text": "શું સુરતમાં ટેક્સટાઇલ પાર્કમાં આગ અને ત્યારબાદની સુરક્ષા તપાસના અહેવાલો તમારા અનુભવમાં સાચા છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "logistics.q2": {
+                "text": "ગત મહિનાની સરખામણીમાં ટેક્સટાઇલ પાર્કમાંથી માલ ઉપાડવાનું પ્રમાણ (ફ્રેટ વોલ્યુમ) કેવું રહ્યું છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
     "e528e0d1f168": {
       "no_poll": false,
       "hypothesis": "Wall tile units in Morbi are pushing a Rs 10/box hike to clear inventory ahead of an operational shutdown, impacting gas/raw material offtake and liquidity.",
@@ -10107,6 +10419,278 @@
       "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
+    "9fcdfc2ae9ad": {
+      "no_poll": false,
+      "hypothesis": "Demands for trading market consolidation are causing disruptions, splitting liquidity, and slowing down transaction velocity among Surat diamond traders and brokers.",
+      "event_phrase": "demand by Surat diamond brokers to consolidate trading into a single market",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Diamond trading unit / broker",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported demand by Surat diamond brokers to consolidate trading into a single market accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How has local diamond transaction velocity / turnover changed in the last 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "Transaction velocity has slowed down due to market friction.",
+              "contradicts_if": "Transaction volume remains unchanged or higher despite trading location discussions."
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "What is the primary operational impact of the trading market consolidation debate on daily business?",
+              "options": [
+                "Trading floor boycott / closures",
+                "Split liquidity across markets",
+                "Normal operations without disruption",
+                "Increased trading activity"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Trading floor boycott / closures",
+                "Split liquidity across markets"
+              ],
+              "contradicts": [
+                "Normal operations without disruption"
+              ],
+              "supports_if": "Disruptions or liquidity fragmentation are actively occurring on the ground.",
+              "contradicts_if": "Trading continues as normal without any ground disruption."
+            }
+          ]
+        },
+        {
+          "role": "buyer",
+          "label": "Merchant diamond exporter",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "buyer.q1",
+              "type": "accuracy",
+              "text": "Is the reported demand by Surat diamond brokers to consolidate trading into a single market accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "buyer.q2",
+              "type": "scale5",
+              "text": "How have order fulfillment times for rough/polished diamonds changed in the past 2-4 weeks?",
+              "options": [
+                "Much longer",
+                "Longer",
+                "Same",
+                "Shorter",
+                "Much shorter"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much longer",
+                "Longer"
+              ],
+              "contradicts": [
+                "Same",
+                "Shorter",
+                "Much shorter"
+              ],
+              "supports_if": "Fulfillment delays reflect trading location friction and broker coordination issues.",
+              "contradicts_if": "Order fulfillment timelines are unaffected."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Diamond cluster credit officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported demand by Surat diamond brokers to consolidate trading into a single market accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "Have local diamond trading clients requested ad-hoc credit limits or extensions in the last 30 days?",
+              "options": [
+                "Significant increase",
+                "Moderate increase",
+                "No change",
+                "Decrease"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Significant increase",
+                "Moderate increase"
+              ],
+              "contradicts": [
+                "No change",
+                "Decrease"
+              ],
+              "supports_if": "Trading friction is straining working capital cycles of local diamond traders.",
+              "contradicts_if": "Working capital demand and repayment cycles remain stable."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "હીરા વેપાર યુનિટ / બ્રોકર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું સુરતના હીરા બ્રોકરો દ્વારા વેપારને એક જ માર્કેટમાં એકીકૃત કરવાની માંગનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં સ્થાનિક હીરાના વેપારની ગતિ / ટર્નઓવરમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              },
+              "operator.q3": {
+                "text": "દૈનિક વ્યવસાય પર ટ્રેડિંગ માર્કેટ એકીકરણ ચર્ચાની પ્રાથમિક કામગીરી અસર શું છે?",
+                "options": [
+                  "ટ્રેડિંગ ફ્લોર બહિષ્કાર / બંધ",
+                  "માર્કેટ્સ વચ્ચે તરલતાનું વિભાજન",
+                  "ખલેલ વગર સામાન્ય કામગીરી",
+                  "વેપાર પ્રવૃત્તિમાં વધારો"
+                ]
+              }
+            }
+          },
+          "buyer": {
+            "label": "મર્ચન્ટ ડાયમંડ એક્સપોર્ટર",
+            "questions": {
+              "buyer.q1": {
+                "text": "શું સુરતના હીરા બ્રોકરો દ્વારા વેપારને એક જ માર્કેટમાં એકીકૃત કરવાની માંગનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "buyer.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં રફ/પોલિશ્ડ હીરા માટે ઓર્ડર પૂરા કરવાનો સમય કેવી રીતે બદલાયો છે?",
+                "options": [
+                  "ઘણો વધુ સમય",
+                  "વધુ સમય",
+                  "સરખો",
+                  "ઓછો સમય",
+                  "ઘણો ઓછો સમય"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "ડાયમંડ ક્લસ્ટર ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું સુરતના હીરા બ્રોકરો દ્વારા વેપારને એક જ માર્કેટમાં એકીકૃત કરવાની માંગનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું સ્થાનિક હીરા વેપારી ગ્રાહકોએ છેલ્લા 30 દિવસમાં એડ-હોક ક્રેડિટ લિમિટ અથવા મુદત વધારાની માંગ કરી છે?",
+                "options": [
+                  "મોટો વધારો",
+                  "મધ્યમ વધારો",
+                  "કોઈ ફેરફાર નહીં",
+                  "ઘટાડો"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
     "9aef8c66d5e2": {
       "no_poll": false,
       "hypothesis": "Demand shift to large-format porcelain slabs is driving order growth and press utilization for slab units while pressuring traditional tile makers.",
@@ -10362,6 +10946,269 @@
                   "હા, મોટો ઉછાળો",
                   "મધ્યમ વિનંતિઓ",
                   "કોઈ વિનંતિઓ મળી નથી"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "b20dd540c7e5": {
+      "no_poll": false,
+      "hypothesis": "Diamond brokers are actively resisting the move to SDB, causing low trading footfall and poor operational occupancy at the new bourse.",
+      "event_phrase": "resistance by brokers to move to Surat Diamond Bourse",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Diamond trader / SDB unit owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported resistance by brokers to move to Surat Diamond Bourse accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "choice",
+              "text": "What is the current daily trading footfall at your SDB office compared to Mahidharpura/Varachha?",
+              "options": [
+                "Near zero / negligible",
+                "Significantly lower than traditional markets",
+                "At par with traditional markets",
+                "Higher than traditional markets"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Near zero / negligible",
+                "Significantly lower than traditional markets"
+              ],
+              "contradicts": [
+                "Higher than traditional markets"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How have office fit-out activity and physical occupancy at SDB moved over the last 4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Unchanged",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Surat MSME credit officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported resistance by brokers to move to Surat Diamond Bourse accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have SDB office commercial real estate loan borrowers requested ad-hoc limits or moratoriums recently?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "repayment",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "consultant",
+          "label": "Diamond broker association representative",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "consultant.q1",
+              "type": "accuracy",
+              "text": "Is the reported resistance by brokers to move to Surat Diamond Bourse accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "consultant.q2",
+              "type": "choice",
+              "text": "Where are local diamond brokers currently executing the majority of their daily spot deals?",
+              "options": [
+                "Exclusively traditional markets (Mahidharpura/BKC)",
+                "Mostly traditional markets, partial SDB",
+                "Equal split between old markets and SDB",
+                "Shifted predominantly to SDB"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Exclusively traditional markets (Mahidharpura/BKC)",
+                "Mostly traditional markets, partial SDB"
+              ],
+              "contradicts": [
+                "Shifted predominantly to SDB"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "હીરા વેપારી / SDB યુનિટ ધારક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું સુરત ડાયમંડ બુર્સમાં ટ્રાન્સફર થવા સામે દલાલોનો વિરોધ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "મહિધરપુરા/વરાછાની સરખામણીમાં તમારી SDB ઓફિસમાં હાલમાં દૈનિક ટ્રેડિંગ ફૂટફોલ કેવો છે?",
+                "options": [
+                  "નહિવત / શૂન્ય આસપાસ",
+                  "પરંપરાગત બજારો કરતા નોંધપાત્ર રીતે ઓછો",
+                  "પરંપરાગત બજારો સમાન",
+                  "પરંપરાગત બજારો કરતા વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા 4 અઠવાડિયામાં SDB ખાતે ઓફિસ ફિટ-આઉટ પ્રવૃત્તિ અને પ્રત્યક્ષ ભરાવો કેવો રહ્યો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "કોઈ ફેરફાર નહીં",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "સુરત MSME ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું સુરત ડાયમંડ બુર્સમાં ટ્રાન્સફર થવા સામે દલાલોનો વિરોધ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું SDB ઓફિસ કોમર્શિયલ રિયલ એસ્ટેટ લોન લેનારાઓએ તાજેતરમાં એડ-હોક મર્યાદા અથવા મોરેટોરિયમની વિનંતી કરી છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "consultant": {
+            "label": "ડાયમંડ બ્રોકર એસોસિએશનના પ્રતિનિધિ",
+            "questions": {
+              "consultant.q1": {
+                "text": "શું સુરત ડાયમંડ બુર્સમાં ટ્રાન્સફર થવા સામે દલાલોનો વિરોધ તમારા અનુભવ મુજબ સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "consultant.q2": {
+                "text": "સ્થાનિક હીરા દલાલો હાલમાં તેમના મોટાભાગના દૈનિક સોદા ક્યાં પૂર્ણ કરી રહ્યા છે?",
+                "options": [
+                  "સંપૂર્ણપણે પરંપરાગત બજારો (મહિધરપુરા/BKC)",
+                  "મોટાભાગે પરંપરાગત બજારો, અંશતઃ SDB",
+                  "જૂના બજારો અને SDB વચ્ચે સરખા ભાગે",
+                  "મુખ્યત્વે SDB માં શિફ્ટ થયેલ"
                 ]
               }
             }
@@ -16147,6 +16994,273 @@
         }
       },
       "model": "gemini:gemini-3.8-flash",
+      "prompt_version": "poll-v1"
+    },
+    "5b0881b190fe": {
+      "no_poll": false,
+      "hypothesis": "Government incentive plans for SDB are driving preliminary relocation inquiries and footfall among diamond trading units in Surat.",
+      "event_phrase": "government plan for incentives to boost SDB operations",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Diamond unit operator / trader",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported government plan for incentives to boost SDB operations accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "choice",
+              "text": "What is the status of physical office setup/inquiries at SDB among peer traders in your network?",
+              "options": [
+                "Active shift/fit-outs started",
+                "Inquiries increased",
+                "No change in activity",
+                "Deferring relocation"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Active shift/fit-outs started",
+                "Inquiries increased"
+              ],
+              "contradicts": [
+                "No change in activity",
+                "Deferring relocation"
+              ],
+              "supports_if": "Traders are taking concrete steps or actively inquiring to move operations to SDB.",
+              "contradicts_if": "Traders remain indifferent or are actively putting off shifting to SDB."
+            },
+            {
+              "id": "operator.q3",
+              "type": "choice",
+              "text": "How have rental or property inquiry rates for SDB offices moved in the past 4 weeks?",
+              "options": [
+                "Increased significantly",
+                "Slightly increased",
+                "Unchanged",
+                "Decreased"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Increased significantly",
+                "Slightly increased"
+              ],
+              "contradicts": [
+                "Unchanged",
+                "Decreased"
+              ],
+              "supports_if": "Demand for space at SDB is picking up on the back of incentive news.",
+              "contradicts_if": "Property interest in SDB remains flat or declining."
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Surat diamond cluster credit officer",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported government plan for incentives to boost SDB operations accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "Have diamond clients requested fresh capex limits or office relocation financing for SDB recently?",
+              "options": [
+                "Increased noticeably",
+                "Few isolated requests",
+                "No requests seen",
+                "Clients canceling plans"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Increased noticeably",
+                "Few isolated requests"
+              ],
+              "contradicts": [
+                "No requests seen",
+                "Clients canceling plans"
+              ],
+              "supports_if": "Borrowers are approaching banks for credit to support SDB office setup.",
+              "contradicts_if": "There is no credit demand for SDB office fit-outs or relocations."
+            }
+          ]
+        },
+        {
+          "role": "consultant",
+          "label": "Diamond industry consultant / CA",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "consultant.q1",
+              "type": "accuracy",
+              "text": "Is the reported government plan for incentives to boost SDB operations accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "consultant.q2",
+              "type": "choice",
+              "text": "How many diamond trading clients are actively evaluating official incentive eligibility for shifting to SDB?",
+              "options": [
+                "Majority of clients",
+                "Some clients",
+                "Very few / None",
+                "Clients exiting SDB"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Majority of clients",
+                "Some clients"
+              ],
+              "contradicts": [
+                "Very few / None",
+                "Clients exiting SDB"
+              ],
+              "supports_if": "Clients are seeking advisory on policy benefits to transition to SDB.",
+              "contradicts_if": "Clients show little to no advisory interest regarding SDB incentives."
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "હીરા યુનિટ ઓપરેટર / વેપારી",
+            "questions": {
+              "operator.q1": {
+                "text": "શું SDB કામગીરીને વેગ આપવા માટે પ્રોત્સાહનોની સરકારી યોજનાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "તમારા નેટવર્કના વેપારીઓમાં SDB ખાતે ફિઝિકલ ઓફિસ સેટઅપ/પૂછપરછની સ્થિતિ શું છે?",
+                "options": [
+                  "સક્રિય શિફ્ટ/ફિટ-આઉટ શરૂ થયા",
+                  "પૂછપરછ વધી છે",
+                  "પ્રવૃત્તિમાં કોઈ ફેરફાર નથી",
+                  "સ્થળાંતર મુલતવી રાખ્યું છે"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા 4 અઠવાડિયામાં SDB ઓફિસો માટે ભાડા અથવા પ્રોપર્ટી પૂછપરછના દરમાં કેવી હિલચાલ રહી છે?",
+                "options": [
+                  "નોંધપાત્ર વધારો થયો છે",
+                  "થોડો વધારો થયો છે",
+                  "યથાવત",
+                  "ઘટાડો થયો છે"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "સુરત ડાયમંડ ક્લસ્ટર ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું SDB કામગીરીને વેગ આપવા માટે પ્રોત્સાહનોની સરકારી યોજનાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું હીરા ક્ષેત્રના ગ્રાહકોએ તાજેતરમાં SDB માટે નવી કેપેક્સ મર્યાદા અથવા ઓફિસ શિફ્ટિંગ ફાઇનાન્સિંગની વિનંતી કરી છે?",
+                "options": [
+                  "નોંધપાત્ર વધારો થયો છે",
+                  "કેટલીક છૂટીછવાઈ વિનંતીઓ",
+                  "કોઈ વિનંતીઓ મળી નથી",
+                  "ગ્રાહકો પ્લાન રદ કરી રહ્યા છે"
+                ]
+              }
+            }
+          },
+          "consultant": {
+            "label": "હીરા ઉદ્યોગ કન્સલ્ટન્ટ / CA",
+            "questions": {
+              "consultant.q1": {
+                "text": "શું SDB કામગીરીને વેગ આપવા માટે પ્રોત્સાહનોની સરકારી યોજનાનો અહેવાલ તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "consultant.q2": {
+                "text": "કેટલા ડાયમંડ ટ્રેડિંગ ક્લાયન્ટ્સ SDB માં શિફ્ટ થવા માટે અધિકૃત પ્રોત્સાહન પાત્રતાની સક્રિયપણે મૂલ્યાંકન કરી રહ્યા છે?",
+                "options": [
+                  "મોટાભાગના ગ્રાહકો",
+                  "કેટલાક ગ્રાહકો",
+                  "ખૂબ ઓછા / કોઈ નહીં",
+                  "ગ્રાહકો SDB માંથી બહાર નીકળી રહ્યા છે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
     "abb9c34b6592": {
@@ -22141,20 +23255,20 @@
       "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
-    "afaa94638f78": {
+    "75b855e2f3c8": {
       "no_poll": false,
-      "hypothesis": "Somany's 25% growth guidance is translating into higher order intake and regular offtake for Morbi OEM tile suppliers.",
-      "event_phrase": "Somany Ceramics' 25% FY27 growth guidance and structural margin improvement",
+      "hypothesis": "Somany Ceramics' 25% growth target is translating into increased OEM production orders and better payment terms for Morbi ceramic tile manufacturers.",
+      "event_phrase": "increase in brand OEM tile orders and growth outlook",
       "roles": [
         {
-          "role": "supplier",
-          "label": "OEM Tile Supplier / Contract Manufacturer",
+          "role": "operator",
+          "label": "Morbi Brand OEM Tile Manufacturer",
           "proximity": 3,
           "questions": [
             {
-              "id": "supplier.q1",
+              "id": "operator.q1",
               "type": "accuracy",
-              "text": "Is the reported Somany Ceramics' 25% FY27 growth guidance accurate in your experience?",
+              "text": "Is the reported increase in brand OEM tile orders and growth outlook accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
@@ -22170,73 +23284,73 @@
                 "Overstated",
                 "Not seeing it"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "OEM orders from large ceramic brands are rising strongly on the ground.",
+              "contradicts_if": "OEM demand from major brands remains flat or lower than reported."
             },
             {
-              "id": "supplier.q2",
+              "id": "operator.q2",
               "type": "scale5",
-              "text": "How has your order volume from major ceramic brands changed in the last 2-4 weeks?",
+              "text": "How have your monthly dispatch volumes to major national ceramic brands changed over the last 30 days?",
               "options": [
-                "Much lower",
+                "Substantially lower",
                 "Lower",
-                "Same",
+                "Unchanged",
                 "Higher",
-                "Much higher"
+                "Substantially higher"
               ],
               "mechanism": "volume",
               "supports": [
                 "Higher",
-                "Much higher"
+                "Substantially higher"
               ],
               "contradicts": [
-                "Lower",
-                "Much lower"
+                "Substantially lower",
+                "Lower"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Higher dispatches confirm growing off-take by major ceramic brands.",
+              "contradicts_if": "Lower dispatches indicate weak ground demand from brand clients."
             },
             {
-              "id": "supplier.q3",
+              "id": "operator.q3",
               "type": "scale5",
-              "text": "How are your payment realization days from large tile brands trending currently?",
+              "text": "What is the status of your buyer receivable days from corporate brand clients compared to last month?",
               "options": [
-                "Much faster",
-                "Faster",
+                "Significantly longer",
+                "Longer",
                 "Same",
-                "Slower",
-                "Much slower"
+                "Shorter",
+                "Significantly shorter"
               ],
               "mechanism": "receivables",
               "supports": [
-                "Much faster",
-                "Faster"
+                "Shorter",
+                "Significantly shorter"
               ],
               "contradicts": [
-                "Slower",
-                "Much slower"
+                "Significantly longer",
+                "Longer"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Faster collections indicate structural financial strength in brand demand.",
+              "contradicts_if": "Stretched receivable days point to liquidity pressure or weak end-sales."
             }
           ]
         },
         {
           "role": "banker",
-          "label": "Morbi Branch MSME Banker",
+          "label": "Morbi SME Credit Officer",
           "proximity": 2,
           "questions": [
             {
               "id": "banker.q1",
               "type": "accuracy",
-              "text": "Is the reported Somany Ceramics' 25% FY27 growth guidance accurate in your experience?",
+              "text": "Is the reported increase in brand OEM tile orders and growth outlook accurate in your experience?",
               "options": [
                 "Accurate",
                 "Overstated",
                 "Understated",
                 "Not seeing it"
               ],
-              "mechanism": "wc_utilisation",
+              "mechanism": "volume",
               "supports": [
                 "Accurate",
                 "Understated"
@@ -22245,47 +23359,83 @@
                 "Overstated",
                 "Not seeing it"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Credit applicants and borrowers report healthy OEM demand.",
+              "contradicts_if": "Borrowers report stagnant order books from corporate buyers."
             },
             {
               "id": "banker.q2",
-              "type": "choice",
-              "text": "How are working capital CC/OD limit utilization levels among ceramic tile OEM units?",
+              "type": "scale5",
+              "text": "How has cash credit / overdraft limit utilization changed for ceramic OEM suppliers in the last 4 weeks?",
               "options": [
-                "Decreasing (< 60%)",
-                "Stable (60-80%)",
-                "Elevated (> 80%)"
+                "Substantially higher",
+                "Higher",
+                "Unchanged",
+                "Lower",
+                "Substantially lower"
               ],
               "mechanism": "wc_utilisation",
               "supports": [
-                "Stable (60-80%)",
-                "Decreasing (< 60%)"
+                "Lower",
+                "Substantially lower"
               ],
               "contradicts": [
-                "Elevated (> 80%)"
+                "Substantially higher",
+                "Higher"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Lower credit utilization reflects better cash flow from corporate buyers.",
+              "contradicts_if": "High limit utilization indicates working capital stress."
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Packaging Paper / Corrugated Box Supplier",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported increase in brand OEM tile orders and growth outlook accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "Corrugated box demand from tile units reflects higher packing activity.",
+              "contradicts_if": "Packaging orders from OEM tile units have not seen any uptick."
             },
             {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have you noticed any increase in working capital limit enhancement requests for capacity expansion?",
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How has your corrugated box demand from ceramic tile manufacturing units changed over the last month?",
               "options": [
-                "Yes",
-                "No",
-                "Not seen"
+                "Substantially lower",
+                "Lower",
+                "Unchanged",
+                "Higher",
+                "Substantially higher"
               ],
-              "mechanism": "wc_utilisation",
+              "mechanism": "volume",
               "supports": [
-                "Yes"
+                "Higher",
+                "Substantially higher"
               ],
               "contradicts": [
-                "No"
+                "Substantially lower",
+                "Lower"
               ],
-              "supports_if": "",
-              "contradicts_if": ""
+              "supports_if": "Higher box sales directly reflect expanded tile production and packing.",
+              "contradicts_if": "Stagnant or falling box demand signals sluggish tile dispatch volumes."
             }
           ]
         }
@@ -22293,11 +23443,11 @@
       "translation": {
         "lang": "gu",
         "roles": {
-          "supplier": {
-            "label": "OEM ટાઇલ્સ સપ્લાયર / કોન્ટ્રાક્ટ ઉત્પાદક",
+          "operator": {
+            "label": "મોરબી બ્રાન્ડ OEM ટાઇલ્સ ઉત્પાદક",
             "questions": {
-              "supplier.q1": {
-                "text": "શું સોમાની સિરામિક્સની ૨૫% FY૨૭ વૃદ્ધિની અપેક્ષા તમારા અનુભવમાં સાચી છે?",
+              "operator.q1": {
+                "text": "શું બ્રાન્ડ OEM ટાઇલ્સ ઓર્ડર અને વૃદ્ધિ દ્રષ્ટિકોણમાં નોંધાયેલ વધારો તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -22305,33 +23455,33 @@
                   "મને દેખાતું નથી"
                 ]
               },
-              "supplier.q2": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં મોટી સિરામિક બ્રાન્ડ્સ તરફથી તમારા ઓર્ડરનું પ્રમાણ કેવું રહ્યું છે?",
+              "operator.q2": {
+                "text": "છેલ્લા 30 દિવસમાં મુખ્ય રાષ્ટ્રીય સિરામિક બ્રાન્ડ્સને તમારા માસિક ડિસ્પેચ વોલ્યુમમાં શું ફેરફાર થયો છે?",
                 "options": [
-                  "ઘણું ઓછું",
-                  "ઓછું",
-                  "સમાન",
-                  "વધુ",
-                  "ઘણું વધુ"
+                  "ઘણા ઓછા",
+                  "ઓછા",
+                  "અપરિવર્તિત",
+                  "વધારે",
+                  "ઘણા વધારે"
                 ]
               },
-              "supplier.q3": {
-                "text": "મોટી ટાઇલ્સ બ્રાન્ડ્સ પાસેથી નાણાં વસૂલાતના દિવસોમાં અત્યારે શું રૂઝાન છે?",
+              "operator.q3": {
+                "text": "કોર્પોરેટ બ્રાન્ડ ગ્રાહકો પાસેથી લેણાં ચૂકવણીના દિવસોની સ્થિતિ ગયા મહિનાની સરખામણીએ કેવી છે?",
                 "options": [
-                  "ઘણા ઝડપી",
-                  "ઝડપી",
+                  "ખૂબ લાંબા",
+                  "લાંબા",
                   "સમાન",
-                  "ધીમા",
-                  "ઘણા ધીમા"
+                  "ટૂંકા",
+                  "ખૂબ ટૂંકા"
                 ]
               }
             }
           },
           "banker": {
-            "label": "મોરબી બ્રાન્ચ MSME બેન્કર",
+            "label": "મોરબી SME ક્રેડિટ ઓફિસર",
             "questions": {
               "banker.q1": {
-                "text": "શું સોમાની સિરામિક્સની ૨૫% FY૨૭ વૃદ્ધિની અપેક્ષા તમારા અનુભવમાં સાચી છે?",
+                "text": "શું બ્રાન્ડ OEM ટાઇલ્સ ઓર્ડર અને વૃદ્ધિ દ્રષ્ટિકોણમાં નોંધાયેલ વધારો તમારા અનુભવ મુજબ સચોટ છે?",
                 "options": [
                   "સાચું છે",
                   "વધારે પડતું કહ્યું છે",
@@ -22340,26 +23490,44 @@
                 ]
               },
               "banker.q2": {
-                "text": "સિરામિક ટાઇલ્સ OEM એકમોમાં વર્કિંગ કેપિટલ CC/OD મર્યાદાનો ઉપયોગ કે સ્તર કેવું છે?",
+                "text": "છેલ્લા 4 સપ્તાહમાં સિરામિક OEM સપ્લાયર્સ માટે કેશ ક્રેડિટ / ઓવરડ્રાફ્ટ લિમિટ વપરાશમાં શું ફેરફાર થયો છે?",
                 "options": [
-                  "ઘટી રહ્યું છે (< 60%)",
-                  "સ્થિર (60-80%)",
-                  "વધુ છે (> 80%)"
+                  "ઘણો વધારે",
+                  "વધારે",
+                  "અપરિવર્તિત",
+                  "ઓછો",
+                  "ઘણો ઓછો"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "પેકેજિંગ પેપર / કોરુગેટેડ બોક્સ સપ્લાયર",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું બ્રાન્ડ OEM ટાઇલ્સ ઓર્ડર અને વૃદ્ધિ દ્રષ્ટિકોણમાં નોંધાયેલ વધારો તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
                 ]
               },
-              "banker.q3": {
-                "text": "શું તમે ક્ષમતા વિસ્તરણ માટે વર્કિંગ કેપિટલ લિમિટ વધારવાની અરજીઓમાં કોઈ વધારો નોંધ્યો છે?",
+              "supplier.q2": {
+                "text": "છેલ્લા એક મહિનામાં સિરામિક ટાઇલ્સ ઉત્પાદન એકમો તરફથી તમારા બોક્સની માંગમાં શું ફેરફાર થયો છે?",
                 "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
+                  "ઘણી ઓછી",
+                  "ઓછી",
+                  "અપરિવર્તિત",
+                  "વધારે",
+                  "ઘણી વધારે"
                 ]
               }
             }
           }
         }
       },
-      "model": "gemini:gemini-3.5-flash-lite",
+      "model": "gemini:gemini-3.5-flash",
       "prompt_version": "poll-v1"
     },
     "62a99a26635e": {
@@ -23569,6 +24737,275 @@
                   "ઘણું ઓછું",
                   "ઓછું",
                   "કોઈ ફેરફાર નથી",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "ec5dc5bc905d": {
+      "no_poll": false,
+      "hypothesis": "India-EU tariff concessions are driving fresh export inquiries and order bookings for Surat's textile and diamond units, leading to credit expansion requests.",
+      "event_phrase": "India-EU tariff relief for diamond and textile exports",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Textile & Diamond Exporter / Manufacturer",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported India-EU tariff relief for diamond and textile exports accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How have fresh EU export inquiries and orders moved over the past 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "yes_no_notseen",
+              "text": "Are European buyers willing to contract larger export volumes for the upcoming season?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Surat MSME Credit Officer",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported India-EU tariff relief for diamond and textile exports accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "scale5",
+              "text": "How have PCFC / Post-shipment export credit limits or enhancement requests moved in the past 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "supplier",
+          "label": "Yarn Spinner / Rough Diamond Trader",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "supplier.q1",
+              "type": "accuracy",
+              "text": "Is the reported India-EU tariff relief for diamond and textile exports accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "realisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "supplier.q2",
+              "type": "scale5",
+              "text": "How has raw material demand from export-oriented manufacturers changed in the last 2-4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "કાપડ અને હીરા નિકાસકાર / ઉત્પાદક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું હીરા અને કાપડ નિકાસ માટે ભારત-EU ટેરિફ રાહતના અહેવાલો તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં નવા EU નિકાસ ઓર્ડર અને પૂછપરછમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              },
+              "operator.q3": {
+                "text": "શું યુરોપિયન ખરીદદારો આવનારી સીઝન માટે મોટા નિકાસ ઓર્ડર આપવા તૈયાર છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "સુરત એમએસએમઇ ક્રેડિટ ઓફિસર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું હીરા અને કાપડ નિકાસ માટે ભારત-EU ટેરિફ રાહતના અહેવાલો તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં PCFC / પોસ્ટ-શિપમેન્ટ નિકાસ ક્રેડિટ લિમિટ વધારવાની વિનંતીઓમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
+                  "વધારે",
+                  "ઘણું વધારે"
+                ]
+              }
+            }
+          },
+          "supplier": {
+            "label": "યાર્ન સ્પિનર / કાચા હીરાના વેપારી",
+            "questions": {
+              "supplier.q1": {
+                "text": "શું હીરા અને કાપડ નિકાસ માટે ભારત-EU ટેરિફ રાહતના અહેવાલો તમારા અનુભવ મુજબ સચોટ છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "supplier.q2": {
+                "text": "છેલ્લા 2-4 અઠવાડિયામાં નિકાસલક્ષી ઉત્પાદકો તરફથી કાચા માલની માંગમાં કેવો ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સરખું",
                   "વધારે",
                   "ઘણું વધારે"
                 ]
@@ -25229,308 +26666,6 @@
         }
       },
       "model": "gemini:gemini-3.8-flash",
-      "prompt_version": "poll-v1"
-    },
-    "fbb7672d1cb8": {
-      "no_poll": false,
-      "hypothesis": "Gujarat Gas price reduction by Rs 1.50/SCM lowers operating costs for PNG-fired tile units, easing working capital and improving margin realisation.",
-      "event_phrase": "Gujarat Gas PNG price reduction of Rs 1.50 per SCM",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "PNG-fired tile plant owner",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported Gujarat Gas PNG price reduction accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "scale5",
-              "text": "How has your fuel cost per box of tiles changed in the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How do you view your operating margin after this utility price revision?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "margin",
-              "supports": [
-                "Higher",
-                "Much higher"
-              ],
-              "contradicts": [
-                "Lower",
-                "Much lower"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "Ceramic cluster working capital branch manager",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported Gujarat Gas PNG price reduction accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "scale5",
-              "text": "How has CC/OD limit utilisation changed among your ceramic borrowing accounts?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Lower",
-                "Much lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q3",
-              "type": "yes_no_notseen",
-              "text": "Have you noticed any reduction in stock-statement delays or repayment stress in the last 2-4 weeks?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        },
-        {
-          "role": "supplier",
-          "label": "Propane / alternate fuel supplier",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "supplier.q1",
-              "type": "accuracy",
-              "text": "Is the reported Gujarat Gas PNG price reduction accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "supplier.q2",
-              "type": "scale5",
-              "text": "How has offtake for your propane or alternate fuel changed in the last 2-4 weeks?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Lower",
-                "Much lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "PNG-संचालित ટाइल પ્લાન્ટ માલિક",
-            "questions": {
-              "operator.q1": {
-                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ગેસના પીএনજી ભાવ ઘટાડાની વાત સાચી છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં ટाइलના પ્રત્યેક બોક્સ દીઠ તમારો ઇંધણનો ખર્ચ કેવો રહ્યો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "એકસરખો",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              },
-              "operator.q3": {
-                "text": "આ યુટિલિટી ભાવ સુધારા પછી તમારો ઓપરેટિંગ નફો (માર્જિન) કેવો દેખાય છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "એકસરખો",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "સિરામિક ક્લસ્ટર વર્કિંગ કેપિટલ બ્રાન્ચ મેનેજર",
-            "questions": {
-              "banker.q1": {
-                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ગેસના પીএনજી ભાવ ઘટાડાની વાત સાચી છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "તમારા સિરામિક લોન ધારકોમાં સીસી/ઓડી લિમિટનો ઉપયોગ છેલ્લા ૨-૪ અઠવાડિયામાં કેવો રહ્યો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "એકસરખો",
-                  "વધુ",
-                  "ઘણો વધુ"
-                ]
-              },
-              "banker.q3": {
-                "text": "શું તમે છેલ્લા ૨-૪ અઠવાડિયામાં સ્ટોક સ્ટેટમેન્ટમાં વિલંબ કે ચુકવણીના દબાણમાં કોઈ ઘટાડો જોયો છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          },
-          "supplier": {
-            "label": "પ્રોપેન / વૈકલ્પિક ઇંધણ સપ્લાયર",
-            "questions": {
-              "supplier.q1": {
-                "text": "શું તમારા અનુભવ મુજબ ગુજરાત ગેસના પીএনજી ભાવ ઘટાડાની વાત સાચી છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "supplier.q2": {
-                "text": "છેલ્લા ૨-૪ અઠવાડિયામાં તમારા પ્રોપેન કે વૈકલ્પિક ઇંધણની માંગ (ઓફટેક) કેવી રહી છે?",
-                "options": [
-                  "ઘણી ઓછી",
-                  "ઓછી",
-                  "એકસરખી",
-                  "વધુ",
-                  "ઘણી વધુ"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     }
   }
