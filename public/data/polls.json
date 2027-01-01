@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T18:13:19.125Z",
+  "generated_at": "2027-01-01T01:33:37.059Z",
   "prompt_version": "poll-v1",
   "roles": {
     "banker": "Banker / lender (bank, NBFC, co-op)",
@@ -12,9 +12,9 @@
     "other": "Other"
   },
   "coverage": {
-    "cards": 97,
-    "with_poll": 93,
-    "no_poll": 4,
+    "cards": 99,
+    "with_poll": 94,
+    "no_poll": 5,
     "pending": 0
   },
   "polls": {
@@ -4033,10 +4033,312 @@
       "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
+    "554deae87178": {
+      "no_poll": false,
+      "hypothesis": "Morbi ceramic units are facing prolonged demand slowdown, extending receivable cycles beyond 120 days and keeping working capital utilization high.",
+      "event_phrase": "year-long industry slowdown and market challenges",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Tile manufacturer / GVT unit owner",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported year-long industry slowdown and market challenges accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How is your finished tile inventory compared to normal levels over the past 4 weeks?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Normal",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "inventory",
+              "supports": [
+                "Higher",
+                "Much higher"
+              ],
+              "contradicts": [
+                "Much lower",
+                "Lower"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q3",
+              "type": "scale5",
+              "text": "How have domestic buyer payment realization days moved over the last month?",
+              "options": [
+                "Much shorter",
+                "Shorter",
+                "Unchanged",
+                "Longer",
+                "Much longer"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Longer",
+                "Much longer"
+              ],
+              "contradicts": [
+                "Much shorter",
+                "Shorter"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "buyer",
+          "label": "Domestic tile dealer / distributor",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "buyer.q1",
+              "type": "accuracy",
+              "text": "Is the reported year-long industry slowdown and market challenges accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "buyer.q2",
+              "type": "scale5",
+              "text": "How is retail and project offtake for ceramic tiles compared to last month?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "MSME branch credit manager",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported year-long industry slowdown and market challenges accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "choice",
+              "text": "What is the average CC/OD limit utilization for your Morbi ceramic borrower accounts?",
+              "options": [
+                "Below 70%",
+                "70% to 90%",
+                "Above 90% near limit"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Above 90% near limit"
+              ],
+              "contradicts": [
+                "Below 70%"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q3",
+              "type": "choice",
+              "text": "Have you observed any delays in stock statement submissions or receivable aging beyond 120 days?",
+              "options": [
+                "No delays",
+                "Slight delays",
+                "Frequent delays and aging"
+              ],
+              "mechanism": "receivables",
+              "supports": [
+                "Frequent delays and aging"
+              ],
+              "contradicts": [
+                "No delays"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "ટાઇલ્સ ઉત્પાદક / જીવીટી યુનિટ માલિક",
+            "questions": {
+              "operator.q1": {
+                "text": "શું નોંધાયેલ મંદી અને બજારના પડકારોનો અહેવાલ તમારા અનુભવમાં સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "છેલ્લા 4 અઠવાડિયામાં સામાન્ય સ્તરની સરખામણીમાં તમારો તૈયાર ટાઇલ્સનો સ્ટોક કેવો છે?",
+                "options": [
+                  "ઘણો ઓછો",
+                  "ઓછો",
+                  "સામાન્ય",
+                  "વધુ",
+                  "ઘણો વધુ"
+                ]
+              },
+              "operator.q3": {
+                "text": "છેલ્લા મહિનામાં સ્થાનિક ખરીદદારો પાસેથી નાણાં વસૂલાતના દિવસોમાં શું ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણા ઓછા",
+                  "ઓછા",
+                  "અપરિવર્તિત",
+                  "વધુ",
+                  "ઘણા વધુ"
+                ]
+              }
+            }
+          },
+          "buyer": {
+            "label": "સ્થાનિક ટાઇલ્સ ડીલર / ડિસ્ટ્રિબ્યુટર",
+            "questions": {
+              "buyer.q1": {
+                "text": "શું નોંધાયેલ મંદી અને બજારના પડકારોનો અહેવાલ તમારા અનુભવમાં સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "buyer.q2": {
+                "text": "ગયા મહિનાની સરખામણીમાં સિરામિક ટાઇલ્સની છૂટક અને પ્રોજેક્ટ ખરીદી કેવી છે?",
+                "options": [
+                  "ઘણી ઓછી",
+                  "ઓછી",
+                  "સમાન",
+                  "વધુ",
+                  "ઘણી વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "એમએસએમઇ બ્રાન્ચ ક્રેડિટ મેનેજર",
+            "questions": {
+              "banker.q1": {
+                "text": "શું નોંધાયેલ મંદી અને બજારના પડકારોનો અહેવાલ તમારા અનુભવમાં સાચો છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "તમારા મોરબી સિરામિક લોન ધારકો માટે સરેરાશ સીસી/ઓડી લિમિટનો ઉપયોગ કેટલો છે?",
+                "options": [
+                  "૭૦% થી ઓછો",
+                  "૭૦% થી ૯૦%",
+                  "૯૦% થી વધુ લિમિટની નજીક"
+                ]
+              },
+              "banker.q3": {
+                "text": "શું તમે સ્ટોક સ્ટેટમેન્ટ જમા કરાવવામાં કોઈ વિલંબ કે ૧૨૦ દિવસથી વધુ બાકી લેણાં જોયા છે?",
+                "options": [
+                  "કોઈ વિલંબ નહીં",
+                  "સામાન્ય વિલંબ",
+                  "વારંવાર વિલંબ અને ઉંમરલાयक લેણાં"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash-lite",
+      "prompt_version": "poll-v1"
+    },
     "67a503ed34ce": {
       "no_poll": true,
       "reason": "The news card reports only on future policy expectations (PM MITRA Park and upcoming textile policy) with no immediate ground-level operational changes, fiscal outlays, or verifiable cash-flow signals observable in the last 2-4 weeks.",
       "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "c0fb2132d86f": {
+      "no_poll": true,
+      "reason": "The news pertains to a community-led training initiative for women in the diamond industry with no immediate observable impact on working capital, credit behaviour, or operating cash flows in the next 2-4 weeks.",
+      "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
     "a3a2517e4dbf": {
@@ -4304,6 +4606,242 @@
         }
       },
       "model": "gemini:gemini-3.5-flash",
+      "prompt_version": "poll-v1"
+    },
+    "4e59f4f5d935": {
+      "no_poll": false,
+      "hypothesis": "A factory fire on Lakhdhirpur Road causes localized asset loss and temporary production halt without broader cluster impact.",
+      "event_phrase": "factory fire on Lakhdhirpur Road",
+      "roles": [
+        {
+          "role": "operator",
+          "label": "Ceramic tile plant manager - Lakhdhirpur",
+          "proximity": 3,
+          "questions": [
+            {
+              "id": "operator.q1",
+              "type": "accuracy",
+              "text": "Is the reported factory fire on Lakhdhirpur Road accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "operator.q2",
+              "type": "scale5",
+              "text": "How has the production shutdown at the affected unit impacted your immediate supply chain?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "banker",
+          "label": "Working Capital Banker - Morbi",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "banker.q1",
+              "type": "accuracy",
+              "text": "Is the reported factory fire on Lakhdhirpur Road accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "banker.q2",
+              "type": "yes_no_notseen",
+              "text": "Have you observed any ad-hoc credit requests or stock statement adjustments from units due to property damage?",
+              "options": [
+                "Yes",
+                "No",
+                "Not seen"
+              ],
+              "mechanism": "wc_utilisation",
+              "supports": [
+                "Yes"
+              ],
+              "contradicts": [
+                "No"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        },
+        {
+          "role": "logistics",
+          "label": "Transporter / Freight Operator",
+          "proximity": 2,
+          "questions": [
+            {
+              "id": "logistics.q1",
+              "type": "accuracy",
+              "text": "Is the reported factory fire on Lakhdhirpur Road accurate in your experience?",
+              "options": [
+                "Accurate",
+                "Overstated",
+                "Understated",
+                "Not seeing it"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Accurate",
+                "Understated"
+              ],
+              "contradicts": [
+                "Overstated",
+                "Not seeing it"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            },
+            {
+              "id": "logistics.q2",
+              "type": "scale5",
+              "text": "How has freight pickup movement changed around Lakhdhirpur Road this week?",
+              "options": [
+                "Much lower",
+                "Lower",
+                "Same",
+                "Higher",
+                "Much higher"
+              ],
+              "mechanism": "volume",
+              "supports": [
+                "Much lower",
+                "Lower"
+              ],
+              "contradicts": [
+                "Higher",
+                "Much higher"
+              ],
+              "supports_if": "",
+              "contradicts_if": ""
+            }
+          ]
+        }
+      ],
+      "translation": {
+        "lang": "gu",
+        "roles": {
+          "operator": {
+            "label": "સિરામિક ટાઇલ પ્લાન્ટ મેનેજર - લખધીરપુર",
+            "questions": {
+              "operator.q1": {
+                "text": "શું તમારા અનુભવમાં લખધીરપુર રોડ પર સિરામિક યુનિટમાં આગ લાગવાની ઘટના સાચી છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "operator.q2": {
+                "text": "અસરગ્રસ્ત યુનિટમાં પ્રોડક્શન બંધ થવાથી તમારી સપ્લાય ચેઇન પર કેવી અસર પડી છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સમાન",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          },
+          "banker": {
+            "label": "વર્કિંગ કેપિટલ બેંકર - મોરબી",
+            "questions": {
+              "banker.q1": {
+                "text": "શું તમારા અનુભવમાં લખધીરપુર રોડ પર સિરામિક યુનિટમાં આગ લાગવાની ઘટના સાચી છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "banker.q2": {
+                "text": "શું તમે મિલકતના નુકસાનને કારણે કોઈ વધારાની લોનની માંગ કે સ્ટોક સ્ટેટમેન્ટમાં ફેરફાર જોયા છે?",
+                "options": [
+                  "હા",
+                  "ના",
+                  "જોયું નથી"
+                ]
+              }
+            }
+          },
+          "logistics": {
+            "label": "ટ્રાન્સપોર્ટર / ફ્રેટ ઓપરેટર",
+            "questions": {
+              "logistics.q1": {
+                "text": "શું તમારા અનુભવમાં લખધીરપુર રોડ પર સિરામિક યુનિટમાં આગ લાગવાની ઘટના સાચી છે?",
+                "options": [
+                  "સાચું છે",
+                  "વધારે પડતું કહ્યું છે",
+                  "ઓછું આંક્યું છે",
+                  "મને દેખાતું નથી"
+                ]
+              },
+              "logistics.q2": {
+                "text": "આ અઠવાડિયે લખધીરપુર રોડ આસપાસ માલસામાનની અવરજવરમાં કેવી ફેરફાર થયો છે?",
+                "options": [
+                  "ઘણું ઓછું",
+                  "ઓછું",
+                  "સમાન",
+                  "વધુ",
+                  "ઘણું વધુ"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "model": "gemini:gemini-3.5-flash-lite",
       "prompt_version": "poll-v1"
     },
     "843438875d5e": {
@@ -13589,264 +14127,6 @@
         }
       },
       "model": "gemini:gemini-3.5-flash",
-      "prompt_version": "poll-v1"
-    },
-    "28b83875f4b7": {
-      "no_poll": false,
-      "hypothesis": "Surat textile operators are evaluating capacity expansion in Bihar, but near-term local credit demand and capex deployment in Surat remain unaffected.",
-      "event_phrase": "discussions on textile investments in Bihar",
-      "roles": [
-        {
-          "role": "operator",
-          "label": "Weaving / Processing unit owner",
-          "proximity": 3,
-          "questions": [
-            {
-              "id": "operator.q1",
-              "type": "accuracy",
-              "text": "Is the reported discussions on textile investments in Bihar accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "operator.q2",
-              "type": "choice",
-              "text": "Are local peers actively planning greenfield capex or machinery allocation outside Gujarat?",
-              "options": [
-                "Actively evaluating Bihar/other states",
-                "Only initial informal talks",
-                "No plans to invest outside Surat"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Actively evaluating Bihar/other states"
-              ],
-              "contradicts": [
-                "No plans to invest outside Surat"
-              ],
-              "supports_if": "Peers are seriously budgeting capital away from Surat cluster.",
-              "contradicts_if": "Talks are non-binding and industrialists are keeping capex local."
-            },
-            {
-              "id": "operator.q3",
-              "type": "scale5",
-              "text": "How has your local planned machinery capex for next 12 months changed vs last quarter?",
-              "options": [
-                "Much lower",
-                "Lower",
-                "Same",
-                "Higher",
-                "Much higher"
-              ],
-              "mechanism": "volume",
-              "supports": [
-                "Much lower",
-                "Lower"
-              ],
-              "contradicts": [
-                "Higher",
-                "Much higher"
-              ],
-              "supports_if": "Local Surat capex is cut in anticipation of out-of-state investments.",
-              "contradicts_if": "Local capacity additions continue unabated."
-            }
-          ]
-        },
-        {
-          "role": "banker",
-          "label": "SME Credit Manager (Surat cluster)",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "banker.q1",
-              "type": "accuracy",
-              "text": "Is the reported discussions on textile investments in Bihar accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "repayment",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "banker.q2",
-              "type": "yes_no_notseen",
-              "text": "Have borrowers sought term loans or in-principle approvals for new textile projects outside Gujarat?",
-              "options": [
-                "Yes",
-                "No",
-                "Not seen"
-              ],
-              "mechanism": "wc_utilisation",
-              "supports": [
-                "Yes"
-              ],
-              "contradicts": [
-                "No"
-              ],
-              "supports_if": "Credit proposals are appearing for multi-state expansion.",
-              "contradicts_if": "No formal term loan proposals have emerged."
-            }
-          ]
-        },
-        {
-          "role": "labour",
-          "label": "Textile labour contractor",
-          "proximity": 2,
-          "questions": [
-            {
-              "id": "labour.q1",
-              "type": "accuracy",
-              "text": "Is the reported discussions on textile investments in Bihar accurate in your experience?",
-              "options": [
-                "Accurate",
-                "Overstated",
-                "Understated",
-                "Not seeing it"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Accurate",
-                "Understated"
-              ],
-              "contradicts": [
-                "Overstated",
-                "Not seeing it"
-              ],
-              "supports_if": "",
-              "contradicts_if": ""
-            },
-            {
-              "id": "labour.q2",
-              "type": "choice",
-              "text": "How has migrant labour availability from Bihar/UP changed in Surat textile units this month?",
-              "options": [
-                "Severe shortage / reverse migration",
-                "Normal availability",
-                "Surplus labour arriving"
-              ],
-              "mechanism": "input_cost",
-              "supports": [
-                "Severe shortage / reverse migration"
-              ],
-              "contradicts": [
-                "Normal availability",
-                "Surplus labour arriving"
-              ],
-              "supports_if": "Workers are staying back or moving home ahead of industrial activity.",
-              "contradicts_if": "Migrant workforce flows to Surat remain stable."
-            }
-          ]
-        }
-      ],
-      "translation": {
-        "lang": "gu",
-        "roles": {
-          "operator": {
-            "label": "વીવિંગ / પ્રોસેસિંગ યુનિટ માલિક",
-            "questions": {
-              "operator.q1": {
-                "text": "શું બિહારમાં ટેક્સટાઇલ રોકાણ અંગેની ચર્ચાનો અહેવાલ આપના અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "operator.q2": {
-                "text": "શું સ્થાનિક સાથીઓ ગુજરાત બહાર નવા પ્રોજેક્ટ્સ કે મશીનરી રોકાણનું સક્રિય આયોજન કરી રહ્યા છે?",
-                "options": [
-                  "બિહાર/અન્ય રાજ્યોનું સક્રિય મૂલ્યાંકન",
-                  "માત્ર પ્રાથમિક ઔપચારિક વાતો",
-                  "સુરત બહાર રોકાણ કરવાની કોઈ યોજના નથી"
-                ]
-              },
-              "operator.q3": {
-                "text": "આગામી 12 મહિના માટે સ્થાનિક મશીનરી મૂડી ખર્ચમાં પાછલા ત્રિમાસિક ગાળાની સરખામણીએ કેવો ફેરફાર થયો છે?",
-                "options": [
-                  "ઘણો ઓછો",
-                  "ઓછો",
-                  "એટલો જ",
-                  "વધારે",
-                  "ઘણો વધારે"
-                ]
-              }
-            }
-          },
-          "banker": {
-            "label": "SME ક્રેડિટ મેનેજર (સુરત ક્લસ્ટર)",
-            "questions": {
-              "banker.q1": {
-                "text": "શું બિહારમાં ટેક્સટાઇલ રોકાણ અંગેની ચર્ચાનો અહેવાલ આપના અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "banker.q2": {
-                "text": "શું ઉધાર લેનારાઓએ ગુજરાત બહાર નવા ટેક્સટાઇલ પ્રોજેક્ટ માટે ટર્મ લોન કે સૈદ્ધાંતિક મંજૂરી માંગી છે?",
-                "options": [
-                  "હા",
-                  "ના",
-                  "જોયું નથી"
-                ]
-              }
-            }
-          },
-          "labour": {
-            "label": "ટેક્સટાઇલ શ્રમ કોન્ટ્રાક્ટર",
-            "questions": {
-              "labour.q1": {
-                "text": "શું બિહારમાં ટેક્સટાઇલ રોકાણ અંગેની ચર્ચાનો અહેવાલ આપના અનુભવ મુજબ સાચો છે?",
-                "options": [
-                  "સાચું છે",
-                  "વધારે પડતું કહ્યું છે",
-                  "ઓછું આંક્યું છે",
-                  "મને દેખાતું નથી"
-                ]
-              },
-              "labour.q2": {
-                "text": "આ મહિને સુરત ટેક્સટાઇલ એકમોમાં બિહાર/યુપીથી આવતા પરપ્રાંતીય શ્રમિકોની ઉપલબ્ધતામાં શું ફેરફાર થયો છે?",
-                "options": [
-                  "ભારે અછત / વતન પરત જવું",
-                  "સામાન્ય ઉપલબ્ધતા",
-                  "વધારાના શ્રમિકો આવી રહ્યા છે"
-                ]
-              }
-            }
-          }
-        }
-      },
-      "model": "gemini:gemini-3.8-flash",
       "prompt_version": "poll-v1"
     },
     "4ac3cf2a3d7b": {
